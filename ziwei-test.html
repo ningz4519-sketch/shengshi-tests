@@ -204,7 +204,27 @@
         .btn, .atlas-item { transition: none; }
       }
     </style>
-  </head>
+  
+    <style>
+      /* ===== v3 responsive adaptation (page layer only) ===== */
+      html { -webkit-text-size-adjust: 100%; }
+      body { overflow-x: hidden; overflow-x: clip; }
+      img { max-width: 100%; }
+      @media (min-width: 700px) {
+        .wrap { max-width: 480px; padding: 28px 20px 64px; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding-left: 12px; padding-right: 12px; }
+        .chart-grid { gap: 5px; }
+        .palace { padding: 7px 5px 6px; min-height: 100px; }
+        .palace .p-name { font-size: 12px; }
+        .palace .p-ganzhi { font-size: 10px; margin-left: 2px; }
+        .palace .p-stars { font-size: 12.5px; line-height: 1.5; }
+        .palace .p-stars .minor { font-size: 11px; }
+        .palace .p-badge { font-size: 9px; padding: 1px 5px; }
+      }
+    </style>
+</head>
   <body>
     <main class="wrap">
       <!-- ======= 开始页 ======= -->

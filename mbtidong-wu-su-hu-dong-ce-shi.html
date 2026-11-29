@@ -290,7 +290,28 @@
         .dim-fill, .progress-bar, .btn, .opt { transition: none; }
       }
     </style>
-  </head>
+  
+    <style>
+      /* ===== v3 responsive adaptation (page layer only) ===== */
+      html { -webkit-text-size-adjust: 100%; }
+      body { overflow-x: hidden; overflow-x: clip; }
+      img { max-width: 100%; }
+      @media (min-width: 700px) {
+        .wrap { max-width: 480px; padding: 28px 20px 64px; }
+        h1.hero { font-size: 44px; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding-left: 12px; padding-right: 12px; }
+        h1.hero { font-size: 33px; }
+        .hero-ribbon { letter-spacing: .1em; padding: 6px 12px; }
+        .q-text { font-size: 19px; }
+        .result-type .code { font-size: 36px; }
+        .result-type .sin-name { font-size: 38px; }
+        .result-type .city-name { font-size: 40px; }
+        .deep h2 { font-size: 22px; }
+      }
+    </style>
+</head>
   <body>
     <main class="wrap">
 
