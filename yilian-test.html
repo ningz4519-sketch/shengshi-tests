@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>依恋类型自测 · 你在恋爱里是哪一型？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+<style>
+      :root {
+        --glass: rgba(255, 255, 255, .09);
+        --glass-strong: rgba(255, 255, 255, .14);
+        --ink: #f6f1ff;
+        --ink-soft: #cdbcf2;
+        --line: rgba(255, 255, 255, .22);
+        --accent: #f472b6;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(244, 114, 182, .18);
+        --teal: #5eead4;
+        --teal-soft: rgba(45, 212, 191, .14);
+        --gold: #ffc46b;
+        --gold-soft: rgba(255, 196, 107, .16);
+        --deep-ink: #f8f3ff;
+        --deep-soft: #c9b8ec;
+        --shadow: 0 18px 44px rgba(8, 2, 24, .45);
+        --radius: 22px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --glass: rgba(255, 255, 255, .09);
+          --glass-strong: rgba(255, 255, 255, .14);
+          --ink: #f6f1ff;
+          --ink-soft: #cdbcf2;
+          --line: rgba(255, 255, 255, .22);
+          --accent: #f472b6;
+          --accent-ink: #ffffff;
+          --accent-soft: rgba(244, 114, 182, .18);
+          --teal: #5eead4;
+          --teal-soft: rgba(45, 212, 191, .14);
+          --gold: #ffc46b;
+          --gold-soft: rgba(255, 196, 107, .16);
+          --deep-ink: #f8f3ff;
+          --deep-soft: #c9b8ec;
+          --shadow: 0 18px 44px rgba(8, 2, 24, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: #150b31;
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* dreamy starry-sky backdrop: gradient layer + star layer */
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(560px 380px at 88% -60px, rgba(236, 72, 153, .42), transparent 65%),
+          radial-gradient(640px 460px at -120px 30%, rgba(99, 102, 241, .40), transparent 65%),
+          radial-gradient(720px 520px at 50% 115%, rgba(139, 92, 246, .38), transparent 65%),
+          linear-gradient(168deg, #150b31 0%, #2a1454 42%, #3d1a63 68%, #54205f 100%);
+      }
+      body::after {
+        content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background-image:
+          radial-gradient(2px 2px at 24px 36px, rgba(255, 255, 255, .95) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 130px 90px, rgba(255, 255, 255, .8) 50%, transparent 52%),
+          radial-gradient(1px 1px at 205px 160px, rgba(255, 255, 255, .7) 50%, transparent 52%),
+          radial-gradient(2px 2px at 84px 195px, rgba(255, 214, 240, .9) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 245px 42px, rgba(255, 255, 255, .75) 50%, transparent 52%),
+          radial-gradient(1px 1px at 165px 235px, rgba(255, 255, 255, .6) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 52px 120px, rgba(255, 235, 190, .8) 50%, transparent 52%);
+        background-size: 280px 280px;
+      }
+      .wrap { max-width: 600px; margin: 0 auto; padding: 20px 16px 56px; position: relative; z-index: 1; }
+      .display { font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 400; letter-spacing: .02em; }
+      ::selection { background: rgba(244, 114, 182, .45); }
+
+      /* ---------- start screen ---------- */
+      #screen-start {
+        position: relative; overflow: hidden;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .05));
+        border: 1px solid rgba(255, 255, 255, .22);
+        border-radius: 30px; padding: 28px 18px 30px;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+      }
+      #screen-start::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(430px 210px at 50% -70px, rgba(255, 183, 231, .38), transparent 70%);
+      }
+      #screen-start > * { position: relative; }
+      .brand { text-align: center; color: #e9d5ff; font-size: 13px; letter-spacing: .35em; margin: 4px 0 14px; }
+      .brand::before { content: "✦ "; color: var(--gold); }
+      .brand::after { content: " ✦"; color: var(--gold); }
+      .hero-ribbon {
+        width: fit-content; margin: 0 auto 18px; text-align: center;
+        padding: 6px 18px; border-radius: 999px; font-size: 13px; letter-spacing: .18em; color: #ffe9f7;
+        background: linear-gradient(90deg, rgba(139, 92, 246, .38), rgba(236, 72, 153, .38));
+        border: 1px solid rgba(255, 255, 255, .35);
+      }
+      h1.hero {
+        font-size: clamp(38px, 10vw, 52px);
+        line-height: 1.25;
+        text-align: center;
+        margin: 0 0 12px;
+        background: linear-gradient(94deg, #ffffff 5%, #ffd7ef 48%, #ffc46b 95%);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 4px 22px rgba(236, 72, 153, .35));
+      }
+      h1.hero .hl {
+        background: linear-gradient(94deg, #f0abfc, #a5b4fc);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent;
+      }
+      .hero-sub { text-align: center; color: var(--ink-soft); font-size: 16px; margin: 0 auto 22px; max-width: 26em; }
+      .hero-strip { display: flex; justify-content: center; align-items: flex-start; padding: 8px 6px 4px; margin: 0 0 24px; }
+      .hero-strip img {
+        width: 24%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+        border-radius: 14px; border: 2px solid rgba(255, 213, 141, .85);
+        box-shadow: 0 14px 30px rgba(10, 2, 30, .5); background: #2a1850;
+      }
+      .hero-strip img + img { margin-left: -8px; }
+      .hero-strip img:nth-child(1) { transform: rotate(-7deg) translateY(10px); }
+      .hero-strip img:nth-child(2) { transform: rotate(-2.4deg) translateY(2px); z-index: 2; }
+      .hero-strip img:nth-child(3) { transform: rotate(2.4deg) translateY(2px); z-index: 2; }
+      .hero-strip img:nth-child(4) { transform: rotate(7deg) translateY(10px); }
+      .hero-facts { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+      .fact {
+        background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .32);
+        border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #ffffff;
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 6px 16px rgba(10, 2, 30, .25);
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; border-radius: 999px;
+        font-size: 17px; font-weight: 700; padding: 14px 34px; min-height: 52px;
+        font-family: inherit; transition: transform .12s ease, opacity .12s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-primary {
+        background: linear-gradient(92deg, #7c3aed, #db2777 60%, #f472b6);
+        color: #ffffff; width: 100%;
+        box-shadow: 0 12px 30px rgba(219, 39, 119, .45), inset 0 1px 0 rgba(255, 255, 255, .35);
+      }
+      .btn-ghost { background: rgba(255, 255, 255, .10); color: var(--ink); border: 1.5px solid rgba(255, 255, 255, .30); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      .btn-small { font-size: 14px; padding: 9px 20px; min-height: 42px; }
+      .start-cta { text-align: center; }
+      .fineprint { text-align: center; color: var(--ink-soft); font-size: 12.5px; margin-top: 14px; }
+
+      /* ---------- quiz screen ---------- */
+      .quiz-head { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0 10px; }
+      .quiz-count { font-size: 14px; color: var(--ink-soft); }
+      .quiz-count b { color: #f0abfc; font-size: 20px; }
+      .progress { height: 10px; background: rgba(255, 255, 255, .14); border-radius: 999px; overflow: hidden; margin-bottom: 26px; }
+      .progress-bar { height: 100%; background: linear-gradient(90deg, #a78bfa, #f472b6); border-radius: 999px; width: 0; transition: width .35s ease; }
+      .q-card {
+        background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 26px 20px 20px;
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .q-dim { display: inline-block; font-size: 12px; letter-spacing: .2em; color: #99f6e4; background: var(--teal-soft); border: 1px solid rgba(94, 234, 212, .30); border-radius: 999px; padding: 3px 12px; margin-bottom: 12px; }
+      .q-text { font-size: 21px; font-weight: 700; line-height: 1.5; margin: 0 0 20px; }
+      .opt {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .20); border-radius: 14px;
+        padding: 15px 16px; font-size: 16.5px; font-family: inherit; color: var(--ink);
+        margin-bottom: 12px; min-height: 56px; transition: border-color .12s, background .12s, transform .1s;
+      }
+      .opt:hover { border-color: var(--accent); background: rgba(244, 114, 182, .12); }
+      .opt:active { transform: scale(.985); }
+      .opt .opt-key { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #e9d5ff; font-weight: 700; font-size: 14px; margin-right: 10px; flex: none; }
+      .opt.picked { border-color: var(--accent); background: rgba(244, 114, 182, .20); }
+      .opt.picked .opt-key { background: linear-gradient(135deg, #7c3aed, #db2777); color: #ffffff; }
+      .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+      .link-btn { background: none; border: none; color: var(--ink-soft); font-size: 15px; cursor: pointer; font-family: inherit; padding: 10px 6px; min-height: 44px; }
+      .link-btn:disabled { opacity: .35; cursor: default; }
+      .quiz-tip { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 18px; }
+
+      /* ---------- result screen ---------- */
+      .result-kicker { text-align: center; color: #e9d5ff; letter-spacing: .3em; font-size: 13px; margin: 8px 0 14px; }
+      .result-card {
+        background: var(--glass); border: 1px solid rgba(255, 255, 255, .26); border-radius: 26px;
+        box-shadow: var(--shadow); overflow: hidden;
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .result-card img.animal { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; }
+      .result-body { padding: 22px 20px 24px; }
+      .result-type { text-align: center; margin-bottom: 4px; }
+      .result-type .code {
+        font-size: 40px; line-height: 1.1;
+        background: linear-gradient(92deg, #ffffff, #ffd7ef 55%, #ffc46b);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent;
+      }
+      .result-type .name { font-size: 19px; font-weight: 700; margin-top: 2px; }
+      .result-type .name span { color: #f0abfc; }
+      .kw-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 16px; }
+      .kw { background: rgba(244, 114, 182, .20); color: #ffd7ef; border: 1px solid rgba(244, 114, 182, .35); font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 5px 14px; }
+      .summary { font-size: 16px; margin: 0 0 20px; }
+      .dims { margin: 0 0 20px; }
+      .dim-row { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+      .dim-row .lab { font-weight: 700; text-align: center; color: var(--ink-soft); }
+      .dim-row .lab.win { color: #f0abfc; font-size: 15px; }
+      .dim-track { height: 9px; background: rgba(255, 255, 255, .14); border-radius: 999px; position: relative; overflow: hidden; }
+      .dim-fill { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #a78bfa, #f472b6); border-radius: 999px; transition: width .8s ease; }
+      .dim-fill.from-left { left: 0; }
+      .dim-fill.from-right { right: 0; }
+      .dim-pct { text-align: center; color: var(--ink-soft); font-size: 12px; margin-top: -4px; margin-bottom: 8px; }
+      h3.block-title { font-size: 16px; margin: 20px 0 8px; display: flex; align-items: center; gap: 8px; }
+      h3.block-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #5eead4, #34d399); flex: none; }
+      h3.block-title.warn::before { background: linear-gradient(135deg, #ffc46b, #f59e0b); }
+      ul.tight { margin: 0; padding-left: 20px; font-size: 15px; }
+      ul.tight li { margin-bottom: 4px; }
+      .match-line { background: var(--teal-soft); border: 1px solid rgba(94, 234, 212, .25); border-radius: 14px; padding: 13px 16px; font-size: 15px; margin-top: 20px; }
+      .match-line b { color: var(--teal); }
+      .result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+      .toast { text-align: center; font-size: 13.5px; color: var(--teal); min-height: 22px; margin-top: 8px; font-weight: 600; }
+
+      /* ---------- deep read ---------- */
+      .deep {
+        background: linear-gradient(165deg, #241048 0%, #3b1570 52%, #5b2066 100%);
+        border: 1px solid rgba(255, 196, 107, .38);
+        color: var(--deep-ink); border-radius: 26px; padding: 26px 20px 24px; margin-top: 26px;
+        box-shadow: 0 22px 50px rgba(8, 2, 24, .5); position: relative; overflow: hidden;
+      }
+      .deep::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(380px 190px at 85% -50px, rgba(255, 183, 231, .30), transparent 70%);
+      }
+      .deep > * { position: relative; }
+      .deep .deep-tag { display: inline-block; background: linear-gradient(90deg, #7c3aed, #db2777); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .15em; border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+      .deep h2 { font-size: 24px; margin: 0 0 6px; line-height: 1.35; }
+      .deep .deep-sub { color: var(--deep-soft); font-size: 14.5px; margin: 0 0 18px; }
+      .deep ul.chapters { list-style: none; margin: 0 0 20px; padding: 0; }
+      .deep ul.chapters li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed rgba(255, 255, 255, .18); font-size: 15px; }
+      .deep ul.chapters li:last-child { border-bottom: none; }
+      .deep ul.chapters svg { flex: none; margin-top: 3px; }
+      .deep ul.chapters small { display: block; color: var(--deep-soft); font-size: 13px; }
+      .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+      .price { font-size: 34px; font-weight: 800; color: #ffc46b; }
+      .price-note { color: var(--deep-soft); font-size: 13px; }
+      .code-box { display: flex; gap: 10px; align-items: stretch; margin-bottom: 16px; }
+      .code-text { flex: 1; background: rgba(255, 255, 255, .10); border: 1px dashed rgba(255, 255, 255, .45); border-radius: 12px; padding: 12px 14px; font-size: 15px; display: flex; align-items: center; word-break: break-all; }
+      .btn-copy { background: #ffc46b; color: #33270a; border: none; border-radius: 12px; font-weight: 700; font-size: 15px; padding: 0 20px; cursor: pointer; font-family: inherit; min-height: 48px; flex: none; }
+      .btn-copy:active { transform: scale(.97); }
+      .steps { counter-reset: step; margin: 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--deep-ink); }
+      .steps li { display: flex; gap: 10px; margin-bottom: 8px; }
+      .steps .n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+      .deep .deep-fine { color: #b7a6dd; font-size: 12.5px; margin-top: 14px; }
+
+      /* ---------- atlas ---------- */
+      .atlas { margin-top: 44px; }
+      .atlas h2 { font-size: 26px; text-align: center; margin: 0 0 6px; color: #ffffff; }
+      .atlas .atlas-sub { text-align: center; color: var(--ink-soft); font-size: 14px; margin: 0 0 18px; }
+      .atlas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 480px) { .atlas-grid { grid-template-columns: repeat(3, 1fr); } }
+      .atlas-item {
+        background: var(--glass); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; padding: 0; font-family: inherit; text-align: center; transition: border-color .12s, transform .12s;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .atlas-item:hover { border-color: var(--accent); }
+      .atlas-item:active { transform: scale(.97); }
+      .atlas-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+      .atlas-item .atlas-lab { font-size: 12.5px; font-weight: 700; padding: 7px 2px 9px; color: var(--ink); }
+      .atlas-item .atlas-lab span { color: var(--ink-soft); font-weight: 400; }
+      .atlas-detail {
+        background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-top: 16px;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      }
+      .atlas-detail h3 { margin: 0 0 4px; font-size: 19px; }
+      .atlas-detail h3 span { color: #f0abfc; }
+      .atlas-detail p { font-size: 15px; margin: 8px 0; }
+      .hidden { display: none !important; }
+      footer { margin-top: 44px; text-align: center; color: rgba(226, 213, 255, .72); font-size: 12.5px; line-height: 1.8; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .dim-fill, .progress-bar, .btn, .opt { transition: none; }
+      }
+    </style>
+<style>
+      /* ===== v3 responsive adaptation (page layer only) ===== */
+      html { -webkit-text-size-adjust: 100%; }
+      body { overflow-x: hidden; overflow-x: clip; }
+      img { max-width: 100%; }
+      @media (min-width: 700px) {
+        .wrap { max-width: 480px; padding: 28px 20px 64px; }
+        h1.hero { font-size: 44px; }
+      }
+      @media (max-width: 400px) {
+        .wrap { padding-left: 12px; padding-right: 12px; }
+        h1.hero { font-size: 33px; }
+        .hero-ribbon { letter-spacing: .1em; padding: 6px 12px; }
+        .q-text { font-size: 19px; }
+        .result-type .code { font-size: 36px; }
+        .result-type .sin-name { font-size: 38px; }
+        .result-type .city-name { font-size: 40px; }
+        .deep h2 { font-size: 22px; }
+      }
+    </style>
+<style>
+      /* hub back-link (v4) */
+      .hub-back { position: relative; z-index: 5; text-align: center; margin: 0 0 12px; }
+      .hub-back a { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 13px; line-height: 1.5; text-decoration: none; color: inherit; background: rgba(140, 130, 200, .14); border: 1px solid rgba(140, 130, 200, .30); opacity: .88; }
+    </style>
+<style>
+.disclaimer { margin: 14px auto 0; max-width: 430px; padding: 9px 14px; border-radius: 12px; font-size: 13px; color: #ffe9b0; background: rgba(255, 196, 107,.13); border: 1px dashed rgba(255, 196, 107,.55); text-align: center;}
+.hook-box { margin-top: 22px; padding: 20px 18px; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--line); text-align: center;}
+.hook-box h3 { margin: 0 0 8px; font-size: 20px;}
+.hook-box p { margin: 6px 0; color: var(--ink-soft); font-size: 14.5px;}
+.axis-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px;}
+.axis-row.lab { width: 74px; font-size: 14px; color: var(--ink-soft); text-align: right;}
+.axis-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden;}
+.axis-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #8b5cf6, #f472b6); transition: width.8s ease;}
+.axis-val { width: 56px; font-size: 14px; font-weight: 700; white-space: nowrap;}
+.pair-line { margin-top: 12px; font-size: 15px; line-height: 1.8;}
+</style>
+
+</head>
+
+<body>
+<main class="wrap">
+<nav class="hub-back"><a href="index.html">🧭 全部测试</a></nav>
+
+<!-- ======= 开始页 ======= -->
+<section id="screen-start">
+<p class="brand">省 事 研 究 所</p>
+<p class="hero-ribbon">趣味测试 · 依恋类型 · 你是哪一型</p>
+<h1 class="hero display">你在恋爱里<br />是哪种<span class="hl">依恋类型</span>？</h1>
+<p class="hero-sub">安全型、焦虑型、回避型、恐惧型——10 道题，看看你在亲密关系里最真实的样子。</p>
+<div class="hero-facts">
+<span class="fact">✦ 10题速测 · 约1分钟</span>
+<span class="fact">✦ 全免费 · 无套路</span>
+<span class="fact">✦ 专属结果卡</span>
+</div>
+<p class="disclaimer">⚠️ 娱乐向小测试，不是心理诊断。结果图个乐，别拿它给自己或对象「确诊」。</p>
+<div class="start-cta">
+<button class="btn btn-primary" id="btn-start" type="button">开始测试</button>
+<p class="fineprint">凭第一直觉选，没有对错。结果页可以一键复制，去评论区对号入座。</p>
+</div>
+</section>
+
+<!-- ======= 答题页 ======= -->
+<section id="screen-quiz" class="hidden">
+<div class="quiz-head">
+<span class="quiz-count">第 <b id="q-now">1</b> / 10 题</span>
+<span class="quiz-count" id="q-dim-label"></span>
+</div>
+<div class="progress"><div class="progress-bar" id="q-bar"></div></div>
+<div class="q-card">
+<span class="q-dim" id="q-tag"></span>
+<p class="q-text" id="q-text"></p>
+<div id="q-opts"></div>
+</div>
+<div class="quiz-nav">
+<button class="link-btn" id="btn-back" type="button">← 上一题</button>
+<button class="link-btn" id="btn-quit" type="button">退出重来</button>
+</div>
+<p class="quiz-tip">选最像你的那个，别选「应该选的那个」。</p>
+</section>
+
+<!-- ======= 结果页 ======= -->
+<section id="screen-result" class="hidden">
+<p class="result-kicker">你 的 依 恋 类 型 是</p>
+<div class="result-card">
+<img class="animal" id="r-img" src="" alt="依恋类型结果卡" />
+<div class="result-body">
+<div class="result-type">
+<div class="name" id="r-name" style="font-size:34px;"></div>
+</div>
+<p class="summary" id="r-one"></p>
+<div id="r-axes"></div>
+<h3 class="block-title">恋爱里的你</h3>
+<ul class="tight" id="r-traits"></ul>
+<h3 class="block-title">给这一型的温和建议</h3>
+<ul class="tight" id="r-advice"></ul>
+<div class="pair-line" id="r-pair"></div>
+<div class="result-actions">
+<button class="btn btn-primary" id="btn-share" type="button">复制我的结果，去评论区对号入座</button>
+<button class="btn btn-ghost" id="btn-restart" type="button">重新测试</button>
+</div>
+<p class="toast" id="share-toast" role="status"></p>
+</div>
+</div>
+
+<div class="hook-box">
+<h3 class="display">你是哪型？评论区对号入座 👇</h3>
+<p>把结果复制到小红书评论区，看看谁跟你同一型；也别忘了看看你对象是哪型——最拉扯的配对，评论区见。</p>
+<p>关注小红书「省事研究所」，每周都有好玩又免费的小测试。</p>
+</div>
+<p class="disclaimer">⚠️ 再说一次：这是娱乐向小测试，不是心理诊断。真为关系困扰，建议找专业心理咨询聊聊。</p>
+</section>
+
+<!-- ======= 四型一览 ======= -->
+<section class="atlas" id="atlas">
+<h2 class="display">四种依恋类型一览</h2>
+<p class="atlas-sub">点任意一张，看看这一型的速写</p>
+<div class="atlas-grid" id="atlas-grid"></div>
+<div class="atlas-detail hidden" id="atlas-detail"></div>
+</section>
+
+<footer>
+本测试为趣味娱乐内容，结果仅供参考，不构成心理诊断或关系建议。<br />
+「省事研究所」出品 · 全免费，无付费内容。
+</footer>
+</main>
+
+<script>
+// ---------------- 题目：10 题，前 5 测焦虑，后 5 测回避；选项带双维分 ----------------
+var QUESTIONS = [
+{ axis: "anx", tag: "依恋焦虑", text: "喜欢的人半小时没回消息，你会？",
+opts: [ { t: "该干嘛干嘛，回不回都行", a: 0, v: 0},
+{ t: "忍不住多看几眼手机", a: 1, v: 0},
+{ t: "开始脑补：是不是我说错话了、他是不是烦我了", a: 2, v: 0}]},
+{ axis: "anx", tag: "依恋焦虑", text: "和对方吵了一架之后，你的状态是？",
+opts: [ { t: "冷静下来就能好好谈，没什么过不去的", a: 0, v: 0},
+{ t: "嘴上说没事，心里一直惦记和没和好", a: 1, v: 0},
+{ t: "必须马上确认「我们还好好的」，不然睡不着", a: 2, v: 0}]},
+{ axis: "anx", tag: "依恋焦虑", text: "对方突然对你特别热情，你的第一反应是？",
+opts: [ { t: "开心，安心享受这份好", a: 0, v: 0},
+{ t: "开心，但有点怕这份热情哪天会消失", a: 1, v: 0},
+{ t: "患得患失：越甜，越怕失去", a: 2, v: 0}]},
+{ axis: "anx", tag: "依恋焦虑", text: "一段关系里，最让你难受的是？",
+opts: [ { t: "没什么特别难受的，相处挺稳的", a: 0, v: 0},
+{ t: "感觉对方不够在乎我", a: 1, v: 0},
+{ t: "感觉不到对方的爱，整个人都不对劲", a: 2, v: 0}]},
+{ axis: "anx", tag: "依恋焦虑", text: "和对方分开出差一周，你会？",
+opts: [ { t: "各忙各的，回来再好好聊", a: 0, v: 0},
+{ t: "想多联系，确认对方也在想我", a: 1, v: 0},
+{ t: "一天联系很多次，不然就焦虑", a: 2, v: 0}]},
+{ axis: "avo", tag: "亲密回避", text: "对方想跟你深聊一次感受，你会？",
+opts: [ { t: "可以聊，我也想更了解彼此", a: 0, v: 0},
+{ t: "有点别扭，但能配合聊几句", a: 0, v: 1},
+{ t: "想躲，觉得聊这些很累、没必要", a: 0, v: 2}]},
+{ axis: "avo", tag: "亲密回避", text: "关系越来越亲密、升温很快时，你会？",
+opts: [ { t: "很自然，享受亲近的感觉", a: 0, v: 0},
+{ t: "需要保留一点自己的空间和节奏", a: 0, v: 1},
+{ t: "莫名想后退一步，先喘口气", a: 0, v: 2}]},
+{ axis: "avo", tag: "亲密回避", text: "心情很不好的时候，你通常会？",
+opts: [ { t: "跟对方说出来，一起分担", a: 0, v: 0},
+{ t: "说一半，留一半自己消化", a: 0, v: 1},
+{ t: "习惯自己扛，不想麻烦任何人", a: 0, v: 2}]},
+{ axis: "avo", tag: "亲密回避", text: "对方想更快融入你的生活（见你的朋友、留宿你家），你会？",
+opts: [ { t: "欢迎，这很正常", a: 0, v: 0},
+{ t: "可以，但节奏慢一点比较好", a: 0, v: 1},
+{ t: "有被入侵的感觉，私人领地不能动", a: 0, v: 2}]},
+{ axis: "avo", tag: "亲密回避", text: "你对「依赖一个人」这件事的看法是？",
+opts: [ { t: "互相依赖，本来就是亲密的一部分", a: 0, v: 0},
+{ t: "可以依赖，但要有分寸", a: 0, v: 1},
+{ t: "依赖别人是危险的，靠自己最安全", a: 0, v: 2}]}
+];
+
+// ---------------- 四型结果 ----------------
+var TYPES = {
+secure: { name: "安全型", en: "Secure", img: "card-secure.jpg",
+one: "爱得稳，也接得住爱——你是关系里的定海神针。",
+traits: ["有需求会直接说，不靠猜心游戏", "吵架对事不对人，冷静下来能复盘", "给对方空间，也享受亲密，不黏不逃"],
+advice: ["继续保持「有话直说」，这是你的超能力", "别总当情绪消防员，也要允许自己被照顾一次"],
+best: "几乎所有类型（尤其能把焦虑型慢慢带稳）", clash: "恐惧型（忽冷忽热，最耗你的耐心）"},
+anxious: { name: "焦虑型", en: "Anxious", img: "card-anxious.jpg",
+one: "你不是作，是太在乎——你的爱像雷达，24 小时扫描对方的情绪。",
+traits: ["消息秒回，也盼着对方秒回", "对冷淡信号极度敏感，容易脑补最坏结局", "需要反复确认「你还爱我吗」才安心"],
+advice: ["开口前先分清：这是事实，还是我的脑补？", "给自己建一个不靠回应供能的日常，安全感先自己产一半"],
+best: "安全型（稳稳接住你，还给你确定性）", clash: "回避型（你追他逃，经典追逃局）"},
+avoidant: { name: "回避型", en: "Avoidant", img: "card-avoidant.jpg",
+one: "你不是冷漠，是把「需要别人」这件事，练成了自己扛。",
+traits: ["亲密一升温，就想退回自己的安全区", "难受习惯自己消化，很少开口求助", "独立到让对方觉得，好像怎么都融不进你的生活"],
+advice: ["把「我想一个人静静」说出口，而不是直接消失", "分享感受不用一次交底，一次一小步就好"],
+best: "安全型（不逼你交底，给你空间也给你稳）", clash: "焦虑型（你越退他越追，双双内耗）"},
+fearful: { name: "恐惧型", en: "Fearful", img: "card-fearful.jpg",
+one: "你同时踩着油门和刹车——想靠近，又怕靠近之后的疼。",
+traits: ["热情的时候很黏人，受伤的时候秒撤退", "情绪像过山车，对方常常跟不上你的切换", "越喜欢越害怕，干脆先推开再说"],
+advice: ["情绪上头时先暂停 20 分钟，再决定要不要说狠话", "先在低压、稳定的人际关系里，练习「不逃跑」"],
+best: "安全型（稳定和耐心，是你的解药）", clash: "恐惧型同类（两台过山车对撞，双倍刺激）"}
+};
+var ORDER = ["secure", "anxious", "avoidant", "fearful"];
+
+// ---------------- 状态与流程 ----------------
+var answers = [];
+var current = 0;
+var myKey = null, myAnx = 0, myAvo = 0;
+
+var el = function (id) { return document.getElementById(id);};
+var screens = { start: el("screen-start"), quiz: el("screen-quiz"), result: el("screen-result")};
+function show(name) {
+screens.start.classList.toggle("hidden", name!== "start");
+screens.quiz.classList.toggle("hidden", name!== "quiz");
+screens.result.classList.toggle("hidden", name!== "result");
+window.scrollTo({ top: 0, behavior: "smooth"});
+}
+
+function renderQuestion() {
+var q = QUESTIONS[current];
+el("q-now").textContent = current + 1;
+el("q-dim-label").textContent = q.tag;
+el("q-bar").style.width = Math.round((current / QUESTIONS.length) * 100) + "%";
+el("q-tag").textContent = "第 " + (current + 1) + " 题 · " + q.tag;
+el("q-text").textContent = q.text;
+el("btn-back").disabled = current === 0;
+var box = el("q-opts");
+box.innerHTML = "";
+q.opts.forEach(function (opt, i) {
+var b = document.createElement("button");
+b.type = "button";
+b.className = "opt" + (answers[current] === i? " picked": "");
+var key = document.createElement("span");
+key.className = "opt-key";
+key.textContent = ["A", "B", "C"][i];
+b.appendChild(key);
+b.appendChild(document.createTextNode(opt.t));
+b.addEventListener("click", function () { pick(i);});
+box.appendChild(b);
+});
+}
+
+function pick(i) {
+answers[current] = i;
+renderQuestion();
+setTimeout(function () {
+if (current < QUESTIONS.length - 1) { current++; renderQuestion();}
+else { finish();}
+}, 160);
+}
+
+function finish() {
+el("q-bar").style.width = "100%";
+var anx = 0, avo = 0;
+QUESTIONS.forEach(function (q, i) { var o = q.opts[answers[i]]; anx += o.a; avo += o.v;});
+myAnx = anx; myAvo = avo;
+var hiA = anx >= 5, hiV = avo >= 5;
+myKey = hiA && hiV? "fearful": hiA? "anxious": hiV? "avoidant": "secure";
+renderResult(myKey);
+show("result");
+}
+
+function axisRow(label, val) {
+var row = document.createElement("div");
+row.className = "axis-row";
+var lab = document.createElement("span"); lab.className = "lab"; lab.textContent = label;
+var track = document.createElement("div"); track.className = "axis-track";
+var fill = document.createElement("div"); fill.className = "axis-fill";
+track.appendChild(fill);
+var v = document.createElement("span"); v.className = "axis-val"; v.textContent = val + " / 10";
+row.appendChild(lab); row.appendChild(track); row.appendChild(v);
+requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = (val * 10) + "%";});});
+return row;
+}
+
+function fillList(ul, items) {
+ul.innerHTML = "";
+items.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li);});
+}
+
+function renderResult(key) {
+var t = TYPES[key];
+el("r-img").src = t.img;
+el("r-img").alt = t.name + " 依恋类型结果卡";
+el("r-name").textContent = t.name;
+el("r-one").textContent = t.one;
+var ax = el("r-axes");
+ax.innerHTML = "";
+ax.appendChild(axisRow("依恋焦虑", myAnx));
+ax.appendChild(axisRow("亲密回避", myAvo));
+fillList(el("r-traits"), t.traits);
+fillList(el("r-advice"), t.advice);
+var p = el("r-pair");
+p.innerHTML = "";
+p.appendChild(document.createTextNode("最合拍："));
+var b1 = document.createElement("b"); b1.textContent = t.best; p.appendChild(b1);
+p.appendChild(document.createElement("br"));
+p.appendChild(document.createTextNode("最拉扯："));
+var b2 = document.createElement("b"); b2.textContent = t.clash; p.appendChild(b2);
+el("share-toast").textContent = "";
+}
+
+function copyText(text, toastEl, okMsg) {
+function done() { toastEl.textContent = okMsg;}
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();}
+catch (e) { toastEl.textContent = "复制失败，请长按手动复制：" + text;}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+
+el("btn-share").addEventListener("click", function () {
+if (!myKey) return;
+var t = TYPES[myKey];
+copyText("我的依恋类型是：" + t.one + " 你是哪型？评论区对号入座 #依恋类型 #恋爱心理 #趣味测试", el("share-toast"), "已复制！去小红书评论区粘贴，看看谁跟你同一型");
+});
+el("btn-start").addEventListener("click", function () { answers = []; current = 0; myKey = null; renderQuestion(); show("quiz");});
+el("btn-restart").addEventListener("click", function () { answers = []; current = 0; myKey = null; renderQuestion(); show("quiz");});
+el("btn-back").addEventListener("click", function () { if (current > 0) { current--; renderQuestion();}});
+el("btn-quit").addEventListener("click", function () { show("start");});
+
+// ---------------- 四型一览 ----------------
+var grid = el("atlas-grid");
+ORDER.forEach(function (key) {
+var t = TYPES[key];
+var b = document.createElement("button");
+b.type = "button";
+b.className = "atlas-item";
+var img = document.createElement("img");
+img.src = t.img; img.alt = t.name; img.loading = "lazy";
+var lab = document.createElement("div");
+lab.className = "atlas-lab";
+lab.textContent = t.name;
+b.appendChild(img); b.appendChild(lab);
+b.addEventListener("click", function () { showDetail(key);});
+grid.appendChild(b);
+});
+function showDetail(key) {
+var t = TYPES[key];
+var d = el("atlas-detail");
+d.classList.remove("hidden");
+d.innerHTML = "";
+var h = document.createElement("h3");
+h.textContent = t.name + " · " + t.en;
+d.appendChild(h);
+var p = document.createElement("p"); p.textContent = t.one; d.appendChild(p);
+var tr = document.createElement("p"); tr.textContent = "恋爱里的样子：" + t.traits.join("；"); d.appendChild(tr);
+var pr = document.createElement("p"); pr.textContent = "最合拍：" + t.best + "｜最拉扯：" + t.clash; d.appendChild(pr);
+d.scrollIntoView({ behavior: "smooth", block: "nearest"});
+}
+</script>
+</body>
+</html>
