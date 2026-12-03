@@ -1,6 +1,6 @@
 /* 隐世庭院离线缓存：壳与图、字体先行；语音和音乐播过才缓存，不预下载那十几 MB。
    改版时把 VERSION 加一，旧缓存会在激活时清掉。 */
-const VERSION = 'yinshe-v3'
+const VERSION = 'yinshe-v4'
 const SHELL_CACHE = `${VERSION}-shell`
 const RUNTIME_CACHE = `${VERSION}-runtime`
 
