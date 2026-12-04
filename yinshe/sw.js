@@ -1,6 +1,7 @@
-/* 隐世庭院离线缓存：壳与图、字体先行；语音和音乐播过才缓存，不预下载那十几 MB。
+/* 隐世庭院（六人线）离线缓存：壳、字体、头像与鹿眠的脸先行；
+   场景大图、语音和音乐播过/看过才缓存，不预下载那几十 MB。
    改版时把 VERSION 加一，旧缓存会在激活时清掉。 */
-const VERSION = 'yinshe-v4'
+const VERSION = 'yinshe-six-v1'
 const SHELL_CACHE = `${VERSION}-shell`
 const RUNTIME_CACHE = `${VERSION}-runtime`
 
@@ -20,8 +21,13 @@ const SHELL_URLS = [
   '/yinshe/art/lumin-smile.webp',
   '/yinshe/art/lumin-shy.webp',
   '/yinshe/art/lumin-tired.webp',
+  '/yinshe/art/face-chengchuan.jpg',
+  '/yinshe/art/face-chiye.jpg',
+  '/yinshe/art/face-lumin.jpg',
+  '/yinshe/art/face-mutang.jpg',
+  '/yinshe/art/face-weier.jpg',
+  '/yinshe/art/face-wulv.jpg',
   '/yinshe/art/event-hero.jpg',
-  '/yinshe/art/home-courtyard.jpg',
   '/yinshe/art/memory-book.jpg',
 ]
 
@@ -65,7 +71,7 @@ self.addEventListener('fetch', (event) => {
 
   // 带哈希的构建产物、图片、字体、音频：缓存优先，第一次取到就存下来
   if (
-    url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/yinshe/assets/') ||
     url.pathname.startsWith('/yinshe/art/') ||
     url.pathname.startsWith('/yinshe/fonts/') ||
     url.pathname.startsWith('/yinshe/audio/') ||
