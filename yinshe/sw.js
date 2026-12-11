@@ -1,7 +1,7 @@
-/* 隐世庭院（六人线）离线缓存：壳、字体、头像与鹿眠的脸先行；
+/* 隐世庭院（六人线）离线缓存：壳、字体、头像与六人的表情脸先行；
    场景大图、语音和音乐播过/看过才缓存，不预下载那几十 MB。
    改版时把 VERSION 加一，旧缓存会在激活时清掉。 */
-const VERSION = 'yinshe-six-v1'
+const VERSION = 'yinshe-six-v2'
 const SHELL_CACHE = `${VERSION}-shell`
 const RUNTIME_CACHE = `${VERSION}-runtime`
 
@@ -21,6 +21,26 @@ const SHELL_URLS = [
   '/yinshe/art/lumin-smile.webp',
   '/yinshe/art/lumin-shy.webp',
   '/yinshe/art/lumin-tired.webp',
+  '/yinshe/art/chengchuan-calm.webp',
+  '/yinshe/art/chengchuan-smile.webp',
+  '/yinshe/art/chengchuan-shy.webp',
+  '/yinshe/art/chengchuan-tired.webp',
+  '/yinshe/art/chiye-calm.webp',
+  '/yinshe/art/chiye-smile.webp',
+  '/yinshe/art/chiye-shy.webp',
+  '/yinshe/art/chiye-tired.webp',
+  '/yinshe/art/wulv-calm.webp',
+  '/yinshe/art/wulv-smile.webp',
+  '/yinshe/art/wulv-shy.webp',
+  '/yinshe/art/wulv-tired.webp',
+  '/yinshe/art/mutang-calm.webp',
+  '/yinshe/art/mutang-smile.webp',
+  '/yinshe/art/mutang-shy.webp',
+  '/yinshe/art/mutang-tired.webp',
+  '/yinshe/art/weier-calm.webp',
+  '/yinshe/art/weier-smile.webp',
+  '/yinshe/art/weier-shy.webp',
+  '/yinshe/art/weier-tired.webp',
   '/yinshe/art/face-chengchuan.jpg',
   '/yinshe/art/face-chiye.jpg',
   '/yinshe/art/face-lumin.jpg',
