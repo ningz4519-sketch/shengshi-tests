@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First 10 — Your first 10 users, this week</title>
+<meta name="description" content="Paste your product URL. Get 10 concrete actions to find your first 10 users, plus ready-to-post X copy and outreach scripts. Free, no sign-up.">
+<meta property="og:title" content="First 10 — Your first 10 users, this week">
+<meta property="og:description" content="Paste your product URL. Get 10 concrete actions to find your first 10 users, plus ready-to-post X copy and outreach scripts.">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --panel2:#0f1730; --line:#26335e;
+    --text:#eef1ff; --muted:#a7b1d6; --accent:#ffb340; --accent2:#ff5c7a;
+    --green:#3ddc97; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1000px 600px at 80% -10%,#1d2a5e 0%,transparent 60%),
+               radial-gradient(800px 500px at 0% 110%,#3a1740 0%,transparent 55%),var(--bg);
+    color:var(--text); line-height:1.55; min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 80px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#1a1005;flex:none}
+  .brand{font-weight:800;font-size:20px;letter-spacing:.2px}
+  .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  .badge{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);
+    padding:5px 10px;border-radius:999px;white-space:nowrap}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:26px 0 10px}
+  h1 .hl{background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 26px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--muted);margin:0 0 7px}
+  input[type=url],input[type=text],input[type=password],select,textarea{
+    width:100%;background:#0a0f22;border:1px solid var(--line);border-radius:12px;
+    color:var(--text);padding:13px 14px;font-size:16px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  button{cursor:pointer;border:0;border-radius:12px;font-weight:700}
+  .cta{width:100%;padding:16px;font-size:17px;color:#1a1005;
+    background:linear-gradient(90deg,var(--accent),#ff8a5c);transition:transform .08s}
+  .cta:hover{transform:translateY(-1px)}
+  .cta:disabled{opacity:.55;cursor:wait;transform:none}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--text);
+    padding:9px 14px;font-size:14px}
+  .ghost:hover{border-color:var(--accent)}
+  .small{font-size:13px}
+  .muted{color:var(--muted)}
+  .status{font-size:14px;color:var(--muted);min-height:20px;margin-top:10px}
+  .status b{color:var(--green)}
+  details{margin-top:14px}
+  summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
+  details .field{margin-top:12px}
+  .dots{display:flex;gap:7px;margin:14px 0 4px;flex-wrap:wrap}
+  .dot{width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);
+    transition:all .25s}
+  .dot.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#1a1005;font-weight:800}
+  h2{font-size:24px;margin:30px 0 6px}
+  h3{font-size:18px;margin:0 0 6px}
+  .action{display:flex;gap:14px}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;font-weight:800;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1005;
+    display:flex;align-items:center;justify-content:center}
+  .action .body{flex:1;min-width:0}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+  .tag b{color:var(--text)}
+  .action ol{margin:8px 0 4px;padding-left:20px}
+  .action li{margin:4px 0}
+  .script{background:#0a0f22;border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;white-space:pre-wrap;word-break:break-word;font-size:15px;margin:10px 0}
+  .copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .check{display:flex;gap:10px;align-items:flex-start}
+  .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+  .done h3{text-decoration:line-through;color:var(--muted)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+  footer{color:var(--muted);font-size:13.5px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+  a{color:var(--accent)}
+  .hidden{display:none}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#1c2a55;border:1px solid var(--line);color:var(--text);padding:11px 18px;
+    border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">10</div>
+    <div class="brand">First 10<small>the first-users agent</small></div>
+    <div class="badge">🎄 Merry Shipmas build</div>
+  </header>
+
+  <h1>Shipping is easy.<br>Your <span class="hl">first 10 users</span> are the hard part.</h1>
+  <p class="sub">Paste your product URL. This agent reads your page, works out who it's for,
+  and hands you <b>10 concrete actions</b> to find your first 10 real users this week —
+  plus ready-to-post X copy and outreach scripts. No sign-up, nothing to install.</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="url">Your product URL</label>
+      <input type="url" id="url" placeholder="https://your-product.com" autocomplete="url">
+      <div class="hint">We read the page title &amp; description to tailor the plan. Nothing is stored on a server.</div>
+    </div>
+    <div class="field">
+      <label for="desc">One line: what does it do, and for whom? <span class="muted">(optional, but helps a lot)</span></label>
+      <input type="text" id="desc" placeholder="e.g. Turns meeting recordings into action items for remote teams">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="stage">Where are you?</label>
+        <select id="stage">
+          <option value="zero">Just launched — 0 users</option>
+          <option value="few">A few users, want 10 real ones</option>
+          <option value="waitlist">Waitlist / landing page only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="budget">Budget for this</label>
+        <select id="budget">
+          <option value="free">$0 — free channels only</option>
+          <option value="small">Up to $50 if it clearly works</option>
+        </select>
+      </div>
+    </div>
+    <button class="cta" id="go">Get my 10 actions →</button>
+    <div class="status" id="status"></div>
+    <details>
+      <summary>Optional: sharpen the plan with your own AI key</summary>
+      <div class="field">
+        <label for="apikey">API key (OpenAI-compatible)</label>
+        <input type="password" id="apikey" placeholder="sk-…  (stored only in your browser)">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="baseurl">Base URL</label>
+          <input type="text" id="baseurl" value="https://api.openai.com/v1">
+        </div>
+        <div class="field">
+          <label for="model">Model</label>
+          <input type="text" id="model" value="gpt-4o-mini">
+        </div>
+      </div>
+      <div class="hint">With a key, the agent rewrites the plan with an LLM. Without one, the built-in
+      playbook engine still produces a full, specific plan — try it first.</div>
+    </details>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="card">
+      <h3 id="planTitle">Your first-10 plan</h3>
+      <p class="muted" id="planIntro" style="margin:4px 0 0"></p>
+      <div class="dots" id="dots"></div>
+      <div class="hint" id="progressHint">Tick off actions as you ship them. Each one is sized to land 1–3 users — you don't need all ten to hit ten.</div>
+      <div class="toolbar">
+        <button class="ghost" id="download">⬇ Download plan (.md)</button>
+        <button class="ghost" id="copyAll">Copy whole plan</button>
+        <button class="ghost" id="shareX">Post my plan on X</button>
+      </div>
+    </div>
+    <h2>The 10 actions</h2>
+    <div id="actions"></div>
+    <h2>Ready-to-post X copy</h2>
+    <p class="muted">Three angles: the launch, the story, the pain. Edit one line to sound like you, then post.</p>
+    <div id="posts"></div>
+    <h2>Outreach scripts</h2>
+    <p class="muted">Two DMs that don't feel like spam — because they start from the other person's problem, not your product.</p>
+    <div id="dms"></div>
+  </div>
+
+  <footer>
+    <p><b>First 10</b> is an agent you can hire: give it a product, it returns a week of
+    user-acquisition moves you can actually execute. Built during
+    <a href="https://merryshipmas.com" target="_blank" rel="noopener">Merry Shipmas</a>
+    for the Fetch.ai “Get your agent hired” challenge — ASI:One listing in progress.
+    Found it useful? Tell one builder who's staring at zero users.</p>
+  </footer>
+</div>
+<div class="toast" id="toast">Copied</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),1600); }
+async function copyText(text){ try{ await navigator.clipboard.writeText(text); toast("Copied ✓"); }
+  catch(e){ toast("Copy failed — select and copy manually"); } }
+
+/* ---------- read the product page ---------- */
+async function fetchPageMeta(url){
+  const proxies = [
+    "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+    "https://corsproxy.io/?url=" + encodeURIComponent(url)
+  ];
+  for (const p of proxies){
+    try{
+      const ctrl = new AbortController();
+      const timer = setTimeout(()=>ctrl.abort(), 7000);
+      const res = await fetch(p, {signal: ctrl.signal});
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const html = await res.text();
+      if (!html || html.length < 80) continue;
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const pick = sel => (doc.querySelector(sel)?.getAttribute("content") || "").trim();
+      const title = (doc.title || "").trim();
+      const desc = pick('meta[name="description"]') || pick('meta[property="og:description"]');
+      const ogTitle = pick('meta[property="og:title"]');
+      const h1 = (doc.querySelector("h1")?.textContent || "").trim().replace(/\s+/g," ");
+      if (title || desc || h1) return {title, desc, ogTitle, h1};
+    }catch(e){ /* try next proxy */ }
+  }
+  return null;
+}
+function productName(url, meta){
+  const host = (()=>{ try{ return new URL(url).hostname.replace(/^www\./,""); }catch(e){ return url; } })();
+  const base = host.split(".")[0];
+  const pretty = base ? base.charAt(0).toUpperCase() + base.slice(1) : "Your product";
+  if (meta){
+    const cand = (meta.ogTitle || meta.title || "").split(/[|\-–—:·]/)[0].trim();
+    if (cand && cand.length >= 2 && cand.length <= 40) return cand;
+  }
+  return pretty;
+}
+
+/* ---------- classify ---------- */
+const CATEGORIES = [
+  {id:"devtool", label:"developer tool", audience:"developers",
+   keys:["api","sdk","developer","code","github","cli","deploy","database","open source","programming","devops","backend","frontend","framework","library","debug"],
+   subs:["r/programming","r/webdev","r/SideProject"], communities:["Indie Hackers","Hacker News (Show HN)","dev.to"],
+   pain:"shipping and maintaining software"},
+  {id:"aitool", label:"AI tool", audience:"AI-curious builders and creators",
+   keys:["ai ","artificial intelligence","gpt","llm","chatbot","agent","generate","prompt","machine learning","automation"],
+   subs:["r/artificial","r/ChatGPT","r/SideProject"], communities:["Indie Hackers","Product Hunt","X build-in-public"],
+   pain:"doing repetitive work by hand"},
+  {id:"game", label:"game", audience:"players",
+   keys:["game","play","puzzle","quest","arcade","multiplayer","rpg","level"],
+   subs:["r/WebGames","r/IndieGaming","r/playmygame"], communities:["itch.io","Discord game servers","X #indiedev"],
+   pain:"finding a game worth their next 10 minutes"},
+  {id:"saas", label:"B2B SaaS", audience:"small teams and operators",
+   keys:["team","workflow","crm","invoice","analytics","dashboard","business","sales","marketing","productivity","meeting","project management","saas"],
+   subs:["r/smallbusiness","r/Entrepreneur","r/SaaS"], communities:["Indie Hackers","Product Hunt","relevant Slack/Discord ops communities"],
+   pain:"manual, error-prone operations work"},
+  {id:"creator", label:"creator tool", audience:"creators",
+   keys:["video","photo","image","design","music","podcast","content","creator","thumbnail","edit","stream"],
+   subs:["r/NewTubers","r/contentcreation","r/SideProject"], communities:["creator Discords","Product Hunt","X creator circles"],
+   pain:"producing content consistently without burning out"},
+  {id:"consumer", label:"consumer app", audience:"everyday users",
+   keys:["fitness","health","habit","food","recipe","travel","budget","learn","study","language","sleep","mindfulness","dating","pet"],
+   subs:["r/selfimprovement","r/getdisciplined","r/SideProject"], communities:["Product Hunt","niche subreddits for the habit","TikTok/Reels comment sections"],
+   pain:"sticking with a good habit"},
+  {id:"marketplace", label:"marketplace", audience:"buyers and sellers in your niche",
+   keys:["marketplace","buy","sell","shop","store","booking","rent","hire","freelance"],
+   subs:["r/Entrepreneur","r/smallbusiness","r/SideProject"], communities:["Indie Hackers","niche Facebook groups","local community boards"],
+   pain:"finding trustworthy counterparties"},
+];
+function classify(text){
+  const t = " " + text.toLowerCase() + " ";
+  let best = null, bestScore = 0;
+  for (const c of CATEGORIES){
+    let s = 0;
+    for (const k of c.keys) if (t.includes(k)) s++;
+    if (s > bestScore){ bestScore = s; best = c; }
+  }
+  return best || {id:"general", label:"new product", audience:"early adopters",
+    subs:["r/SideProject","r/Entrepreneur","r/startups"],
+    communities:["Indie Hackers","Product Hunt","X build-in-public"],
+    pain:"the problem you built this for"};
+}
+
+/* ---------- plan engine ---------- */
+function buildPlan(p){
+  const {name, url, oneLiner, cat, stage, budget} = p;
+  const aud = cat.audience, subs = cat.subs, comms = cat.communities;
+  const value = oneLiner || `${name} — a ${cat.label} for ${aud}`;
+  const stageNote = stage === "waitlist"
+    ? "You're pre-launch, so every action below sells the waitlist spot, not the product. A waitlist signup who replies to your email counts as a user."
+    : stage === "few"
+    ? "You have a few users already — actions 1, 6 and 9 turn them into your recruiting channel."
+    : "You are at zero, so the order matters: borrow other people's audiences first, build your own last.";
+  const actions = [
+    {title:`Answer 5 live questions where ${aud} already complain`,
+     why:`People describing ${cat.pain} in public are pre-sold. One genuinely useful answer beats 100 cold posts.`,
+     time:"45 min", users:"1–3",
+     steps:[
+       `Search Reddit and X for: "${cat.pain}" + "how do you" / "any tool for" / "frustrated". Sort by newest.`,
+       `Pick 5 threads from the last 7 days. Answer the question fully first — no link in the first two sentences.`,
+       `End with one honest line: "I built ${name} for exactly this, happy to share if useful." Only drop the link if asked, or where self-promo is allowed.`],
+     script:`Saw your post about ${cat.pain} — I hit the same wall. What worked for me: [your specific tip]. I ended up building ${name} (${url}) to automate it. Want me to run your case through it and send you the result? No sign-up needed.`},
+    {title:`Post the build story in ${subs[0]} and ${subs[1]}`,
+     why:`${subs[0]} rewards "I made this, here's what I learned" over "check out my product". Story first, link last.`,
+     time:"30 min", users:"1–3",
+     steps:[
+       `Title formula: "I got tired of ${cat.pain}, so I built ${name}. Here's what week 1 taught me."`,
+       `Body: the problem in 2 lines, what you built, one screenshot or 20-second clip, one thing that surprised you.`,
+       `Close by asking for brutal feedback, not sign-ups. Reply to every comment within the hour.`],
+     script:`Title: I got tired of ${cat.pain}, so I built ${name}\n\n${value}. It's live here: ${url}\n\nNot looking for praise — tell me the first thing that confuses you and I'll fix it today.`},
+    {title:"DM 20 people who posted about the problem this week",
+     why:"20 warm DMs at a 10–20% reply rate is 2–4 real conversations — the fastest path to user #1–#4.",
+     time:"60 min", users:"2–4",
+     steps:[
+       `Build the list from action 1's searches plus X search: "${cat.pain}" min_faves:0, filter to people (not brands).`,
+       `Send the warm DM below. Personalise the first line with something from their post — no copy-paste smell.`,
+       `Offer to do the first run for them. Concierge onboarding converts 5–10× better than a sign-up link.`],
+     script:`Hey — your post about ${cat.pain} is exactly why I built ${name}. It's ${value.toLowerCase()}.\n\nWant me to set it up on your case and send you the result? Takes me 5 minutes, you just tell me if it's useful.`},
+    {title:`Launch on Product Hunt — but pre-warm 30 supporters first`,
+     why:"Product Hunt without pre-warming is a lottery ticket. With 30 people ready to comment in hour one, it becomes a channel.",
+     time:"2 hrs + launch day", users:"2–5",
+     steps:[
+       `This week: comment genuinely on 10 launches in your category. Makers remember names.`,
+       `Line up 30 people (actions 1–3 contacts count) who'll try it on launch morning and leave a real comment.`,
+       `Launch Tue–Thu, 00:01 PT. First comment = your story + one question for hunters. Reply to everything.`],
+     script:`${name} is live on Product Hunt today 🚀\n\n${value}.\n\nBuilt it because ${cat.pain} was eating my week. First 10 users get my personal onboarding — link in bio. Roast it, please.`},
+    {title:`Show HN / Indie Hackers milestone post`,
+     why:`${comms[0]} readers are ${aud} who reward honesty about numbers. "0 users, here's my plan" is a genre that works.`,
+     time:"40 min", users:"1–3",
+     steps:[
+       `Post on ${comms[0]}: what ${name} does, why you built it, current user count (say the real number, even if it's 0).`,
+       `Share one concrete lesson or number from building it — that's the part people upvote.`,
+       `End with: "Looking for 10 beta users this week — I'll personally onboard each one."`],
+     script:`Show HN: ${name} — ${value}\n\nI built this after one too many rounds of ${cat.pain}. It's free to try: ${url}\n\nLooking for my first 10 users this week. I'll onboard you personally and fix whatever breaks.`},
+    {title:"Turn every early user into a recruiter",
+     why:"One happy user who brings a friend is worth 50 impressions. You have to ask, specifically and at the right moment.",
+     time:"15 min", users:"1–3",
+     steps:[
+       `After someone gets value (not at sign-up), send the ask below. Timing is everything.`,
+       `Give them something to forward: a result, a screenshot, a shareable output — not your homepage.`,
+       `Thank every referral publicly (with permission). Social proof compounds.`],
+     script:`Glad ${name} helped! Quick favour: know one other person dealing with ${cat.pain}? Forward them this and I'll onboard them personally too. First 10 users get that treatment — you're #${"{n}"}.`},
+    {title:"Build-in-public thread: 7 days, 1 post a day",
+     why:"A public countdown to 10 users is a story people follow. Each post is a new lottery ticket with the same audience warming up.",
+     time:"15 min/day", users:"1–3",
+     steps:[
+       `Day 1: "I have 0 users. Here's my plan to get 10 this week." Pin it.`,
+       `Days 2–6: one result, one lesson, one screenshot per day. Tag nobody, beg nobody.`,
+       `Day 7: report the real number, whatever it is, and what you'd do differently. Honesty is the hook.`],
+     script:`Day 1 of getting ${name} to 10 users.\n\nCurrent count: 0. ${value}.\n\nThis week I'll post every move I make — what worked, what flopped. Follow along, or be user #1: ${url}`},
+    {title:`Get listed where ${aud} browse for tools`,
+     why:"Directories are slow but permanent. One good listing keeps sending trickle traffic while you sleep.",
+     time:"60 min", users:"1–2",
+     steps:[
+       `Submit ${name} to 5 directories your audience actually reads (start with the ones ranking on Google for "${cat.label} tools").`,
+       `Reuse the same one-liner everywhere: "${value}" — consistency makes you look established.`,
+       `Add UTM tags per directory so you learn which one sends real users.`],
+     script:`${name} — ${value}. Free to start: ${url}`},
+    {title:"Offer a free teardown / audit in one community",
+     why:`Free expert help is the oldest user-acquisition trick that still works, because ${aud} trust people who show their work.`,
+     time:"90 min", users:"2–4",
+     steps:[
+       `In ${comms[1] !== comms[0] ? comms[1] : comms[2]}, offer: "I'll audit your current setup for ${cat.pain} free, 5 spots this week."`,
+       `Do the audits manually, deliver real insight, show where ${name} automates it.`,
+       `Convert the happiest 2–3 into users on the spot; ask the rest for a testimonial.`],
+     script:`Free offer for 5 people: send me how you currently handle ${cat.pain} and I'll send back a teardown with 3 fixes — no pitch. I built ${name} in this space and want to see real workflows.`},
+    {title: budget === "small"
+        ? "Spend $50 on one micro-creator, not on ads"
+        : "Borrow a micro-creator's audience with a useful guest post",
+     why: budget === "small"
+        ? "A $50 shoutout from a 2k-follower niche creator outperforms $50 of ads at your stage — trust transfers."
+        : "A genuinely useful guest post in a niche newsletter or blog puts you in front of exactly the right 500 people.",
+     time:"60 min", users:"2–5",
+     steps: budget === "small" ? [
+       `Find 10 creators with 1k–10k followers who talk to ${aud}. Check their comments are real people.`,
+       `Offer $50 + free lifetime access for one honest post/story using ${name} on a real task.`,
+       `Give them a unique link. If it brings 3+ users, repeat weekly; if not, you learned cheap.`] : [
+       `List 5 niche newsletters/blogs ${aud} read. Pitch a practical post, not a product announcement.`,
+       `Write the post around ${cat.pain}: 3 tactics, with ${name} as tactic #3, mentioned once.`,
+       `Ask for one link with UTM tags. Thank the editor publicly when it runs.`],
+     script:`Hi — I read your stuff on ${cat.pain}. I built ${name} (${value.toLowerCase()}) and I'm looking for my first 10 users.\n\n${budget === "small" ? "Would you try it on a real task and post your honest take? I'll pay $50 + lifetime access, no script from me." : "I'd love to write a practical guest post for your readers — 3 tactics that work, my tool mentioned once at the end. Interested?"}`},
+  ];
+  const posts = [
+    {label:"The launch post", text:`I built ${name} because ${cat.pain} was eating my week.\n\n${value}.\n\nIt's live, it's free to start, and I'm personally onboarding my first 10 users: ${url}\n\nTell me what breaks. I'll fix it today.`},
+    {label:"The story post", text:`Week 1 of ${name}: 0 → 10 users is the whole game.\n\nNo ads. No growth hacks. Just answering questions, DMing people with the problem, and shipping fixes in public.\n\nDay 1 starts now: ${url}`},
+    {label:"The pain post", text:`Unpopular opinion: ${aud} don't have a tools problem, they have a "${cat.pain}" problem.\n\nI spent months doing it by hand before building ${name}: ${url}\n\nWhat's your current workaround? Genuinely curious.`},
+  ];
+  const dms = [
+    {label:"Warm DM — they posted about the problem",
+     text:`Hey — saw your post about ${cat.pain}. I built ${name} for exactly that (${value.toLowerCase()}).\n\nWant me to run your case through it and send you the result? No sign-up, and if it's useless I'll never bother you again.`},
+    {label:"Peer DM — a fellow builder / creator",
+     text:`Hey — I'm getting ${name} to its first 10 users this week and doing personal onboarding for each one.\n\nIt's ${value.toLowerCase()}: ${url}\n\nTry it for 5 minutes and tell me the first thing that annoys you? I'll return the favour on your launch.`},
+  ];
+  return {stageNote, actions, posts, dms};
+}
+
+/* ---------- render ---------- */
+let current = null; // {p, plan}
+function planMarkdown(){
+  const {p, plan} = current;
+  let md = `# First 10 plan — ${p.name}\n\n${p.url}\n\n${p.oneLiner || ""}\n\n${plan.stageNote}\n\n## The 10 actions\n`;
+  plan.actions.forEach((a,i)=>{
+    md += `\n### ${i+1}. ${a.title}\n- Why: ${a.why}\n- Time: ${a.time} · Expected users: ${a.users}\n`;
+    a.steps.forEach(s=>{ md += `- ${s}\n`; });
+    if (a.script) md += `\n> ${a.script.replace(/\n/g,"\n> ")}\n`;
+  });
+  md += `\n## X posts\n`;
+  plan.posts.forEach(x=>{ md += `\n**${x.label}**\n\n${x.text}\n`; });
+  md += `\n## Outreach scripts\n`;
+  plan.dms.forEach(x=>{ md += `\n**${x.label}**\n\n${x.text}\n`; });
+  md += `\n---\nGenerated with First 10 — your first 10 users, this week.\n`;
+  return md;
+}
+function render(p, plan){
+  current = {p, plan};
+  $("results").classList.remove("hidden");
+  $("planTitle").textContent = `Your first-10 plan for ${p.name}`;
+  $("planIntro").textContent = plan.stageNote;
+  const dots = $("dots"); dots.innerHTML = "";
+  for (let i=0;i<10;i++){ const d=document.createElement("div"); d.className="dot"; d.textContent=i+1; dots.appendChild(d); }
+  const key = "first10-done-" + p.url;
+  let done = [];
+  try{ done = JSON.parse(localStorage.getItem(key) || "[]"); }catch(e){}
+  const paintDots = ()=>{
+    [...dots.children].forEach((d,i)=>d.classList.toggle("on", done.includes(i)));
+    $("progressHint").textContent = done.length
+      ? `${done.length} of 10 actions shipped. ${done.length>=5 ? "You're in the zone where users start compounding." : "Keep going — actions 1–3 usually land the first users."}`
+      : "Tick off actions as you ship them. Each one is sized to land 1–3 users — you don't need all ten to hit ten.";
+  };
+  const act = $("actions"); act.innerHTML = "";
+  plan.actions.forEach((a,i)=>{
+    const card = document.createElement("div"); card.className = "card action" + (done.includes(i) ? " done" : "");
+    card.innerHTML = `<div class="num">${i+1}</div><div class="body">
+      <div class="check"><input type="checkbox" ${done.includes(i)?"checked":""} aria-label="Mark action ${i+1} done">
+      <h3>${esc(a.title)}</h3></div>
+      <p class="muted" style="margin:2px 0 0">${esc(a.why)}</p>
+      <div class="meta"><span class="tag">⏱ <b>${esc(a.time)}</b></span><span class="tag">🎯 <b>${esc(a.users)} users</b></span></div>
+      <ol>${a.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      ${a.script ? `<div class="script">${esc(a.script)}</div>
+      <div class="copyrow"><button class="ghost small">Copy script</button></div>` : ""}
+    </div>`;
+    const box = card.querySelector("input[type=checkbox]");
+    box.addEventListener("change", ()=>{
+      done = box.checked ? [...new Set([...done,i])] : done.filter(x=>x!==i);
+      try{ localStorage.setItem(key, JSON.stringify(done)); }catch(e){}
+      card.classList.toggle("done", box.checked); paintDots();
+      if (box.checked) toast(`Action ${i+1} shipped 🎉`);
+    });
+    const btn = card.querySelector(".copyrow button");
+    if (btn) btn.addEventListener("click", ()=>copyText(a.script));
+    act.appendChild(card);
+  });
+  const renderScripts = (el, items)=>{
+    el.innerHTML = "";
+    items.forEach(x=>{
+      const card = document.createElement("div"); card.className = "card";
+      card.innerHTML = `<h3>${esc(x.label)}</h3><div class="script">${esc(x.text)}</div>
+        <div class="copyrow"><button class="ghost small">Copy</button>
+        <span class="muted small">${x.text.length} chars</span></div>`;
+      card.querySelector("button").addEventListener("click", ()=>copyText(x.text));
+      el.appendChild(card);
+    });
+  };
+  renderScripts($("posts"), plan.posts);
+  renderScripts($("dms"), plan.dms);
+  paintDots();
+  $("results").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------- optional LLM sharpening (bring your own key) ---------- */
+async function sharpen(p, plan){
+  const key = $("apikey").value.trim();
+  if (!key) return null;
+  const base = ($("baseurl").value.trim() || "https://api.openai.com/v1").replace(/\/$/,"");
+  const model = $("model").value.trim() || "gpt-4o-mini";
+  try{ localStorage.setItem("first10-key", key); localStorage.setItem("first10-base", base);
+       localStorage.setItem("first10-model", model); }catch(e){}
+  const prompt = `You are a blunt, practical growth operator. Rewrite this first-10-users plan for the product below so every action is specific to this product and audience. Keep the exact JSON shape. No generic marketing filler, no invented metrics about the product.\n\nProduct: ${p.name}\nURL: ${p.url}\nWhat it does: ${p.oneLiner || "(see URL)"}\nCategory: ${p.cat.label}; audience: ${p.cat.audience}\n\nPlan JSON:\n${JSON.stringify(plan)}\n\nReturn ONLY valid JSON with keys stageNote, actions (10 items: title, why, time, users, steps[3], script), posts (3 items: label, text), dms (2 items: label, text).`;
+  const res = await fetch(base + "/chat/completions", {
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer " + key},
+    body: JSON.stringify({model, messages:[{role:"user",content:prompt}], temperature:0.7})
+  });
+  if (!res.ok) throw new Error("API " + res.status);
+  const data = await res.json();
+  const text = data.choices?.[0]?.message?.content || "";
+  const json = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+  const out = JSON.parse(json);
+  if (!Array.isArray(out.actions) || out.actions.length < 5) throw new Error("bad shape");
+  return out;
+}
+
+/* ---------- main flow ---------- */
+async function run(){
+  let url = $("url").value.trim();
+  const desc = $("desc").value.trim();
+  if (!url && !desc){ toast("Paste your product URL first"); $("url").focus(); return; }
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  const btn = $("go"), status = $("status");
+  btn.disabled = true; btn.textContent = "Reading your page…";
+  status.textContent = url ? "Fetching your page title & description…" : "Building your plan…";
+  let meta = null;
+  if (url){ try{ meta = await fetchPageMeta(url); }catch(e){} }
+  const name = url ? productName(url, meta) : "Your product";
+  const pageText = [meta?.title, meta?.ogTitle, meta?.desc, meta?.h1, desc, url].filter(Boolean).join(" ");
+  const cat = classify(pageText);
+  const oneLiner = desc || (meta?.desc ? meta.desc.replace(/\s+/g," ").slice(0,160) : "");
+  const p = {name, url: url || "(no URL yet)", oneLiner, cat,
+             stage: $("stage").value, budget: $("budget").value};
+  let plan = buildPlan(p);
+  status.innerHTML = meta
+    ? `Read your page ✓ — treating <b>${esc(name)}</b> as a ${esc(cat.label)} for ${esc(cat.audience)}.`
+    : `Couldn't read the page (some sites block that) — built the plan from your description as a ${esc(cat.label)} for ${esc(cat.audience)}.`;
+  if ($("apikey").value.trim()){
+    btn.textContent = "Sharpening with your AI key…";
+    try{
+      const better = await sharpen(p, plan);
+      if (better){ plan = better; status.innerHTML += " Plan sharpened with your key ✨"; }
+    }catch(e){
+      status.innerHTML += ` <span class="muted">(AI sharpening failed: ${esc(e.message)} — showing the built-in plan.)</span>`;
+    }
+  }
+  render(p, plan);
+  btn.disabled = false; btn.textContent = "Get my 10 actions →";
+}
+$("go").addEventListener("click", run);
+$("url").addEventListener("keydown", e=>{ if (e.key === "Enter") run(); });
+$("download").addEventListener("click", ()=>{
+  if (!current) return;
+  const blob = new Blob([planMarkdown()], {type:"text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "first-10-plan-" + current.p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + ".md";
+  a.click(); URL.revokeObjectURL(a.href);
+});
+$("copyAll").addEventListener("click", ()=>{ if (current) copyText(planMarkdown()); });
+$("shareX").addEventListener("click", ()=>{
+  if (!current) return;
+  const text = `Just got my first-10-users plan for ${current.p.name}. 10 actions, one week, zero ads. Day 1 starts now 🚀`;
+  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank", "noopener");
+});
+try{
+  $("apikey").value = localStorage.getItem("first10-key") || "";
+  $("baseurl").value = localStorage.getItem("first10-base") || $("baseurl").value;
+  $("model").value = localStorage.getItem("first10-model") || $("model").value;
+}catch(e){}
+</script>
+</body>
+</html>
