@@ -198,29 +198,38 @@ async function copyText(text){ try{ await navigator.clipboard.writeText(text); t
 
 /* ---------- read the product page ---------- */
 async function fetchPageMeta(url){
-  const proxies = [
-    "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
-    "https://corsproxy.io/?url=" + encodeURIComponent(url)
+  const enc = encodeURIComponent(url);
+  /* Race the proxies in parallel: measured 2026-12-14, each one fails on
+     some sites (timeout / 401 / 500) but a different one usually succeeds.
+     Sequential tries stacked the timeouts; racing takes the fastest win. */
+  const attempts = [
+    {url: "https://api.allorigins.win/raw?url=" + enc, json: false},
+    {url: "https://api.allorigins.win/get?url=" + enc, json: true},
+    {url: "https://corsproxy.io/?url=" + enc, json: false}
   ];
-  for (const p of proxies){
+  const parse = html => {
+    if (!html || html.length < 80) throw new Error("empty");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const pick = sel => (doc.querySelector(sel)?.getAttribute("content") || "").trim();
+    const title = (doc.title || "").trim();
+    const desc = pick('meta[name="description"]') || pick('meta[property="og:description"]');
+    const ogTitle = pick('meta[property="og:title"]');
+    const h1 = (doc.querySelector("h1")?.textContent || "").trim().replace(/\s+/g," ");
+    if (!(title || desc || h1)) throw new Error("no meta");
+    return {title, desc, ogTitle, h1};
+  };
+  const one = async a => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), 9000);
     try{
-      const ctrl = new AbortController();
-      const timer = setTimeout(()=>ctrl.abort(), 7000);
-      const res = await fetch(p, {signal: ctrl.signal});
-      clearTimeout(timer);
-      if (!res.ok) continue;
-      const html = await res.text();
-      if (!html || html.length < 80) continue;
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const pick = sel => (doc.querySelector(sel)?.getAttribute("content") || "").trim();
-      const title = (doc.title || "").trim();
-      const desc = pick('meta[name="description"]') || pick('meta[property="og:description"]');
-      const ogTitle = pick('meta[property="og:title"]');
-      const h1 = (doc.querySelector("h1")?.textContent || "").trim().replace(/\s+/g," ");
-      if (title || desc || h1) return {title, desc, ogTitle, h1};
-    }catch(e){ /* try next proxy */ }
-  }
-  return null;
+      const res = await fetch(a.url, {signal: ctrl.signal});
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const html = a.json ? (await res.json())?.contents : await res.text();
+      return parse(html);
+    } finally { clearTimeout(timer); }
+  };
+  try{ return await Promise.any(attempts.map(one)); }
+  catch(e){ return null; }
 }
 function productName(url, meta){
   const host = (()=>{ try{ return new URL(url).hostname.replace(/^www\./,""); }catch(e){ return url; } })();
