@@ -1,0 +1,2668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/svg+xml" href="assets/asset-001.svg" />
+<title>中智科技 China Wisdom — 让能源被看见 | 数字化展厅 · 调度大屏 · 数字人讲解</title>
+<meta name="description" content="中智科技（China Wisdom）专注能源与电力行业的数字化体验空间、调度可视化大屏与数字人讲解服务商：智慧营业厅、数字化展厅、调度指挥大屏与数字人讲解，交付项目遍布全国多个省区。" />
+<style>
+  :root{
+    --blue:#1F5C8B;
+    --blue-dark:#143D5E;
+    --blue-deep:#0E2F47;
+    --teal:#00B2A9;
+    --teal-dark:#00857F;
+    --orange:#FF7A1A;
+    --ink:#16222E;
+    --ink-2:#43536A;
+    --ink-3:#6B7B8F;
+    --line:#DCE6EE;
+    --bg:#FFFFFF;
+    --bg-soft:#F3F7FA;
+    --bg-blue:#EAF2F8;
+    --radius:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+  header.scrolled{box-shadow:0 6px 24px rgba(20,61,94,.10)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  .wordmark{display:flex;align-items:center;padding:8px 0;flex-shrink:0;line-height:0}
+  .wordmark img{height:46px;width:auto}
+  nav.main{display:flex;gap:2px}
+  nav.main a{padding:10px 10px;font-size:14.5px;font-weight:500;color:var(--ink-2);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+  nav.main a:hover{color:var(--blue);background:var(--bg-blue)}
+  nav.main a.active{color:var(--blue);font-weight:700}
+  .nav-cta{margin-left:8px;background:var(--blue);color:#fff !important;padding:10px 20px !important;border-radius:8px;font-weight:700 !important}
+  .nav-cta:hover{background:var(--blue-dark) !important;color:#fff !important}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+  .mobile-menu{display:none;border-top:1px solid var(--line);padding:8px 24px 16px;background:#fff}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;font-size:16px;font-weight:500;color:var(--ink-2);border-bottom:1px solid var(--bg-soft)}
+  .mobile-menu a:last-child{border-bottom:none}
+
+  /* ---------- Hero ---------- */
+  /* Hero: one compact band. The introduction sits in a left column;
+     Xiangxiang's clip is anchored to the right of the band so she
+     stands fully on the right, clearly visible — its left edge fades
+     into the dark background so the hall still reads as one scene.
+     (She is centred in the source frame, so a full-bleed cover video
+     could never move her right; the clip therefore occupies the
+     right-hand area, where cover scaling by height keeps her whole
+     figure in frame.) */
+  .hero{position:relative;overflow:hidden;background:#081E33}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,22,38,.95) 0%,rgba(5,22,38,.88) 34%,rgba(5,22,38,.40) 56%,rgba(5,22,38,.10) 76%,rgba(5,22,38,.05) 100%),linear-gradient(180deg,rgba(5,22,38,.35) 0%,rgba(5,22,38,0) 30%,rgba(5,22,38,0) 62%,rgba(5,22,38,.55) 100%)}
+  .hero-video{position:absolute;top:0;bottom:0;right:0;left:auto;display:block;width:68%;height:100%;object-fit:cover;object-position:50% 40%;z-index:0;pointer-events:none;background:url('assets/asset-002.jpg') center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+  /* Still of the presenter in the same right-hand frame, painted under
+     the video: if the clip is slow or cannot play on a visitor's
+     device, she is still standing there — never an empty stage. */
+  .hero-fallback{position:absolute;top:0;bottom:0;right:0;left:auto;display:block;width:68%;height:100%;object-fit:cover;object-position:50% 40%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+  .hero-grid{display:none}
+  .hero-lines{display:none}
+  .hero-inner{position:relative;z-index:2;padding:46px 0 44px;text-align:left}
+  .hero-copy{max-width:600px}
+  .hero .brandline{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .hero .brandline .rule{width:44px;height:3px;background:var(--orange);border-radius:2px}
+  .hero .brandline span{font-size:14px;font-weight:700;letter-spacing:.28em;color:#8FE3DE}
+  .hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.22;font-weight:900;margin:0 0 8px;letter-spacing:.01em;color:#fff}
+  .hero h1 em{font-style:normal;color:#2FD4C8}
+  .hero .enline{font-size:clamp(14px,1.8vw,17px);letter-spacing:.14em;font-weight:500;color:rgba(214,231,242,.72);text-transform:uppercase;margin:0 0 18px}
+  .hero p.lead{font-size:clamp(15.5px,1.8vw,17.5px);color:#D9E7F1;margin:16px 0 0;max-width:560px}
+  .hero p.lead strong{color:#8FE3DE !important}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
+  .hero-actions .btn-primary{background:var(--teal);color:#06281F}
+  .hero-actions .btn-primary:hover{background:#2CC8BE}
+  .hero-actions .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.38);color:#fff}
+  .hero-actions .btn-ghost:hover{border-color:#8FE3DE;color:#fff;background:rgba(255,255,255,.14)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 30px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--blue-dark)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .hero-tags{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;margin-top:22px}
+  .hero-tags li{list-style:none}
+  .hero-tags ul{display:contents}
+  .hero-tags{display:flex}
+  .hero-tags .tag{font-size:15px;font-weight:500;color:#C9DCEA;padding:4px 0}
+  .hero-tags .tag + .tag::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin:0 16px;vertical-align:middle}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .hero-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 16px}
+  .hero-stat b{display:block;font-size:20px;line-height:1.2;color:#fff;font-weight:900}
+  .hero-stat b em{font-style:normal;color:#2FD4C8}
+  .hero-stat span{display:block;font-size:13px;color:#A9C2D4;margin-top:4px;line-height:1.5}
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0}
+  section.alt{background:var(--bg-soft)}
+  .sec-head{max-width:720px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;line-height:1.3;margin:0 0 12px;color:var(--blue-deep)}
+  .sec-head h2::after{content:"";display:block;width:52px;height:4px;background:var(--teal);border-radius:2px;margin-top:16px}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:16px}
+  .guide-line{display:flex;gap:14px;align-items:flex-start;background:var(--bg-blue);border-radius:12px;padding:16px 20px;margin:0 0 36px;max-width:880px}
+  .guide-line img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 12%;flex-shrink:0}
+  .guide-line p{margin:0;font-size:15px;color:var(--ink-2)}
+  .guide-line p b{color:var(--blue-dark)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
+  .about-grid .txt p{margin:0 0 18px;font-size:17px;color:var(--ink-2)}
+  .about-grid .txt p strong{color:var(--ink)}
+  .about-points{border-left:3px solid var(--bg-blue);padding-left:0}
+  .about-points .pt{padding:14px 0 14px 22px;border-bottom:1px solid var(--line)}
+  .about-points .pt:last-child{border-bottom:none}
+  .about-points h3{margin:0 0 4px;font-size:17px;color:var(--blue-dark)}
+  .about-points p{margin:0;font-size:14.5px;color:var(--ink-3)}
+
+  /* Services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:border-color .2s, box-shadow .2s}
+  .svc:hover{border-color:#B9CFE0;box-shadow:0 10px 28px rgba(20,61,94,.08)}
+  .svc .ic{width:52px;height:52px;border-radius:12px;background:var(--bg-blue);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .svc .ic svg{width:28px;height:28px}
+  .svc h3{margin:0 0 8px;font-size:18px;font-weight:700;color:var(--ink)}
+  .svc p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .svc .num{float:right;font-size:13px;font-weight:700;color:#B9CFE0;letter-spacing:.1em}
+
+  /* Cases */
+  .case-group{margin-bottom:52px}
+  .case-group:last-child{margin-bottom:0}
+  .case-sub{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:900;color:var(--blue-dark);margin:0 0 20px}
+  .case-sub::after{content:"";flex:1;height:1px;background:var(--line)}
+  .case-sub .cnt{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .proj{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .proj .visual{aspect-ratio:16/10;position:relative;overflow:hidden}
+  .proj .visual svg{width:100%;height:100%}
+  .proj .body{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
+  .proj .meta{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .proj .kind{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--teal-dark);background:#E6F7F6;padding:3px 10px;border-radius:99px}
+  .proj .year{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
+  .proj h3{margin:0 0 8px;font-size:19px;font-weight:700;color:var(--ink);line-height:1.45}
+  .proj p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .case{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .case .visual{aspect-ratio:16/10;position:relative;overflow:hidden}
+  .case .visual svg{width:100%;height:100%}
+  .case .body{padding:24px 24px 28px}
+  .case h3{margin:0 0 8px;font-size:19px;font-weight:700;color:var(--ink)}
+  .case p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .case .kind{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--teal-dark);background:#E6F7F6;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+  .case .visual img,.proj .visual img{width:100%;height:100%;object-fit:cover}
+
+  /* Presenter */
+  .presenter{background:linear-gradient(135deg,rgba(14,47,71,.88) 0%,rgba(20,61,94,.84) 58%,rgba(23,93,126,.82) 100%),url('assets/asset-003.png') center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
+  .presenter::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px}
+  .pres-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .pres-visual{display:flex;justify-content:center}
+  .pres-visual svg{width:min(340px,80vw);height:auto}
+  .pres-photo{position:relative;width:min(320px,78vw)}
+  .pres-photo img{width:100%;height:auto;border-radius:160px 160px 18px 18px;border:1px solid rgba(143,227,222,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .pres-photo::after{content:"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:78%;height:16px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,178,169,.55) 0%,rgba(0,178,169,0) 70%)}
+  .presenter h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;margin:0 0 6px;line-height:1.3}
+  .presenter .role{font-size:16px;color:#8FE3DE;font-weight:700;letter-spacing:.06em;margin:0 0 18px}
+  .presenter .desc{color:#D7E6F0;font-size:16px;margin:0 0 28px;max-width:520px}
+  .caps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cap{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.05)}
+  .cap h3{margin:0 0 4px;font-size:16px;color:#fff}
+  .cap p{margin:0;font-size:13.5px;color:#BCD2E2}
+
+  /* Presenter — interactive */
+  [hidden]{display:none !important}
+  .xx-stage{position:relative;isolation:isolate}
+  .xx-stage::before{content:"";position:absolute;inset:-14px -26px -34px -26px;background:url('assets/asset-003.png') center 42%/cover no-repeat;opacity:.98;z-index:0;-webkit-mask-image:radial-gradient(ellipse 94% 90% at 50% 48%,#000 52%,transparent 98%);mask-image:radial-gradient(ellipse 94% 90% at 50% 48%,#000 52%,transparent 98%);pointer-events:none}
+  .xx-stage>*{position:relative;z-index:1}
+  .xx-bubble{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;margin-bottom:16px;min-height:56px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+  .xx-bubble::after{content:"";position:absolute;left:56px;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px}
+  .xx-bubble p{margin:0;font-size:15px;line-height:1.65}
+  .xx-dots{display:inline-flex;gap:5px;padding:6px 0 2px}
+  .xx-dots i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:block;animation:xxblink 1s infinite}
+  .xx-dots i:nth-child(2){animation-delay:.18s}
+  .xx-dots i:nth-child(3){animation-delay:.36s}
+  @keyframes xxblink{0%,100%{opacity:.25}50%{opacity:1}}
+  .xx-frame{position:relative;border:none;border-radius:0;overflow:visible;background:transparent;box-shadow:none;aspect-ratio:16/9;width:100%;max-width:660px;margin:0 auto}
+  .xx-frame::after{content:"";position:absolute;left:50%;bottom:1%;transform:translateX(-50%);width:58%;height:44px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,210,200,.5) 0%,rgba(0,140,180,.22) 42%,rgba(0,178,169,0) 72%);filter:blur(6px);z-index:0;pointer-events:none}
+  .xx-frame img,.xx-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;-webkit-mask-image:radial-gradient(ellipse 97% 95% at 50% 47%,#000 54%,rgba(0,0,0,.97) 71%,transparent 99%);mask-image:radial-gradient(ellipse 97% 95% at 50% 47%,#000 54%,rgba(0,0,0,.97) 71%,transparent 99%)}
+  .xx-frame video{background:transparent}
+  .xx-tap{position:absolute;left:10%;bottom:5%;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(14,47,71,.82);color:#fff;border:1px solid rgba(143,227,222,.55);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .xx-tap svg{width:12px;height:12px;flex-shrink:0}
+  .xx-tap:hover{background:rgba(20,61,94,.92)}
+  .xx-actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .xx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;transition:.2s}
+  .xx-btn:hover{border-color:#8FE3DE;background:rgba(255,255,255,.14)}
+  .xx-btn-main{background:var(--teal);border-color:var(--teal);color:#06281F}
+  .xx-btn-main:hover{background:#2CC8BE;border-color:#2CC8BE}
+  .xx-exprs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .xx-exprs .lbl{font-size:13.5px;color:#8FE3DE;font-weight:700;margin-right:2px}
+  .xx-chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#EAF4FA;font-size:14.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:.2s}
+  .xx-chip:hover{border-color:#8FE3DE;color:#fff}
+  .xx-chip.on{background:var(--teal);border-color:var(--teal);color:#06281F;font-weight:700}
+  .xx-panels{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+  .xx-panel{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:20px;background:rgba(255,255,255,.05)}
+  .xx-panel h3{margin:0 0 2px;font-size:16.5px;color:#fff}
+  .xx-panel .sub{margin:0 0 14px;font-size:13px;color:#8FE3DE}
+  .xx-lines{display:flex;flex-wrap:wrap;gap:8px}
+  .xx-tts{display:flex;gap:8px}
+  .xx-tts input{flex:1;min-width:0;min-height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;padding:10px 14px;font-size:15px;font-family:inherit}
+  .xx-tts input::placeholder{color:#9FB8CC}
+  .xx-tts input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .xx-note{margin:10px 0 0;font-size:12.5px;color:#9FB8CC}
+
+  /* ---------- Hero with Xiangxiang ---------- */
+  .hero-layout{display:block}
+  .hero-guide{position:relative;color:#fff}
+  /* Her greeting is a compact card inside the left introduction
+     column, over the video background. */
+  .hero-guide .hg-bubble{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.6;position:relative;margin:4px 0 0;box-shadow:0 10px 28px rgba(3,16,28,.45);max-width:520px;text-align:left}
+  .hero-guide .hg-bubble b{color:var(--blue-dark)}
+  .hero-guidebar{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .hero-guidebar .hg-name{display:flex;align-items:baseline;gap:14px;text-shadow:0 1px 10px rgba(8,30,48,.55)}
+  .hero-guidebar .hg-name strong{font-size:19px;color:#fff}
+  .hero-guidebar .hg-name span{font-size:12.5px;color:#8FE3DE;font-weight:700;letter-spacing:.06em}
+  .hero-guidebar .hg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:0}
+  .hg-actions button,.hg-actions a{min-height:48px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;text-align:center;padding:10px 20px}
+  .hg-actions .hg-main{background:var(--teal);border-color:var(--teal);color:#06281F}
+  .hg-actions button:hover,.hg-actions a:hover{border-color:#8FE3DE}
+
+  /* ---------- Tour & Smart QA ---------- */
+  .tour-panel{position:relative;margin-top:28px;border:1px solid rgba(143,227,222,.5);border-radius:14px;padding:22px;background:rgba(255,255,255,.07)}
+  .tour-panel h3{margin:0 0 4px;font-size:19px;color:#fff}
+  .tour-panel .sub{margin:0 0 16px;font-size:13.5px;color:#8FE3DE}
+  .tour-track{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tour-dot{flex:1;min-width:52px;text-align:center;font-size:12px;color:#BCD2E2;padding:8px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
+  .tour-dot.on{background:var(--teal);color:#06281F;font-weight:700;border-color:var(--teal)}
+  .tour-dot.done{border-color:#8FE3DE;color:#8FE3DE}
+  .tour-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .qa-panel{position:relative;margin-top:14px;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:22px;background:rgba(255,255,255,.05)}
+  .qa-panel h3{margin:0 0 4px;font-size:19px;color:#fff}
+  .qa-panel .sub{margin:0 0 14px;font-size:13.5px;color:#8FE3DE}
+  .qa-form{display:flex;gap:10px}
+  .qa-form input{flex:1;min-width:0;min-height:52px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;padding:10px 14px;font-size:16px;font-family:inherit}
+  .qa-form input::placeholder{color:#9FB8CC}
+  .qa-form input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .qa-suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .qa-answer{margin-top:16px;background:#fff;color:var(--ink);border-radius:12px;padding:16px 18px;display:none}
+  .qa-answer.show{display:block}
+  .qa-answer p{margin:0 0 10px;font-size:15px;line-height:1.7}
+  .qa-answer .qa-goto{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:14.5px;border:none;cursor:pointer;font-family:inherit}
+  .qa-answer .qa-goto:hover{background:var(--blue-dark)}
+  .qa-answer .qa-alt{margin:10px 0 0;font-size:13px;color:var(--ink-3)}
+  section.tour-highlight,article.tour-highlight{outline:3px solid var(--teal);outline-offset:4px;border-radius:14px;transition:outline-color .3s}
+  .tour-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--blue-deep);color:#fff;padding:12px 20px;border-radius:99px;font-size:14.5px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:92vw;text-align:center}
+  .tour-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .ds-modal{position:fixed;inset:0;z-index:120;background:rgba(8,25,40,.62);display:flex;align-items:center;justify-content:center;padding:20px}
+  .ds-modal[hidden]{display:none !important}
+  .ds-card{background:#fff;color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .ds-card h3{margin:0 0 10px;font-size:20px;color:var(--blue-deep)}
+  .ds-note{margin:0 0 16px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+  .ds-field{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px}
+  .ds-field input{display:block;width:100%;margin-top:6px;min-height:48px;border-radius:10px;border:1px solid var(--line);padding:10px 14px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
+  .ds-field input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .ds-status{margin:2px 0 12px;font-size:13.5px;color:var(--teal-dark);min-height:20px}
+  .ds-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .ds-btns .xx-btn{border-color:var(--line);background:#fff;color:var(--blue-dark)}
+  .ds-btns .xx-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--bg-blue)}
+  .ds-btns .xx-btn-main{background:var(--teal);border-color:var(--teal);color:#06281F}
+  .ds-btns .xx-btn-main:hover{background:#2CC8BE;border-color:#2CC8BE;color:#06281F}
+
+  /* Floating guide */
+  .float-guide{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:80;display:flex;align-items:center;gap:10px;background:rgba(14,47,71,.88);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(143,227,222,.35);border-radius:99px;padding:6px 18px 6px 6px;cursor:pointer;font-family:inherit;box-shadow:0 10px 28px rgba(14,47,71,.26)}
+  .float-guide img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 12%;flex-shrink:0;box-shadow:0 0 0 5px rgba(0,178,169,.14),0 6px 18px rgba(0,0,0,.28);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 78%,rgba(0,0,0,.96) 92%,transparent 100%);mask-image:radial-gradient(circle at 50% 50%,#000 78%,rgba(0,0,0,.96) 92%,transparent 100%);animation:xxBreathe 3.8s ease-in-out infinite}
+  @keyframes xxBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.045)}}
+  .float-guide span{font-size:14.5px;font-weight:700;line-height:1.3;text-align:left}
+  .float-guide small{display:block;font-size:11.5px;font-weight:500;color:#8FE3DE}
+  .guide-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(460px,100vw);z-index:110;background:linear-gradient(160deg,rgba(14,47,71,.97) 0%,rgba(20,61,94,.97) 58%,rgba(23,93,126,.97) 100%);color:#fff;box-shadow:-18px 0 48px rgba(3,16,28,.42);display:flex;flex-direction:column}
+  .gd-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.16);flex-shrink:0}
+  .gd-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 12%;flex-shrink:0}
+  .gd-title strong{display:block;font-size:17px;line-height:1.25}
+  .gd-title span{font-size:12px;color:#8FE3DE}
+  .gd-close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;flex-shrink:0}
+  .gd-close:hover{border-color:#8FE3DE}
+  .gd-body{overflow-y:auto;overflow-x:hidden;padding:20px 18px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  .gd-body .tour-panel{margin-top:22px}
+  @media (max-width:560px){.guide-drawer{width:100vw}}
+  .float-guide:hover{background:var(--blue-dark)}
+  .case-ask{margin-top:16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .case-ask:hover{background:var(--bg-blue)}
+  .case-ask::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+  @media (max-width:960px){.hero-guidebar .hg-actions{margin-left:0}}
+  @media (max-width:560px){.qa-form{flex-direction:column}.float-guide{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));padding:6px;border-radius:50%}.float-guide span{display:none}.tour-btns .xx-btn{flex:1}.xx-frame{width:100%;margin:0 auto}.xx-stage::before{inset:-10px -14px -24px -14px}.xx-tap{left:6%;bottom:4%}.hero-guidebar{gap:16px}.hero-guidebar .hg-actions{width:100%}.hero-guidebar .hg-actions button,.hero-guidebar .hg-actions a{flex:1}}
+
+  /* Metaverse */
+  .meta-pano{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin-bottom:28px}
+  .meta-pano img{width:100%;height:auto}
+  /* The metaverse body (panorama, twelve spaces, exhibit film, lists)
+     stays tucked behind one toggle button so the page stays compact;
+     the button — or any jump to #metaverse — opens it in place. */
+  .meta-toggle{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .2s}
+  .meta-toggle:hover{background:var(--blue-dark)}
+  .meta-toggle .mt-arrow{font-size:13px;transition:transform .25s}
+  .meta-toggle[aria-expanded="true"] .mt-arrow{transform:rotate(180deg)}
+  .meta-more{margin-top:30px}
+  .meta-lead{font-size:16.5px;color:var(--ink-2);max-width:860px;margin:0 0 30px}
+  .meta-lead strong{color:var(--ink)}
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px}
+  .phases-3{grid-template-columns:repeat(3,1fr)}
+  .phase{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+  .phase .ph{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--teal-dark);margin-bottom:6px}
+  .phase h3{margin:0 0 4px;font-size:16.5px;color:var(--blue-dark)}
+  .phase p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .meta-media{display:grid;grid-template-columns:1.12fr .88fr;gap:20px;margin-bottom:52px;align-items:stretch}
+  .meta-media figure{margin:0;display:flex;flex-direction:column}
+  .meta-media video{width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:var(--radius);background:var(--blue-deep);display:block}
+  .meta-media .shot{flex:1;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .meta-media .shot img{width:100%;height:100%;object-fit:cover}
+  .meta-media figcaption{font-size:13.5px;color:var(--ink-3);padding-top:10px}
+  .meta-sub{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:900;color:var(--blue-dark);margin:0 0 20px}
+  .meta-sub::after{content:"";flex:1;height:1px;background:var(--line)}
+  .meta-sub .cnt{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+  .space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:52px}
+  .space-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .space-card .visual{aspect-ratio:16/9;overflow:hidden}
+  .space-card .visual img{width:100%;height:100%;object-fit:cover}
+  .space-card .body{padding:18px 20px 22px}
+  .space-card .stop{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--teal-dark);background:#E6F7F6;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+  .space-card h3{margin:0 0 6px;font-size:17.5px;font-weight:700;color:var(--ink)}
+  .space-card h3 .no{color:var(--ink-3);font-weight:700;margin-right:6px}
+  .space-card p{margin:0;font-size:14px;color:var(--ink-2)}
+  .hall-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .hall-card{border:1px solid var(--line);border-radius:12px;padding:20px 18px;background:var(--bg-soft)}
+  .hall-card h3{margin:0 0 6px;font-size:16.5px;color:var(--blue-dark)}
+  .hall-card p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+  /* Featured structured cases */
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fcase{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .fcase .visual{aspect-ratio:16/8;overflow:hidden}
+  .fcase .visual img{width:100%;height:100%;object-fit:cover}
+  .fcase .body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+  .fcase .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .fcase .ind{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--teal-dark);background:#E6F7F6;padding:3px 10px;border-radius:99px}
+  .fcase .yr{font-size:13px;font-weight:700;color:var(--ink-3)}
+  .fcase h3{margin:0 0 14px;font-size:20px;font-weight:900;color:var(--ink);line-height:1.4}
+  .fcase dl{margin:0;display:flex;flex-direction:column;gap:10px}
+  .fcase .row{display:grid;grid-template-columns:76px 1fr;gap:12px}
+  .fcase dt{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.04em;padding-top:2px}
+  .fcase dd{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.65}
+  .fcase .deliver{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink-3)}
+  .fcase .deliver b{color:var(--blue-dark)}
+
+  /* Credentials */
+  .cred-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cred{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+  .cred h3{margin:0 0 6px;font-size:16px;color:var(--blue-dark);line-height:1.45}
+  .cred p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .cred .src{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+
+  /* FAQ */
+  .faq-list{max-width:880px}
+  .faq{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:12px;padding:20px 22px;font-size:16.5px;font-weight:700;color:var(--ink);min-height:44px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .qno{flex-shrink:0;font-size:12.5px;font-weight:900;color:var(--teal-dark);background:#E6F7F6;border-radius:99px;padding:3px 9px;margin-top:2px;letter-spacing:.04em}
+  .faq summary .arr{margin-left:auto;flex-shrink:0;color:var(--ink-3);font-size:18px;line-height:1;padding-top:2px;transition:transform .2s}
+  .faq[open ] summary .arr{transform:rotate(45deg)}
+  .faq .ans{padding:0 22px 20px 22px;font-size:15px;color:var(--ink-2);line-height:1.75}
+  .faq .ans p{margin:0}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{position:relative;padding:26px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  .step .n{font-size:30px;font-weight:900;color:var(--bg-blue);line-height:1;margin-bottom:10px}
+  .step .n b{color:var(--blue)}
+  .step h3{margin:0 0 6px;font-size:17px}
+  .step p{margin:0;font-size:14px;color:var(--ink-2)}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--teal);font-weight:700;z-index:1}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact-list{display:flex;flex-direction:column}
+  .contact-row{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .contact-row:first-child{padding-top:4px}
+  .contact-row .k{font-weight:700;color:var(--ink);font-size:16px}
+  .contact-row .v{color:var(--ink-3);font-size:16px}
+  .contact-row .v .todo{display:inline-block;background:#FFF3E8;color:#B85A0B;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;letter-spacing:.05em}
+  .tel-link{color:var(--blue);font-weight:700;text-decoration:none}
+  .tel-link:hover{text-decoration:underline}
+  footer .tel-link{color:#8FE3DE}
+  .contact-note{background:var(--bg-blue);border-radius:var(--radius);padding:28px}
+  .contact-note h3{margin:0 0 10px;font-size:19px;color:var(--blue-dark)}
+  .contact-note p{margin:0;color:var(--ink-2);font-size:15px}
+
+  footer{background:var(--blue-deep);color:#AFC6D6;padding:36px 0}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot .fm{display:block;line-height:0}
+  .foot .fm img{height:42px;width:auto}
+  .foot p{margin:0;font-size:13.5px}
+
+  @media (max-width:960px){
+    .svc-grid,.case-grid,.proj-grid,.space-grid{grid-template-columns:1fr 1fr}
+    .feat-grid{grid-template-columns:1fr}
+    .cred-grid{grid-template-columns:1fr 1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .step:not(:last-child)::after{display:none}
+    .about-grid,.pres-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+    .pres-visual{order:-1}
+    .xx-panels{grid-template-columns:1fr}
+    .phases{grid-template-columns:1fr 1fr}
+    .meta-media{grid-template-columns:1fr}
+    .hall-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:720px){
+    nav.main{display:none}
+    .burger{display:flex}
+    section{padding:60px 0}
+    .hero-inner{padding:40px 0 42px}
+    .hero-lines{display:none}
+    .wordmark img{height:40px}
+  }
+  @media (max-width:560px){
+    .svc-grid,.case-grid,.proj-grid,.steps,.caps,.space-grid,.phases,.hall-grid,.cred-grid,.hero-stats{grid-template-columns:1fr}
+    .fcase .row{grid-template-columns:1fr;gap:2px}
+    .wrap{padding:0 18px}
+    .hero-actions .btn{width:100%}
+    .contact-row{flex-direction:column;gap:2px}
+    .xx-tts{flex-direction:column}
+    .xx-tts .xx-btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .xx-dots i{animation:none}
+    .float-guide img{animation:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ---------- Mobile hero reflow + floating-guide avoidance ---------- */
+  .float-guide{transition:opacity .25s ease,transform .25s ease,background .2s}
+  .float-guide.fg-hide{opacity:0;pointer-events:none;transform:translateY(14px)}
+  @media (max-width:960px){
+    /* The floating capsule stays in the bottom-right corner on phones
+       too. It used to dock under the header (top:78px), where it covered
+       the right half of the hero brandline; in the bottom-right corner
+       it touches nothing at the top of the page and stays tappable. */
+    /* Mobile keeps the same order: headline, her greeting, copy and
+       buttons, over the dimmed clip with her framed to the right. */
+    .hero-inner{padding:308px 0 40px}
+    /* On phones the stacked copy leaves no free right-hand space to
+       overlay, so the clip becomes its own picture strip across the
+       top of the hero: fully opaque, her whole figure framed on the
+       right of it (object-position shifts the portrait crop), fading
+       into the dark hero below, where the copy then starts. She is a
+       clear figure on the right, not a washed-out backdrop. */
+    .hero-video{left:0;right:0;top:0;bottom:auto;width:100%;height:292px;object-position:10% 32%;opacity:1;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
+    .hero::before{background:linear-gradient(180deg,rgba(5,22,38,.10) 0,rgba(5,22,38,.04) 190px,rgba(5,22,38,.55) 292px,rgba(5,22,38,.96) 348px,rgba(5,22,38,.97) 100%)}
+    .hero-guide .hg-bubble{margin-top:2px}
+    /* Guidebar stacks vertically: name row, then the three buttons full width. */
+    .hero-guidebar{flex-direction:column;align-items:stretch;gap:14px;margin-top:22px}
+    .hero-guidebar .hg-name{justify-content:flex-start}
+    .hero-guidebar .hg-actions{flex-direction:column;flex-wrap:nowrap;width:100%;margin-left:0}
+    .hero-guidebar .hg-actions button,.hero-guidebar .hg-actions a{flex:none;width:100%}
+  }
+
+  /* ---------- Case gallery tools: filter + search ---------- */
+  .case-tools{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:40px}
+  .case-search-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .case-search{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+  .case-search:focus-within{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+  .case-search svg{width:18px;height:18px;flex-shrink:0}
+  .case-search input{flex:1;min-width:0;min-height:50px;border:none;outline:none;font-size:16px;font-family:inherit;color:var(--ink);background:transparent;padding:0}
+  .case-search input::placeholder{color:var(--ink-3)}
+  .case-count{font-size:14px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .case-count b{color:var(--blue)}
+  .case-filters{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .case-filters .flabel{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.08em;padding-top:11px;flex-shrink:0}
+  .fchip{min-height:42px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:14.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:border-color .2s,color .2s,background .2s}
+  .fchip:hover{border-color:var(--blue);color:var(--blue)}
+  .fchip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+  .case-empty{background:#fff;border:1px dashed #B9CFE0;border-radius:var(--radius);padding:44px 24px;text-align:center;margin-bottom:8px}
+  .case-empty p{margin:0 0 18px;color:var(--ink-2);font-size:16px}
+  .case-empty button{min-height:48px;padding:10px 26px;border-radius:10px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .case-empty button:hover{background:var(--bg-blue)}
+  /* Scene / type chips injected onto cards */
+  .cat-chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--blue);background:var(--bg-blue);padding:3px 10px;border-radius:99px}
+  .type-chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#B85A0B;background:#FFF3E8;padding:3px 10px;border-radius:99px}
+  .proj .meta{flex-wrap:wrap}
+  /* Card actions: 听讲解 + 加入参考 side by side, pinned to card bottom */
+  .case-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+  .case-actions .case-ask{margin-top:0;flex:1 1 130px;justify-content:center}
+  .case-ref{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 130px;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--teal-dark);background:#fff;color:var(--teal-dark);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+  .case-ref:hover{background:#E6F7F6}
+  .case-ref.on{background:var(--teal);border-color:var(--teal);color:#06281F}
+  /* Click-to-enlarge affordance on case visuals */
+  .fcase .visual{position:relative}
+  #cases .visual{cursor:zoom-in}
+  #cases .visual:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+  .zoom-badge{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:rgba(14,47,71,.74);color:#fff;font-size:12px;font-weight:700;line-height:1.4;padding:4px 11px;border-radius:99px;pointer-events:none;max-width:calc(100% - 20px)}
+  /* ID-scoped so the card-visual svg sizing (.proj .visual svg{width:100%})
+     can never stretch the badge icon across the whole image. */
+  #cases .visual .zoom-badge svg{width:13px;height:13px;flex-shrink:0}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:130;background:rgba(6,22,36,.92);display:flex;align-items:center;justify-content:center;padding:22px}
+  .lightbox[hidden]{display:none !important}
+  .lb-figure{margin:0;width:100%;max-width:920px;max-height:94dvh;overflow-y:auto;text-align:center}
+  .lb-media{display:flex;align-items:center;justify-content:center}
+  .lb-media img{max-width:100%;max-height:66dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .lb-media svg{width:min(880px,100%);height:auto;max-height:66dvh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .lb-cap{max-width:760px;margin:20px auto 0;text-align:left}
+  .lb-cap h3{margin:0 0 6px;font-size:21px;font-weight:900;color:#fff;line-height:1.4}
+  .lb-meta{margin:0 0 8px;font-size:13.5px;font-weight:700;color:#8FE3DE;letter-spacing:.04em}
+  .lb-desc{margin:0;font-size:15px;color:#D7E6F0;line-height:1.75}
+  .lb-count{position:absolute;top:18px;left:22px;font-size:14px;font-weight:700;color:#BCD2E2;letter-spacing:.06em}
+  .lb-btn{position:absolute;z-index:2;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(14,47,71,.72);color:#fff;font-size:24px;line-height:1;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+  .lb-btn:hover{background:rgba(20,61,94,.95);border-color:#8FE3DE}
+  .lb-close{top:16px;right:18px}
+  .lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:16px;top:50%;transform:translateY(-50%)}
+  @media (max-width:640px){
+    .lightbox{padding:16px 12px 84px}
+    .lb-media img,.lb-media svg{max-height:54dvh}
+    .lb-prev{left:14px;top:auto;bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:none}
+    .lb-next{right:14px;top:auto;bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:none}
+    .lb-close{top:12px;right:12px}
+    .lb-count{top:26px;left:16px}
+  }
+
+  /* ---------- UEC delivery methodology ---------- */
+  .uec{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-top:44px}
+  .uec h3{margin:0 0 10px;font-size:21px;font-weight:900;color:var(--blue-deep)}
+  .uec .uec-lead{margin:0 0 26px;color:var(--ink-2);font-size:15.5px;max-width:880px}
+  .uec-loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+  .uec-phase{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px}
+  .uec-phase:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:26px;color:var(--teal);font-weight:700;z-index:1}
+  .uec-phase .ph-no{font-size:12.5px;font-weight:900;color:var(--teal-dark);letter-spacing:.1em;margin-bottom:6px}
+  .uec-phase h4{margin:0 0 6px;font-size:17px;color:var(--blue-dark)}
+  .uec-phase p{margin:0 0 12px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  .uec-phase .maps{margin:0;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-3)}
+  .uec-phase .maps b{color:var(--blue)}
+  .uec-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .uec-principles .pr{padding:4px 0 4px 18px;border-left:3px solid var(--teal)}
+  .uec-principles h4{margin:0 0 4px;font-size:15.5px;color:var(--ink)}
+  .uec-principles p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  @media (max-width:960px){.uec-loop{grid-template-columns:1fr 1fr}.uec-phase:not(:last-child)::after{display:none}.uec-principles{grid-template-columns:1fr}}
+  @media (max-width:560px){.uec{padding:24px 20px}.uec-loop{grid-template-columns:1fr}}
+
+  /* ---------- Booking brief (contact) ---------- */
+  .brief{margin-top:56px}
+  .brief-lead{margin:0 0 26px;color:var(--ink-2);font-size:15.5px;max-width:860px}
+  .brief-lead a{color:var(--blue);font-weight:700}
+  .brief-lead a:hover{text-decoration:underline}
+  .brief-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+  .brief-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .bf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .bf-field{display:block;margin-bottom:18px}
+  .bf-field>span{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:7px}
+  .bf-field input,.bf-field select,.bf-field textarea{display:block;width:100%;min-height:52px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+  .bf-field textarea{min-height:104px;resize:vertical;line-height:1.65}
+  .bf-field input:focus,.bf-field select:focus,.bf-field textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+  .bf-field input::placeholder,.bf-field textarea::placeholder{color:var(--ink-3)}
+  .brief-refs{margin-bottom:4px}
+  .brief-refs>span{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:9px}
+  .ref-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .ref-chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg-blue);color:var(--blue-dark);font-size:13.5px;font-weight:700;padding:7px 8px 7px 14px;border-radius:99px}
+  .ref-chip button{width:26px;height:26px;border-radius:50%;border:none;background:rgba(20,61,94,.14);color:var(--blue-dark);font-size:15px;line-height:1;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ref-chip button:hover{background:rgba(20,61,94,.28)}
+  .ref-empty{margin:0;font-size:14px;color:var(--ink-3)}
+  .ref-empty a{color:var(--blue);font-weight:700}
+  .ref-empty a:hover{text-decoration:underline}
+  .brief-side{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .brief-side h4{margin:0 0 14px;font-size:17px;color:var(--blue-deep)}
+  .brief-preview{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 18px;font-family:inherit;font-size:14.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .brief-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .brief-actions .btn{flex:1 1 160px;min-height:52px}
+  .brief-status{margin:14px 0 0;font-size:14px;font-weight:700;color:var(--teal-dark);min-height:22px}
+  .brief-note{margin:8px 0 0;font-size:14px;color:var(--ink-2);line-height:1.75}
+  @media (max-width:960px){.brief-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){.bf-row{grid-template-columns:1fr}.brief-form,.brief-side{padding:22px 18px}.case-tools{padding:18px}}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="wordmark" href="#home" aria-label="中智科技 首页">
+      <img src="assets/asset-004.svg" alt="中智科技 CHINA WISDOM · 数字化体验+" width="288" height="72" />
+    </a>
+    <nav class="main" aria-label="主导航">
+      <a href="#home" data-spy="home">首页</a>
+      <a href="#about" data-spy="about">关于我们</a>
+      <a href="#cases" data-spy="cases">案例展示</a>
+      <a href="#services" data-spy="services">业务领域</a>
+      <a href="#metaverse" data-spy="metaverse">能源元宇宙</a>
+      <a href="#delivery" data-spy="delivery">交付与资质</a>
+      <a href="#faq" data-spy="faq">常见问题</a>
+      <a href="#contact" class="nav-cta" data-spy="contact">联系我们</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">首页</a>
+    <a href="#about">关于我们</a>
+    <a href="#cases">案例展示</a>
+    <a href="#services">业务领域</a>
+    <a href="#metaverse">能源元宇宙</a>
+    <a href="#delivery">交付与资质</a>
+    <a href="#faq">常见问题</a>
+    <a href="#contact">联系我们</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero" id="home">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <svg class="hero-lines" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#00B2A9" stroke-width="1.5" opacity=".5">
+      <path d="M40 470 C180 380 220 300 340 260 S540 160 580 60"/>
+      <path d="M-20 500 C140 420 260 350 380 300 S560 210 620 120" opacity=".6"/>
+      <path d="M90 500 C210 410 300 340 420 290 S580 260 640 180" opacity=".35"/>
+    </g>
+    <g fill="#1F5C8B">
+      <circle cx="340" cy="260" r="5"/><circle cx="580" cy="60" r="5" fill="#FF7A1A"/>
+      <circle cx="380" cy="300" r="4"/><circle cx="420" cy="290" r="4" fill="#00B2A9"/>
+    </g>
+    <g fill="none" stroke="#1F5C8B" stroke-width="1" opacity=".35">
+      <circle cx="340" cy="260" r="16"/><circle cx="580" cy="60" r="14"/>
+    </g>
+  </svg>
+  <img class="hero-fallback" src="assets/asset-002.jpg" alt="" aria-hidden="true" />
+  <video class="hero-video" id="heroVideo" src="assets/asset-005.mp4" poster="assets/asset-002.jpg" autoplay muted loop playsinline preload="auto" aria-label="数字讲解员香香：短发、藏青西装，站在深蓝科技展厅中央"></video>
+  <div class="wrap">
+    <div class="hero-inner">
+     <div class="hero-copy">
+      <div class="brandline"><span class="rule"></span><span>中智科技 · CHINA WISDOM</span></div>
+      <h1>让<em>能源</em>被看见</h1>
+      <p class="enline">China Wisdom Technology</p>
+      <aside class="hero-guide" aria-label="数字讲解员香香">
+        <div class="hg-bubble"><b>香香：</b>您好，我是中智科技的数字讲解员。想看调度大屏、智慧营业厅还是数字孪生？告诉我，我直接带您去。</div>
+      </aside>
+      <p class="lead">专注能源与电力行业的数字化体验空间、调度可视化大屏与数字人讲解服务商，交付项目遍布全国多个省区，服务国家电网、南方电网、发电集团等大型能源企业。</p>
+      <div class="hero-guidebar">
+        <div class="hg-actions">
+          <button class="hg-main" type="button" data-start-tour>开始导览 · 5 站精华参观</button>
+          <button type="button" data-goto-ask>智能问答</button>
+          <a href="#cases">浏览全部案例</a>
+        </div>
+      </div>
+      <div class="hero-tags" role="list" aria-label="核心业务">
+        <span class="tag" role="listitem">数字化体验空间</span>
+        <span class="tag" role="listitem">调度指挥大屏</span>
+        <span class="tag" role="listitem">智慧营业厅</span>
+        <span class="tag" role="listitem">数字人讲解</span>
+      </div>
+     </div>
+      <div class="hero-stats" aria-label="公司概况">
+        <div class="hero-stat"><b>13<em> 个</em></b><span>已交付代表项目，覆盖调度大屏、企业展厅、智慧营业厅、数字孪生、产业叙事五类场景</span></div>
+        <div class="hero-stat"><b>20<em> 余个</em></b><span>供电营业厅与供电所网点批量交付经验</span></div>
+        <div class="hero-stat"><b>70<em>+ 项</em></b><span>软件著作权（据企业信息平台公开数据）</span></div>
+        <div class="hero-stat"><b>高新 · CMMI3</b><span>国家高新技术企业 · CMMI3 级认证</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>关于我们</h2>
+      <p>一家专注能源电力行业的数字创新服务商，交付遍布全国。</p>
+    </div>
+    <div class="about-grid">
+      <div class="txt">
+        <p>中智科技（China Wisdom）是一家为<strong>能源、电力等行业</strong>客户提供智慧营业厅、数字化展厅、调度指挥大屏与数字人讲解的<strong>数字创新服务商</strong>，交付项目遍布全国多个省区，服务国家电网、南方电网、发电集团等大型能源企业的数字化展示与运营场景。</p>
+        <p>能源系统庞大而专业：源、网、荷、储环环相扣，运行数据实时变化。我们以<strong>数据与 AI</strong> 为工具，帮助能源企业把复杂系统<strong>讲清楚、用起来</strong>——对内支撑运行监测与业务协同，对外做好展示传播与客户服务。</p>
+        <p>从一面大屏、一个展厅，到一位能讲解、能答疑的数字讲解员，我们提供从策划、设计、开发到运维的完整交付，内容与硬件可由一个团队一站式交付。</p>
+      </div>
+      <div class="about-points">
+        <div class="pt">
+          <h3>懂能源</h3>
+          <p>围绕源网荷储与电力业务场景做设计，内容先对，再好看。</p>
+        </div>
+        <div class="pt">
+          <h3>重数据</h3>
+          <p>以真实运行数据驱动大屏与孪生场景，展示与业务同源。</p>
+        </div>
+        <div class="pt">
+          <h3>全国交付</h3>
+          <p>项目遍布全国多个省区，不是一家只做本地的公司。</p>
+        </div>
+        <div class="pt">
+          <h3>全交付</h3>
+          <p>策划、设计、开发、上线与运维支持，一支团队走完。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured structured cases (Week 1 content draft) -->
+<section id="cases" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>案例展示</h2>
+      <p>已交付的真项目，按场景、做了什么与交付形态写清。先看六个精选，再看全部；案例按约定隐去客户名称，只标注所属行业。点案例图可放大查看，点「加入参考」可把案例带进下方「联系我们」的需求简报。</p>
+    </div>
+    <div class="case-tools">
+      <div class="case-search-row">
+        <label class="case-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6B7B8F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input id="caseSearch" type="search" placeholder="搜索案例：调度、营业厅、孪生、党建…" aria-label="搜索案例" />
+        </label>
+        <span class="case-count" id="caseCount" role="status" aria-live="polite"></span>
+      </div>
+      <div class="case-filters" role="group" aria-label="按场景筛选">
+        <span class="flabel">场景</span>
+        <button class="fchip on" type="button" data-filter-cat="all" aria-pressed="true">全部场景</button>
+        <button class="fchip" type="button" data-filter-cat="调度大屏" aria-pressed="false">调度大屏</button>
+        <button class="fchip" type="button" data-filter-cat="企业展厅" aria-pressed="false">企业展厅</button>
+        <button class="fchip" type="button" data-filter-cat="智慧营业厅" aria-pressed="false">智慧营业厅</button>
+        <button class="fchip" type="button" data-filter-cat="数字孪生" aria-pressed="false">数字孪生</button>
+        <button class="fchip" type="button" data-filter-cat="产业叙事" aria-pressed="false">产业叙事</button>
+        <button class="fchip" type="button" data-filter-cat="党建教育" aria-pressed="false">党建教育</button>
+      </div>
+      <div class="case-filters" role="group" aria-label="按类型筛选">
+        <span class="flabel">类型</span>
+        <button class="fchip on" type="button" data-filter-type="all" aria-pressed="true">全部类型</button>
+        <button class="fchip" type="button" data-filter-type="delivered" aria-pressed="false">已交付</button>
+        <button class="fchip" type="button" data-filter-type="proposal" aria-pressed="false">方案作品</button>
+      </div>
+    </div>
+    <div class="case-empty" id="caseEmpty" hidden>
+      <p>没有找到匹配的案例。换个关键词，或者清除筛选看看全部。</p>
+      <button type="button" id="caseReset">清除筛选，查看全部案例</button>
+    </div>
+    <h3 class="case-sub">精选案例 <span class="cnt">FEATURED</span></h3>
+    <div class="feat-grid">
+      <article class="fcase" data-cat="调度大屏" data-type="delivered">
+        <div class="visual"><img src="assets/asset-006.jpg" alt="某能源集团全产业协同调度大屏" /></div>
+        <div class="body">
+          <div class="meta"><span class="ind">能源集团</span><span class="yr">2025</span></div>
+          <h3>某能源集团全产业协同调度大屏</h3>
+          <dl>
+            <div class="row"><dt>场景</dt><dd>集团级监控调度大屏——24 米 × 5.4 米三分屏，共 22 个大屏场景，统一呈现煤炭、火电、铝业、新能源、路港五大产业的生产与调度全貌。</dd></div>
+            <div class="row"><dt>做了什么</dt><dd>大屏视觉设计与每个产业场景的内容设计；每个产业场景按生产经营、运行监测、安全环保、视频监测四段结构展开；设有「一吨煤价值」「绿电足迹」等专题场景；配套大屏数字人讲解方案。</dd></div>
+          </dl>
+          <p class="deliver"><b>交付形态：</b>调度大屏可视化系统 + 场景内容设计 + 数字人讲解方案</p>
+        </div>
+      </article>
+      <article class="fcase" data-cat="企业展厅" data-type="delivered">
+        <div class="visual"><img src="assets/asset-007.jpg" alt="某电力装备集团产品技术展示中心" /></div>
+        <div class="body">
+          <div class="meta"><span class="ind">电力装备制造</span><span class="yr">2023</span></div>
+          <h3>某电力装备集团产品技术展示中心</h3>
+          <dl>
+            <div class="row"><dt>场景</dt><dd>企业技术交流展厅——18 个场景的多媒体配置，分序厅、智能调控、电网一张图、网络安全等分区，厅内设有 12.4 米与 15.5 米弧幕，VIP 参观动线单独设计。</dd></div>
+            <div class="row"><dt>做了什么</dt><dd>多媒体内容设计，并承担设备选型与供货，内容与硬件一站式交付，甲方无需分两家对接。</dd></div>
+          </dl>
+          <p class="deliver"><b>交付形态：</b>展厅多媒体内容 + 设备选型供货 + 集成落地</p>
+        </div>
+      </article>
+      <article class="fcase" data-cat="企业展厅 数字孪生" data-type="delivered">
+        <div class="visual"><img src="assets/asset-008.jpg" alt="某铁路集团调度中心展示项目" /></div>
+        <div class="body">
+          <div class="meta"><span class="ind">铁路运输 · 能源运输</span><span class="yr">2023</span></div>
+          <h3>某铁路集团调度中心展示项目</h3>
+          <dl>
+            <div class="row"><dt>场景</dt><dd>调度指挥中心展厅——展陈面积约 182 平方米，涵盖党建引领、发展历程、数字沙盘、智慧调度四个展区。</dd></div>
+            <div class="row"><dt>做了什么</dt><dd>展厅策划与内容设计；数字沙盘结合 LED 交互光柱与数字孪生互动系统；发展历程展项采用手势交互 LED 讲述。</dd></div>
+          </dl>
+          <p class="deliver"><b>交付形态：</b>展厅策划设计 + 数字沙盘与互动系统 + 多媒体内容</p>
+        </div>
+      </article>
+      <article class="fcase" data-cat="产业叙事" data-type="delivered">
+        <div class="visual"><img src="assets/asset-009.jpg" alt="一吨煤 · 绿电足迹产业叙事" /></div>
+        <div class="body">
+          <div class="meta"><span class="ind">能源集团 · 煤电铝产业链</span></div>
+          <h3>一吨煤 · 绿电足迹</h3>
+          <dl>
+            <div class="row"><dt>场景</dt><dd>产业价值叙事——把「一吨煤变成电、变成铝」的过程讲成铸魂、焕新、运销、储用、逐光五章故事。</dd></div>
+            <div class="row"><dt>做了什么</dt><dd>产业叙事脚本与分镜；超宽幅演示片制作（分辨率 5760×1296，其中《绿电足迹》2 分 06 秒、《一吨煤价值》1 分 52 秒）；大屏数字人形象与讲解方案。</dd></div>
+          </dl>
+          <p class="deliver"><b>交付形态：</b>叙事脚本 + 超宽幅演示片 + 数字人讲解方案（与调度大屏配套交付）</p>
+        </div>
+      </article>
+      <article class="fcase" data-cat="数字孪生" data-type="delivered">
+        <div class="visual"><img src="assets/asset-010.jpg" alt="500kV 变电站数字孪生" /></div>
+        <div class="body">
+          <div class="meta"><span class="ind">电网 · 输变电</span></div>
+          <h3>500kV 变电站数字孪生</h3>
+          <dl>
+            <div class="row"><dt>场景</dt><dd>500kV 变电站数字化——将变电站设备与运行状态在数字空间中实时呈现。</dd></div>
+            <div class="row"><dt>做了什么</dt><dd>变电站三维数字化呈现与设备状态实时映射的可视化系统，让运维人员在大屏上直观掌握设备状态。</dd></div>
+          </dl>
+          <p class="deliver"><b>交付形态：</b>数字孪生可视化系统</p>
+        </div>
+      </article>
+      <article class="fcase" data-cat="智慧营业厅" data-type="delivered">
+        <div class="visual"><img src="assets/asset-011.jpg" alt="某供电局营业厅大数据屏" /></div>
+        <div class="body">
+          <div class="meta"><span class="ind">电网 · 供电营销服务</span></div>
+          <h3>某供电局营业厅大数据屏</h3>
+          <dl>
+            <div class="row"><dt>场景</dt><dd>供电营业厅运营可视化——客流、业务办理、服务热力等运营数据一屏可见。</dd></div>
+            <div class="row"><dt>做了什么</dt><dd>营业厅大数据可视化屏设计与开发；此类营业厅与供电所网点已批量交付 20 余个，形成可复制的网点数字化方案。</dd></div>
+          </dl>
+          <p class="deliver"><b>交付形态：</b>营业厅大数据屏 + 网点数字化方案</p>
+        </div>
+      </article>
+    </div>
+    <div class="case-group">
+      <h3 class="case-sub">项目案例 <span class="cnt">PROJECTS</span></h3>
+      <div class="proj-grid">
+                                <article class="proj" data-cat="调度大屏" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-012.jpg" alt="某新区供电公司调度大厅可视化系统" />
+          </div>
+          <div class="body">
+            <h3>某新区供电公司调度大厅可视化系统</h3>
+            <p>弧幕大屏加调度坐席，把电网运行、负荷、抢修信息集中到一个大厅。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="调度大屏" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-013.jpg" alt="某电力集团企业全景系统" />
+          </div>
+          <div class="body">
+            <h3>某电力集团企业全景系统</h3>
+            <p>5760×1080 三联屏，把发电、经营、产业全貌一张图铺开。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="企业展厅" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-014.jpg" alt="某电力科学研究院数字可视化系统" />
+          </div>
+          <div class="body">
+            <h3>某电力科学研究院数字可视化系统</h3>
+            <p>L 幕裸眼 3D，把实验数据和仿真结果立体呈现。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="企业展厅" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-015.jpg" alt="某电力装备集团综合展厅" />
+          </div>
+          <div class="body">
+            <h3>某电力装备集团综合展厅</h3>
+            <p>1200 平方米综合展厅，品牌墙与环形展项一体。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="党建教育" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-016.jpg" alt="红色文旅数字可视化系统" />
+          </div>
+          <div class="body">
+            <h3>红色文旅数字可视化系统</h3>
+            <p>L 幕全景沙盘，把红色文旅故事与电网故事合在一起讲。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="产业叙事" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-017.jpg" alt="电力看环保多维体验" />
+          </div>
+          <div class="body">
+            <h3>电力看环保多维体验</h3>
+            <p>多维体验设计：参观者先看 L 幕沉浸影片进入主题，再到数字大屏看环保与电力数据；物理旋钮四个档位对应风险、区域、省份、行业，转到哪一档，大屏、沙盘与 AR 联动切换。</p>
+          </div>
+        </article>
+                                <article class="proj" data-cat="党建教育 调度大屏" data-type="delivered">
+          <div class="visual">
+            <img src="assets/asset-018.jpg" alt="某供电公司党建驾驶舱" />
+          </div>
+          <div class="body">
+            <h3>某供电公司党建驾驶舱</h3>
+            <p>1+N+N 党建体系，组织、党员、活动数据一屏掌握。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="智慧营业厅" data-type="delivered">
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="250" fill="#0E2F47"/>
+              <g>
+                <rect x="24" y="66" width="64" height="88" rx="8" fill="#1F5C8B"/>
+                <path d="M34 132l12-18 10 10 14-22" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <rect x="98" y="66" width="64" height="88" rx="8" fill="#143D5E"/>
+                <g fill="#00B2A9"><rect x="110" y="116" width="10" height="24" rx="2"/><rect x="126" y="104" width="10" height="36" rx="2"/><rect x="142" y="94" width="10" height="46" rx="2"/></g>
+                <rect x="172" y="66" width="64" height="88" rx="8" fill="#2E6EA6"/>
+                <path d="M186 128a18 18 0 1 1 18 18" fill="none" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="204" cy="110" r="4" fill="#FFFFFF"/>
+                <rect x="246" y="66" width="64" height="88" rx="8" fill="#143D5E"/>
+                <g fill="#FFFFFF"><circle cx="264" cy="98" r="6" opacity=".85"/><circle cx="292" cy="98" r="6" opacity=".45"/></g>
+                <g stroke="#8FE3DE" stroke-width="3" stroke-linecap="round"><path d="M258 126h44M258 138h28"/></g>
+                <rect x="320" y="66" width="64" height="88" rx="8" fill="#1F5C8B"/>
+                <polygon points="352,88 356.4,99.6 368.6,100.2 359.2,108 362.2,119.8 352,113.4 341.8,119.8 344.8,108 335.4,100.2 347.6,99.6" fill="#FF7A1A"/>
+              </g>
+              <path d="M40 186h320" stroke="#3D6E94" stroke-width="5" stroke-linecap="round"/>
+              <rect x="160" y="200" width="80" height="8" rx="4" fill="#3D6E94"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>电力营销五屏</h3>
+            <p>服务、抢修、能效、渠道、评价五块屏，支撑一线营销决策。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="case-group">
+      <h3 class="case-sub">方案作品 <span class="cnt">PROPOSALS</span></h3>
+      <div class="proj-grid">
+        <article class="proj" data-cat="调度大屏" data-type="proposal">
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="250" fill="#0E2F47"/>
+              <polygon points="200,88 340,144 200,200 60,144" fill="#143D5E" stroke="#00B2A9" stroke-width="2"/>
+              <g stroke="#00B2A9" stroke-width="1" opacity=".35"><path d="M130 116l140 56M270 116l-140 56M200 88v112"/></g>
+              <g><rect x="182" y="112" width="10" height="34" fill="#00B2A9"/><rect x="198" y="100" width="10" height="46" fill="#FF7A1A"/><rect x="214" y="120" width="10" height="26" fill="#2E6EA6"/></g>
+              <g fill="#8FE3DE"><circle cx="130" cy="116" r="4"/><circle cx="270" cy="116" r="4"/><circle cx="200" cy="200" r="4"/></g>
+              <rect x="256" y="26" width="88" height="42" rx="10" fill="#FFFFFF"/>
+              <path d="M276 68l-4 13 17-11z" fill="#FFFFFF"/>
+              <g fill="#9FB8CC"><circle cx="282" cy="47" r="4.5"/><circle cx="300" cy="47" r="4.5"/><circle cx="318" cy="47" r="4.5"/></g>
+              <path d="M44 44h44M44 210h36" stroke="#3D6E94" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="meta"><span class="year">2026</span></div>
+            <h3>某石油企业数智决策平台方案</h3>
+            <p>数智决策平台设计方案：首页为可漫游的三维数据沙盘，指标从集团到业务线、销售公司、客户、订单层层穿透，AI 诊断摘要与异常预警常驻，决策者直接提问即获解答。</p>
+          </div>
+        </article>
+        <article class="proj" data-cat="企业展厅" data-type="proposal">
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="250" fill="#EAF2F8"/>
+              <rect x="164" y="16" width="72" height="15" rx="7.5" fill="#FF7A1A"/>
+              <path d="M200 31v13" stroke="#B9CFE0" stroke-width="3"/>
+              <rect x="70" y="44" width="260" height="120" rx="8" fill="#143D5E"/>
+              <rect x="92" y="64" width="130" height="80" rx="6" fill="#00B2A9" opacity=".85"/>
+              <path d="M106 128l24-26 16 14 24-30" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <g fill="#FFFFFF" opacity=".7"><rect x="106" y="76" width="52" height="7" rx="3.5"/></g>
+              <rect x="238" y="64" width="70" height="36" rx="6" fill="#FFFFFF" opacity=".92"/>
+              <rect x="238" y="108" width="70" height="36" rx="6" fill="#FF7A1A" opacity=".92"/>
+              <g fill="#9FB8CC"><rect x="250" y="76" width="46" height="6" rx="3"/><rect x="250" y="88" width="30" height="6" rx="3"/></g>
+              <rect x="110" y="178" width="180" height="16" rx="6" fill="#1F5C8B"/>
+              <path d="M52 210h296" stroke="#C9DCEA" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="meta"><span class="year">2024</span></div>
+            <h3>某电力企业迪拜国际展展台方案</h3>
+            <p>中东国际电力、照明及新能源展展台设计搭建方案：接待、洽谈、产品展示与整体解决方案分区，配 LED 大屏与多媒体展项。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+      </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>业务领域</h2>
+      <p>六个方向，覆盖能源电力企业展示、运行、服务与传播的数字化需求。</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <span class="num">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5C8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-4 3 3 2-2 2 3"/></svg></div>
+        <h3>数字化体验空间</h3>
+        <p>企业展厅与体验中心：源网荷储主题展陈与沉浸式展示空间，让能源成果看得见、讲得透。</p>
+      </article>
+      <article class="svc">
+        <span class="num">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5C8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M6 13.5v-3M10 13.5V8M14 13.5v-4M18 13.5V9.5"/><path d="M7 21h10M12 17v4"/></svg></div>
+        <h3>调度指挥与数据可视化大屏</h3>
+        <p>调度大屏、指挥中心与企业全景系统：电网运行、设备状态与经营数据实时呈现，一屏掌握全局。</p>
+      </article>
+      <article class="svc">
+        <span class="num">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5C8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2.5 21h19"/><path d="M9.5 21v-5h5v5"/><path d="M8 11h.01M16 11h.01"/></svg></div>
+        <h3>智慧营业厅与服务网点</h3>
+        <p>营业厅大数据屏、自助服务、智能导览与网点同质化改造，可按标准批量复制到多个网点。</p>
+      </article>
+      <article class="svc">
+        <span class="num">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5C8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/><path d="M18.5 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#00B2A9" stroke="none"/></svg></div>
+        <h3>数字人讲解</h3>
+        <p>数字讲解员驻场展厅：按动线讲解、语音问答、与中控联动，也能出镜宣传视频。</p>
+      </article>
+      <article class="svc">
+        <span class="num">05</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5C8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2.5v2.5M15 2.5v2.5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>互动多媒体与产业叙事内容</h3>
+        <p>互动展项、超宽幅演示片与产业叙事脚本：把生产流程讲成领导与公众都听得懂的故事。</p>
+      </article>
+      <article class="svc">
+        <span class="num">06</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5C8B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><circle cx="12" cy="8" r="1" fill="#00B2A9" stroke="none"/></svg></div>
+        <h3>系统集成与展陈工程</h3>
+        <p>内容与硬件一站式交付：设备选型供货、系统集成、智能控制与展陈工程，甲方只对接一个团队。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Metaverse -->
+<section id="metaverse" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>能源元宇宙</h2>
+      <p>一个场景串起全部展项：不堆概念，把已经交付的大屏、数字孪生与互动展项，装进同一个三维空间，一条线走完。</p>
+    </div>
+    <button class="meta-toggle" type="button" id="metaToggle" aria-expanded="false" aria-controls="metaMore">展开能源元宇宙 · 全景、十二空间与导览片<span class="mt-arrow" aria-hidden="true">▾</span></button>
+    <div class="meta-more" id="metaMore" hidden>
+    <div class="meta-pano">
+      <img src="assets/asset-019.jpg" alt="能源元宇宙世界观全景：中央智能核心与光轨环线串联十二个主题空间" />
+    </div>
+    <p class="meta-lead">场景以<strong>中央智能核心</strong>为原点，一条<strong>光轨环线</strong>串起十二个主题空间，走完一条完整的参观线：从<strong>会思考的营业厅</strong>进门、经<strong>能源时空隧道</strong>入场；在<strong>空间智能核心、全景能源星图、能源生命树</strong>与<strong>会生长的能源展厅</strong>读懂能源系统如何运转；再进<strong>可触电网实验室、设备内部世界、极境安全推演场</strong>动手调节、推演验证；最后在<strong>自适应智慧营业厅、零碳未来城与多智能体共创空间</strong>看服务与未来，回到核心收尾。不是十二个孤立的房间，是一条能走完的线。</p>
+    <h3 class="meta-sub">十二个空间，一条参观线 <span class="cnt">参观路线</span></h3>
+    <div class="space-grid">
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-020.jpg" alt="会思考的营业厅：数据屏与智能终端构成的营业厅入口空间" /></div>
+        <div class="body">
+          <span class="stop">第 1 站 · 进门</span>
+          <h3><span class="no">01</span>会思考的营业厅</h3>
+          <p>落点：营业厅大数据屏加数字人迎宾，客流、业务、服务热力一屏可见——已在 20 余个供电营业厅与供电所网点落地。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-021.jpg" alt="能源时空隧道：光影长廊串联能源发展历程" /></div>
+        <div class="body">
+          <span class="stop">第 2 站 · 入场</span>
+          <h3><span class="no">02</span>能源时空隧道</h3>
+          <p>落点：手势交互 LED 历程墙的沉浸版，挥手翻页讲发展史——原型是某铁路集团调度中心展示项目的手势交互讲述展项。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-022.jpg" alt="空间智能核心：环形中控核心与汇聚的光轨" /></div>
+        <div class="body">
+          <span class="stop">第 3 站 · 读懂系统</span>
+          <h3><span class="no">03</span>空间智能核心</h3>
+          <p>落点：展厅中控的具象化——一键联动大屏、灯光与展项，讲解到哪，画面与灯光就跟到哪。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-023.jpg" alt="全景能源星图：多产业数据同屏汇聚的全景大屏" /></div>
+        <div class="body">
+          <span class="stop">第 4 站 · 读懂系统</span>
+          <h3><span class="no">04</span>全景能源星图</h3>
+          <p>落点：全产业协同调度大屏的空间版——24 米三分屏、22 个场景，煤炭、火电、铝业、新能源、路港一张图看全。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-024.jpg" alt="能源生命树：以生长的树形结构讲述能源转化" /></div>
+        <div class="body">
+          <span class="stop">第 5 站 · 读懂系统</span>
+          <h3><span class="no">05</span>能源生命树</h3>
+          <p>落点：「一吨煤 · 绿电足迹」五章产业叙事的空间版——一吨煤变成电、变成铝的过程，沿着生长的枝干讲清。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-025.jpg" alt="会生长的能源展厅：模块化展项可随内容更新扩展" /></div>
+        <div class="body">
+          <span class="stop">第 6 站 · 读懂系统</span>
+          <h3><span class="no">06</span>会生长的能源展厅</h3>
+          <p>落点：内容能持续更新的展陈——展项模块与数据屏模板标准化，新数据、新专题接入，不用推倒重做。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-026.jpg" alt="可触电网实验室：可动手调节的电网互动实验空间" /></div>
+        <div class="body">
+          <span class="stop">第 7 站 · 动手推演</span>
+          <h3><span class="no">07</span>可触电网实验室</h3>
+          <p>落点：动手调参数的实验室——「电力看环保」的物理旋钮联动是原型，转到哪一档，大屏、沙盘与 AR 同步切换到哪一档。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-027.jpg" alt="设备内部世界：进入变电设备内部的沉浸视角" /></div>
+        <div class="body">
+          <span class="stop">第 8 站 · 动手推演</span>
+          <h3><span class="no">08</span>设备内部世界</h3>
+          <p>落点：500kV 变电站数字孪生已做到设备状态实时映射，这一步把视角推进设备内部，看结构、看状态、学原理。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-028.jpg" alt="极境安全推演场：沉浸大屏推演极端工况与应对" /></div>
+        <div class="body">
+          <span class="stop">第 9 站 · 动手推演</span>
+          <h3><span class="no">09</span>极境安全推演场</h3>
+          <p>落点：L 幕裸眼 3D 已用于立体呈现实验数据与仿真结果，推演场把仿真变成可走入的场景，极端工况先在这里预演。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-029.jpg" alt="自适应智慧营业厅：按网点等级灵活选配的营业厅空间" /></div>
+        <div class="body">
+          <span class="stop">第 10 站 · 服务与未来</span>
+          <h3><span class="no">10</span>自适应智慧营业厅</h3>
+          <p>落点：营业厅批量复制的下一站——按网点等级选配展项模块与数据屏，形象统一、单点成本可控，打法已在 20 余个网点跑通。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-030.jpg" alt="零碳未来城：全息城市沙盘呈现零碳能源图景" /></div>
+        <div class="body">
+          <span class="stop">第 11 站 · 服务与未来</span>
+          <h3><span class="no">11</span>零碳未来城</h3>
+          <p>落点：全息城市沙盘的升级——未来能源电力行业展厅的中央全息沙盘就是原型，绿电怎么供、碳怎么减，在沙盘上推演。</p>
+        </div>
+      </article>
+      <article class="space-card">
+        <div class="visual"><img src="assets/asset-031.jpg" alt="多智能体共创空间：多位数字人协同讲解与共创的空间" /></div>
+        <div class="body">
+          <span class="stop">第 12 站 · 服务与未来</span>
+          <h3><span class="no">12</span>多智能体共创空间</h3>
+          <p>落点：回到核心收尾——从一位数字讲解员驻场起步，下一步是多位数字人分工讲解、答疑，与访客一起推演新方案。</p>
+        </div>
+      </article>
+    </div>
+    <div class="meta-media">
+      <figure>
+        <video controls playsinline preload="none" poster="assets/asset-032.jpg" src="assets/asset-033.mp4" aria-label="未来能源展厅导览视频"></video>
+        <figcaption>导览片：跟随镜头走进未来能源展厅，看展陈、孪生与互动如何融为一体。</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="assets/asset-034.jpg" alt="未来能源电力行业展厅：环形大屏与中央全息城市沙盘" /></div>
+        <figcaption>已落地的代表作品「未来能源电力行业展厅」：环形大屏与中央全息城市沙盘，展示展览、数字孪生、AI 赋能、智慧营业厅与交互体验五大板块随点随看——元宇宙场景的展项，都能在这里找到原型。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="meta-sub">这个场景里装的，都是已交付的展项 <span class="cnt">已落地</span></h3>
+    <div class="cred-grid">
+      <div class="cred"><h3>数字沙盘 + 孪生互动</h3><p>某铁路集团调度中心展示项目：数字沙盘结合 LED 交互光柱与数字孪生互动系统。</p></div>
+      <div class="cred"><h3>手势交互讲述</h3><p>同一项目的发展历程展项：手势交互 LED，动作触发内容讲述。</p></div>
+      <div class="cred"><h3>物理旋钮联动</h3><p>「电力看环保」：一个物理旋钮四档（风险、区域、省份、行业），转到哪档，大屏、沙盘与 AR 联动切换到哪档。</p></div>
+      <div class="cred"><h3>L 幕裸眼 3D 与全景沙盘</h3><p>电力科学研究院用 L 幕裸眼 3D 立体呈现实验数据与仿真结果；红色文旅项目用 L 幕全景沙盘把文旅故事与电网故事合在一起讲。</p></div>
+      <div class="cred"><h3>弧幕沉浸空间</h3><p>某电力装备集团产品技术展示中心：12.4 米与 15.5 米两道弧幕，VIP 参观动线单独设计。</p></div>
+      <div class="cred"><h3>大屏数字人讲解</h3><p>全产业协同调度大屏配套大屏数字人讲解方案；「一吨煤 · 绿电足迹」配 5760×1296 超宽幅演示片与数字人讲解。</p></div>
+    </div>
+
+    <h3 class="meta-sub" style="margin-top:52px">市面上的经典交互展项，我们能做什么 <span class="cnt">能力清单</span></h3>
+    <div class="cred-grid">
+      <div class="cred"><h3>沉浸式环幕 / 弧幕影院</h3><p>弧幕与 L 幕已交付，按参观动线和内容节奏设计，不只是拼屏幕尺寸。</p></div>
+      <div class="cred"><h3>全息投影展项</h3><p>全息城市沙盘已做成代表作品，可与实物模型、灯光联动呈现。</p></div>
+      <div class="cred"><h3>手势 / 体感互动</h3><p>手势交互 LED 已落地，适合历程讲述、数据翻页与展项触发。</p></div>
+      <div class="cred"><h3>物理装置互动</h3><p>旋钮联动已落地：实体操作同步驱动大屏、沙盘与 AR，参观者动手就有反馈。</p></div>
+      <div class="cred"><h3>数字孪生漫游</h3><p>500kV 变电站数字孪生已交付：设备状态实时映射，可在大屏上钻取查看。</p></div>
+      <div class="cred"><h3>数字人驻场讲解</h3><p>数字讲解员驻场展厅，按动线讲解、答疑，并与中控联动切换大屏画面与灯光。</p></div>
+    </div>
+
+    <h3 class="meta-sub" style="margin-top:52px">未来能做什么 <span class="cnt">下一步</span></h3>
+    <div class="phases phases-3">
+      <div class="phase"><div class="ph">方向一</div><h3>走进设备内部</h3><p>把「设备内部世界」做成可进入的沉浸场景，用于巡检培训与原理教学。</p></div>
+      <div class="phase"><div class="ph">方向二</div><h3>实时数据进场景</h3><p>把真实运行数据接进三维空间，在推演场里预演极端工况与应对方案。</p></div>
+      <div class="phase"><div class="ph">方向三</div><h3>多智能体协同</h3><p>多个数字讲解员分工讲解、答疑，与参观者一起推演、共创新方案。</p></div>
+    </div>
+    <p class="meta-lead" style="margin-bottom:0">这些方向都长在已交付的展项之上，不是概念图。想落地，不必一步到位——先从一个展厅、一个展项开始，页面下方就能联系到我们。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="delivery">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>交付流程与资质</h2>
+      <p>怎么交付、凭什么可信，这一节说清：六步流程走完一个项目，资质荣誉每项可查证。</p>
+    </div>
+    <h3 class="case-sub">服务流程 <span class="cnt">PROCESS</span></h3>
+    <div class="steps">
+      <div class="step"><div class="n"><b>01</b></div><h3>需求调研</h3><p>现场踏勘、数据与接口摸底，摸清展示对象、数据来源与使用场景。</p></div>
+      <div class="step"><div class="n"><b>02</b></div><h3>策划方案</h3><p>输出展陈大纲、参观动线与展项清单，明确范围与报价。</p></div>
+      <div class="step"><div class="n"><b>03</b></div><h3>深化设计</h3><p>视觉、交互与脚本深化设计，确认后再进入开发制作。</p></div>
+      <div class="step"><div class="n"><b>04</b></div><h3>开发制作</h3><p>软件开发、多媒体内容制作与数字人配置并行推进。</p></div>
+      <div class="step"><div class="n"><b>05</b></div><h3>集成联调</h3><p>设备进场、系统联调与数据对接，完成部署上线与现场验收。</p></div>
+      <div class="step"><div class="n"><b>06</b></div><h3>交付培训与运维</h3><p>交付培训、内容更新、数据维护与系统巡检，保障长期稳定运行。</p></div>
+    </div>
+    <div class="uec">
+      <h3>UEC 全生命周期交付方法</h3>
+      <p class="uec-lead">我们以 UEC 全生命周期交付方法组织每一个项目：<strong>理解业务 → 体验设计 → 工程交付 → 持续运营</strong>，四个阶段首尾相接成一个闭环。上面的六步流程不是走完就结束的流水线，而是这个闭环在每个项目上的具体落点——运营中发现的新需求，会回到「理解业务」进入下一轮，展厅和大屏因此能长期保持可用、好看。</p>
+      <div class="uec-loop">
+        <div class="uec-phase">
+          <div class="ph-no">阶段一</div>
+          <h4>理解业务</h4>
+          <p>先摸清业务与数据：展示对象、数据来源、接待场景与使用方式。内容先对，再谈好看。</p>
+          <p class="maps">对应步骤：<b>需求调研 · 策划方案</b></p>
+        </div>
+        <div class="uec-phase">
+          <div class="ph-no">阶段二</div>
+          <h4>体验设计</h4>
+          <p>把业务翻译成参观者能走完的体验：参观动线、展项、视觉、交互与讲解脚本一次设计到位。</p>
+          <p class="maps">对应步骤：<b>深化设计</b></p>
+        </div>
+        <div class="uec-phase">
+          <div class="ph-no">阶段三</div>
+          <h4>工程交付</h4>
+          <p>内容与硬件一个团队交付：软件开发、多媒体制作、设备集成与数据对接并行推进，现场联调验收。</p>
+          <p class="maps">对应步骤：<b>开发制作 · 集成联调</b></p>
+        </div>
+        <div class="uec-phase">
+          <div class="ph-no">阶段四</div>
+          <h4>持续运营</h4>
+          <p>上线不是终点：培训、内容更新、数据维护与系统巡检，让系统在接待日和日常都稳定运行。</p>
+          <p class="maps">对应步骤：<b>交付培训与运维</b></p>
+        </div>
+      </div>
+      <div class="uec-principles">
+        <div class="pr">
+          <h4>内容与硬件一站式</h4>
+          <p>内容设计与设备选型、供货、集成由同一团队负责，甲方只对接一家，不在两家供应商之间传话。</p>
+        </div>
+        <div class="pr">
+          <h4>数据接口先行</h4>
+          <p>立项阶段先摸清数据来源与接口条件，大屏与孪生展示的数据口径在设计前就定下来，避免做到一半推倒重来。</p>
+        </div>
+        <div class="pr">
+          <h4>验收标准前置</h4>
+          <p>展项清单、数据口径与验收方式在策划方案阶段就写清，交付时按事先约定的标准逐项验收，不靠感觉。</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="case-sub" style="margin-top:56px">资质与荣誉 <span class="cnt">CREDENTIALS</span></h3>
+    <p style="margin:0 0 26px;color:var(--ink-2);font-size:15px">以下均为可公开查证的第三方事实，每项注明出处类型。</p>
+    <div class="cred-grid">
+      <div class="cred"><h3>展厅项目中标记录</h3><p>电力装备集团技术交流展厅业务展示多媒体开发技术服务采购，中标（成交）人为中智科技。</p><p class="src">出处：招标方成交结果公告（2024 年，公开网络可查）</p></div>
+      <div class="cred"><h3>发明专利 · 共同申请</h3><p>与国网山西省电力公司太原供电公司共同申请发明专利《一种综合能源服务评价系统》《一种综合能源营销服务数据管理方法及系统》。</p><p class="src">出处：国家知识产权局专利公布文本（2022 年公布）</p></div>
+      <div class="cred"><h3>国家高新技术企业</h3><p>入选湖北省 2025 年第一批高新技术企业认定备案公示名单。</p><p class="src">出处：省级认定机构公示名单</p></div>
+      <div class="cred"><h3>CMMI3 级认证</h3><p>通过 CMMI3 级能力成熟度认证。</p><p class="src">出处：CMMI 认证企业公开名单</p></div>
+      <div class="cred"><h3>软件著作权 70+ 项</h3><p>持有软件著作权 70 余项，覆盖大屏可视化、展厅互动与营业厅服务等方向。</p><p class="src">出处：企业信息平台公开数据</p></div>
+      <div class="cred"><h3>体系认证</h3><p>ISO9001、ISO14001、ISO27001 等管理体系认证。</p><p class="src">出处：公开报道与企业信息平台</p></div>
+      <div class="cred"><h3>行业组织会员</h3><p>武汉市软件行业协会会员单位。</p><p class="src">出处：行业协会官网会员名单</p></div>
+      <div class="cred"><h3>科技型企业荣誉</h3><p>科技型中小企业、瞪羚企业。</p><p class="src">出处：公开报道</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>常见问题</h2>
+      <p>甲方在立项前最常问的十个问题，先在这里答清楚。</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq"><summary><span class="qno">Q1</span>能源智慧营业厅包含哪些系统？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>一套完整的智慧营业厅通常包含六部分：营业厅大数据屏（客流、业务、服务热力一屏可见）、自助服务与智能导览终端、业务办理可视化展示、数字人讲解员（承担迎宾、讲解与问答）、展厅中控系统（一键联动灯光、大屏与展项），以及综合能源、新能源等专题展示内容。中智科技已批量交付 20 余个供电营业厅与供电所网点，并交付过营业厅大数据屏、党建驾驶舱等专项系统，可按网点等级整套交付。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q2</span>数字孪生展厅和普通展厅有什么区别？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>普通展厅以图文、视频和静态模型为主，内容固定、更新靠换物料；数字孪生展厅把真实设备、产线或场站的状态实时映射到数字空间，参观者看到的是「正在运行的现场」而不是录像，还能交互钻取数据。中智科技交付过 500kV 变电站数字孪生（设备状态实时映射）和铁路调度数字沙盘（数字孪生互动系统）等项目。是否上孪生取决于甲方有没有实时数据要展示——没有数据接口时，做互动多媒体展厅更划算。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q3</span>展厅数字人讲解员能做什么？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>数字人讲解员承担四类工作：按参观动线自动讲解展项内容；语音问答，回答访客关于业务与展品的常见问题；与展厅中控联动，讲解时同步切换大屏画面与灯光；多套讲解词灵活配置，接待不同级别访客用不同版本。中智科技的数字讲解员已用于大屏讲解方案与产业叙事演示（见「一吨煤 · 绿电足迹」案例）。它替代的是重复讲解人力，重要接待仍建议真人讲解员与数字人配合。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q4</span>中智科技主要做哪些业务？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>六个方向：数字化体验空间（企业展厅、体验中心）；调度指挥与数据可视化大屏（调度大屏、指挥中心、企业全景系统）；智慧营业厅与服务网点数字化；数字人讲解（数字讲解员及大屏数字人方案）；互动多媒体与产业叙事内容（演示片、互动展项）；系统集成与展陈工程（内容与硬件一站式交付）。行业上以能源、电力为主，辐射通信、金融与政务，交付项目遍布全国多个省区。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q5</span>一个项目从开始到交付要经过哪些流程？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>标准流程分六步：需求调研（现场踏勘、数据与接口摸底）→ 策划方案（展陈大纲、动线、展项清单）→ 深化设计（视觉、交互、脚本）→ 开发制作（软件开发、多媒体内容、数字人配置）→ 集成联调（设备进场、系统联调、数据对接）→ 交付培训与运维支持。具体周期取决于面积、展项数量与数据对接深度，立项时逐项评估后写入合同，不做口头承诺。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q6</span>调度大屏能做到什么规模？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>以已交付的最大项目为例：某能源集团全产业协同调度大屏，屏体 24 米 × 5.4 米、三分屏，共 22 个场景，覆盖煤炭、火电、铝业、新能源、路港五大产业，每个产业场景按生产经营、运行监测、安全环保、视频监测四段展开。除调度场景外，还交付过 5760×1080 三联屏的电力集团企业全景系统、带弧幕与调度坐席的新区供电公司调度大厅可视化系统。屏体尺寸、场景数量按数据量与指挥席位需求设计，不是越大越好。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q7</span>展厅的内容和硬件能不能一起交？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>可以，这正是中智科技的常规交付方式。以某电力装备集团产品技术展示中心为例：18 个场景的多媒体内容设计与设备选型、供货由中智科技一家完成，甲方只需对接一个团队，避免内容方与硬件方互相推诿。展陈工程、系统集成、智能控制均在业务范围内；建筑装饰等需要专项资质的部分，会在方案阶段明确分工与资质安排。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q8</span>营业厅改造可以批量复制到多个网点吗？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>可以，而且这是营业厅业务的主要交付方式。中智科技已交付 20 余个供电营业厅与供电所网点，覆盖 B 级营业厅、县级营业厅、供电所同质化改造等多种类型，形成了标准化的展项模块、数据屏模板与施工工艺：总部定标准、网点按等级选配，既保证形象统一，又控制单点成本。党建驾驶舱、营销五屏等专项系统也可随网点改造一并部署。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q9</span>做产业宣传片和演示片吗？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>做，而且是与大屏、展厅配套的整体交付。代表作「一吨煤 · 绿电足迹」：把一吨煤变成电、变成铝的过程写成五章叙事脚本，制作 5760×1296 超宽幅演示片（两支分别为 2 分 06 秒、1 分 52 秒），并配套数字人讲解。产业叙事的价值在于把生产流程讲成领导与公众都听得懂的故事，同一套叙事骨架可复用到展厅讲解、大屏专题场景与对外宣传。</p></div></details>
+      <details class="faq"><summary><span class="qno">Q10</span>怎么开始合作？需要甲方先提供什么？<span class="arr" aria-hidden="true">+</span></summary><div class="ans"><p>先做一次需求沟通与现场（或线上）踏勘，甲方提供四样东西即可启动：场馆平面与面积、希望展示的业务主题与重点数据、现有数据系统与接口情况、接待对象与参观动线要求。中智科技据此出策划方案与展项清单，明确范围、周期与报价后再签合同。联系方式见官网「联系我们」。</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>联系我们</h2>
+      <p>有展厅、大屏或数字化项目想聊聊，欢迎与我们联系。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-list">
+        <div class="contact-row"><span class="k">联系人</span><span class="v">李西文</span></div>
+        <div class="contact-row"><span class="k">联系电话</span><span class="v"><a class="tel-link" href="tel:13696918099">13696918099</a></span></div>
+      </div>
+      <div class="contact-note">
+        <h3>获取方案与报价</h3>
+        <p>无论是新建数字展厅、数字孪生大屏，还是智慧营业厅与数字人讲解服务，都可以直接联系我们——联系人：李西文，电话 <a class="tel-link" href="tel:13696918099">13696918099</a>（点击即可拨打）。我们会结合行业经验，给出可落地的方案建议与报价。也可以先在下方填写需求简报，选好参考案例后复制发送给我们，沟通更高效。</p>
+      </div>
+    </div>
+
+    <div class="brief" id="brief">
+      <h3 class="case-sub">预约演示 · 需求简报 <span class="cnt">BRIEF</span></h3>
+      <p class="brief-lead">把项目方向、场地与联系方式填好，再从<a href="#cases">案例展示</a>里点「加入参考」挑几个想参照的案例，页面会自动生成一份沟通需求简报。复制或导出后发送给联系人，我们就能按简报准备演示与方案。</p>
+      <div class="brief-grid">
+        <form class="brief-form" id="briefForm" autocomplete="off">
+          <label class="bf-field"><span>项目方向</span>
+            <select id="bfDirection">
+              <option value="">请选择项目方向</option>
+              <option>数字化体验空间</option>
+              <option>调度指挥大屏</option>
+              <option>智慧营业厅</option>
+              <option>数字人讲解</option>
+              <option>互动多媒体内容</option>
+              <option>系统集成与展陈工程</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <div class="bf-row">
+            <label class="bf-field"><span>单位或城市</span>
+              <input id="bfOrg" type="text" maxlength="60" placeholder="例如：某供电公司 / 郑州" />
+            </label>
+            <label class="bf-field"><span>场地面积</span>
+              <input id="bfArea" type="text" maxlength="40" placeholder="例如：约 800 平方米 / 尚未确定" />
+            </label>
+          </div>
+          <div class="bf-row">
+            <label class="bf-field"><span>联系人姓名</span>
+              <input id="bfName" type="text" maxlength="30" placeholder="您的姓名" />
+            </label>
+            <label class="bf-field"><span>联系电话</span>
+              <input id="bfPhone" type="tel" maxlength="24" placeholder="您的联系电话" />
+            </label>
+          </div>
+          <div class="brief-refs">
+            <span>参考案例 <span id="refCount"></span></span>
+            <div class="ref-chips" id="refChips"></div>
+            <p class="ref-empty" id="refEmpty">暂未选择。去<a href="#cases">案例展示</a>点任意案例卡上的「加入参考」，就会出现在这里。</p>
+          </div>
+          <label class="bf-field" style="margin-top:18px"><span>需求补充</span>
+            <textarea id="bfNote" maxlength="600" placeholder="例如：希望今年内建成，主要接待上级参观；现有调度系统数据需要接入大屏；想配一位数字讲解员……"></textarea>
+          </label>
+        </form>
+        <div class="brief-side">
+          <h4>沟通需求简报预览</h4>
+          <pre class="brief-preview" id="briefPreview" aria-live="polite"></pre>
+          <div class="brief-actions">
+            <button class="btn btn-primary" type="button" id="briefCopy">复制简报</button>
+            <button class="btn btn-ghost" type="button" id="briefExport">导出 .txt</button>
+          </div>
+          <p class="brief-status" id="briefStatus" role="status" aria-live="polite"></p>
+          <p class="brief-note">复制或导出后，请发送给联系人李西文，电话 <a class="tel-link" href="tel:13696918099">13696918099</a>（点击即可拨打）。本站不保存您填写的内容，简报只在您自己的设备上生成，刷新页面即清空。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guide drawer: the digital presenter has no standalone section.
+     Her tour / Q&A console lives in this resident panel, opened from
+     the floating capsule or the hero buttons; she stays in the
+     background as the page's guide, introduced only by the hero
+     greeting. -->
+<div class="guide-drawer" id="guideDrawer" hidden role="dialog" aria-label="导览与问答面板">
+  <div class="gd-head">
+    <img src="assets/asset-035.jpg" alt="" onerror="this.onerror=null;this.src='assets/asset-002.jpg';" />
+    <div class="gd-title"><strong>数字讲解员</strong><span>讲解 · 问答 · 导览</span></div>
+    <button class="gd-close" id="gdClose" type="button" aria-label="关闭导览面板">×</button>
+  </div>
+  <div class="gd-body">
+<div class="xx-stage">
+        <div class="xx-bubble" role="status" aria-live="polite">
+          <p id="xxBubbleText">您好，我是香香。点一点我，或者选下面的按钮，我来为您讲解。</p>
+          <span class="xx-dots" id="xxDots" hidden><i></i><i></i><i></i></span>
+        </div>
+        <div class="xx-frame" id="xxFrame">
+          <img id="xxImg" src="assets/asset-002.jpg" alt="数字讲解员香香：短发、藏青西装，站在深蓝科技展厅中央" />
+          <video id="xxVideo" src="assets/asset-005.mp4" poster="assets/asset-002.jpg" autoplay muted loop playsinline preload="auto" aria-label="数字讲解员香香在深蓝科技展厅中讲解"></video>
+          <button class="xx-tap" id="xxTap" type="button" aria-label="播放香香的展厅讲解视频">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2z" fill="#fff"/></svg>
+            点我听讲解
+          </button>
+        </div>
+        <div class="xx-actions">
+          <button class="xx-btn xx-btn-main" id="xxListen" type="button">听讲解</button>
+          <div class="xx-exprs" role="group" aria-label="讲解员的状态">
+            <span class="lbl">换个状态</span>
+            <button class="xx-chip" type="button" data-expr="speaking">微笑</button>
+            <button class="xx-chip" type="button" data-expr="presenting">讲解</button>
+            <button class="xx-chip" type="button" data-expr="thinking">思考</button>
+            <button class="xx-chip" type="button" data-expr="surprise">惊讶</button>
+            <button class="xx-chip" type="button" data-expr="blink">眨眼</button>
+          </div>
+        </div>
+      </div>
+<div class="tour-panel" id="tourPanel">
+      <h3>全站导览 · 参观路线</h3>
+      <p class="sub">共 5 站，约 3 分钟。讲到哪，页面就跟到哪；随时可以跳站或退出，自己继续浏览。</p>
+      <div class="tour-track" id="tourTrack" aria-label="导览进度"></div>
+      <div class="tour-btns">
+        <button class="xx-btn xx-btn-main" type="button" id="tourStart">开始导览</button>
+        <button class="xx-btn" type="button" id="tourPrev" disabled>上一站</button>
+        <button class="xx-btn" type="button" id="tourNext" disabled>下一站</button>
+        <button class="xx-btn" type="button" id="tourEnd" disabled>结束导览</button>
+      </div>
+    </div>
+<div class="qa-panel" id="askPanel">
+      <h3>智能问答 · 帮您找内容</h3>
+      <form class="qa-form" id="qaForm">
+        <input id="qaInput" type="text" maxlength="80" placeholder="例如：有没有调度大屏的案例？" aria-label="输入问题" />
+        <button class="xx-btn xx-btn-main" type="submit">提问</button>
+      </form>
+      <div class="qa-suggest" aria-label="推荐问题">
+        <button class="xx-chip" type="button" data-ask="有没有调度大屏的案例">调度大屏案例</button>
+        <button class="xx-chip" type="button" data-ask="数字孪生做过什么">数字孪生案例</button>
+        <button class="xx-chip" type="button" data-ask="智慧营业厅包含哪些系统，能批量复制吗">智慧营业厅</button>
+        <button class="xx-chip" type="button" data-ask="怎么联系你们合作">联系合作</button>
+        <button class="xx-chip" type="button" id="dsOpen">接入 DeepSeek</button>
+      </div>
+      <div class="qa-answer" id="qaAnswer" role="status" aria-live="polite">
+        <p id="qaAnswerText"></p>
+        <button class="qa-goto" type="button" id="qaGoto">带我去看 →</button>
+        <p class="qa-alt" id="qaAlt"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="float-guide" type="button" id="floatGuide" aria-label="打开导览面板：提问或开始导览">
+  <img src="assets/asset-035.jpg" alt="" onerror="this.onerror=null;this.src='assets/asset-002.jpg';" />
+  <span>导览问答<small>讲解 · 问答 · 带我参观</small></span>
+</button>
+<div class="tour-toast" id="tourToast" role="status" aria-live="polite"></div>
+
+<div class="ds-modal" id="dsModal" hidden role="dialog" aria-modal="true" aria-labelledby="dsTitle">
+  <div class="ds-card">
+    <h3 id="dsTitle">接入 DeepSeek</h3>
+    <p class="ds-note">填入您自己的 DeepSeek API Key 后，站内问答没答上的问题会改由 DeepSeek 回答（答案会标明来源）。Key 只保存在您这台设备的浏览器里（localStorage），不上传本站、本站也没有服务器代存；请求由您的浏览器直连 DeepSeek 接口。不填也能用——本地问答始终兜底。</p>
+    <label class="ds-field">API Key
+      <input id="dsKey" type="password" autocomplete="off" placeholder="sk-…" />
+    </label>
+    <label class="ds-field">模型名
+      <input id="dsModel" type="text" autocomplete="off" placeholder="deepseek-chat" />
+    </label>
+    <p class="ds-status" id="dsStatus" role="status" aria-live="polite"></p>
+    <div class="ds-btns">
+      <button class="xx-btn xx-btn-main" type="button" id="dsSave">保存</button>
+      <button class="xx-btn" type="button" id="dsClear">清除</button>
+      <button class="xx-btn" type="button" id="dsClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="案例大图查看">
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="关闭大图">×</button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="上一张">‹</button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="下一张">›</button>
+  <figure class="lb-figure">
+    <div class="lb-media" id="lbMedia"></div>
+    <figcaption class="lb-cap">
+      <h3 id="lbTitle"></h3>
+      <p class="lb-meta" id="lbMeta"></p>
+      <p class="lb-desc" id="lbDesc"></p>
+    </figcaption>
+  </figure>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fm"><img src="assets/asset-036.svg" alt="中智科技 CHINA WISDOM · 数字化体验+" width="288" height="72" /></span>
+    <p>联系人：李西文 · 电话：<a class="tel-link" href="tel:13696918099">13696918099</a></p>
+    <p>© 2026 中智科技 China Wisdom Technology · 能源电力数字化服务</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    // Keep the top-docked capsule clear of the open mobile menu.
+    var fgEl = document.getElementById('floatGuide');
+    if(fgEl) fgEl.classList.toggle('fg-hide', open);
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      var fgEl2 = document.getElementById('floatGuide');
+      if(fgEl2) fgEl2.classList.remove('fg-hide');
+    }
+  });
+
+  // Header shadow + scroll spy
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.main a[data-spy]'));
+  var sections = ['home','about','cases','services','metaverse','delivery','faq','contact']
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+
+  function onScroll(){
+    header.classList.toggle('scrolled', window.scrollY > 8);
+    var pos = window.scrollY + 120, current = 'home';
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s.id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-spy') === current); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+<script>
+/* ---------- Unified voice channel ----------
+   The page has two narration subsystems (the stage console below and
+   the tour / QA / case engine further down), each with its own Audio
+   element. Without coordination they could sound at the same time —
+   e.g. the intro recording still playing while a tour stop starts.
+   VoiceBus is the single channel every utterance must take: begin()
+   pauses whatever is currently sounding and lets each subsystem
+   silence its own timers/subtitles via onSilence callbacks, so at
+   most one recording is ever audible. A monotonically increasing
+   token lets delayed callbacks (thinking pause, click delays) abort
+   when a newer utterance has taken the channel meanwhile. */
+window.VoiceBus = (function(){
+  var current = null;
+  var token = 0;
+  var silencers = [];
+  return {
+    begin: function(src){
+      token++;
+      if(current){ try{ current.pause(); }catch(e){} current = null; }
+      silencers.slice().forEach(function(f){ try{ f(src); }catch(e){} });
+      return token;
+    },
+    isCurrent: function(t){ return t === token; },
+    setCurrent: function(a){ current = a; },
+    clearCurrent: function(a){ if(current === a) current = null; },
+    onSilence: function(f){ silencers.push(f); }
+  };
+})();
+</script>
+<script>
+(function(){
+  var frame = document.getElementById('xxFrame');
+  var img = document.getElementById('xxImg');
+  var video = document.getElementById('xxVideo');
+  var tap = document.getElementById('xxTap');
+  var bubbleText = document.getElementById('xxBubbleText');
+  var dots = document.getElementById('xxDots');
+  var input = document.getElementById('xxInput');
+  if(!frame || !video || !bubbleText) return;
+
+  var DEFAULT_LINE = '您好，我是香香。点一点我，或者选下面的按钮，我来为您讲解。';
+  var thinkTimer = null, speakGuard = null;
+
+  var IDLE_SRC = 'assets/asset-005.mp4';
+  var SPEAK_SRCS = ['assets/asset-037.mp4','assets/asset-038.mp4','assets/asset-039.mp4'];
+  var speakIdx = 0;
+  function nextSpeakSrc(){ var s = SPEAK_SRCS[speakIdx % SPEAK_SRCS.length]; speakIdx++; return s; }
+  var EXPR = {
+    speaking:  {mode:'idle',  line:'很高兴见到您，我先送上一个微笑。'},
+    presenting:{mode:'speak', line:'我来为您讲解，请看这边。'},
+    thinking:  {mode:'idle',  line:'让我想一想，这个问题我来认真回答。'},
+    surprise:  {mode:'speak', line:'哇，这个发现真让人惊喜！'},
+    blink:     {mode:'idle',  line:'眨眨眼，放松一下，我随时都在这里陪您。'}
+  };
+  var LINES = {
+    intro: '大家好，我是香香，一名数字讲解员，也是一名信息化工作者。很高兴在这里为您讲解，陪您一起了解数字展厅和信息化应用。',
+    promo: '信息化宣讲开始了。我会把政策要求、制度要点和数字化成果，用通俗易懂的方式讲清楚，帮助大家理解和落实。',
+    system:'接下来由我讲解系统功能。我会一步一步介绍主要模块和操作方法，重点环节会放慢节奏，方便大家跟上。',
+    notice:'温馨提示：新系统即将上线。请大家提前熟悉操作说明，遇到问题可以随时向我提问，我会为您耐心解答。',
+    thanks:'今天的讲解就到这里，感谢大家的聆听。如果还有想了解的内容，欢迎随时找我继续交流。'
+  };
+  var QA = {
+    who:   '我是香香，中智科技的数字讲解员，也是一名信息化工作者，负责展厅导览讲解和信息化内容宣讲。',
+    what:  '我可以做展厅导览讲解、信息化宣讲、系统功能讲解和互动问答，也能出镜录制宣传视频，把专业内容讲得清楚又亲切。',
+    skills:'我熟悉信息化宣讲、系统功能讲解、上线通知传达和日常答疑这类工作，讲解内容都围绕展厅和信息化主题展开。',
+    blink: '当然会。我会眨眼、微笑，也会配合讲解做表情和动作。您可以点一下上方的「眨眼」按钮，看看我的待机小动作。'
+  };
+
+  function stopSpeech(){
+    stopAudio();
+    if(speakGuard){ clearTimeout(speakGuard); speakGuard = null; }
+  }
+  /* Unified voice channel: when another voice source takes the channel
+     (tour stop, QA answer, case narration), the bus calls this silencer
+     so this console's recording, guards and pending "thinking" line all
+     stop at once — two voices never sound together. */
+  if(window.VoiceBus) VoiceBus.onSilence(function(){
+    stopSpeech();
+    if(thinkTimer){ clearTimeout(thinkTimer); thinkTimer = null; }
+    if(dots) dots.hidden = true;
+    if(bubbleText) bubbleText.hidden = false;
+  });
+  function markOn(btn){
+    var chips = document.querySelectorAll('.xx-chip');
+    for(var i=0;i<chips.length;i++) chips[i].classList.remove('on');
+    if(btn) btn.classList.add('on');
+  }
+  function setBubble(text){
+    if(thinkTimer){ clearTimeout(thinkTimer); thinkTimer = null; }
+    dots.hidden = true;
+    bubbleText.hidden = false;
+    bubbleText.textContent = text;
+  }
+  function thinkThen(text, cb){
+    if(thinkTimer) clearTimeout(thinkTimer);
+    bubbleText.hidden = true;
+    dots.hidden = false;
+    thinkTimer = setTimeout(function(){
+      thinkTimer = null;
+      setBubble(text);
+      if(cb) cb();
+    }, 650);
+  }
+  var stagePendingSrc = null;
+  function showVideo(src){
+    // The still stays UNDER the video until the new clip can actually play:
+    // a clip that is still loading (or fails) never leaves an empty stage,
+    // and no code path here hides or pauses the video mid-switch.
+    video.hidden = false;
+    video.muted = true;
+    video.loop = true;
+    if(video.getAttribute('src') !== src){
+      stagePendingSrc = src;
+      img.hidden = false;
+      video.src = src;
+    } else {
+      stagePendingSrc = null;
+      img.hidden = true;
+    }
+    var p = video.play();
+    if(p && p.catch) p.catch(function(){ img.hidden = false; });
+  }
+  function showStill(){
+    // Fallback is the still underneath, never hiding the video itself.
+    img.hidden = false;
+    tap.hidden = false;
+  }
+  video.addEventListener('canplay', function(){
+    if(stagePendingSrc && video.getAttribute('src') === stagePendingSrc) stagePendingSrc = null;
+    if(!stagePendingSrc) img.hidden = true;
+  });
+  function backToStill(){
+    // Resting state: full-frame idle loop of Xiangxiang standing in the hall.
+    showVideo(IDLE_SRC);
+    tap.hidden = false;
+  }
+  function showSpeaking(){
+    // Speaking state: rotate the three full-frame speaking clips (muted).
+    showVideo(nextSpeakSrc());
+    tap.hidden = true;
+  }
+  /* Narration audio architecture: ONLY pre-recorded mp3 files are played.
+     A line with an audio file plays it; a line without one shows the text
+     over the speaking clip for a timed interval. There is deliberately NO
+     speechSynthesis fallback anywhere — no machine voice, ever. */
+  var narrationAudio = null;
+  function stopAudio(){
+    if(narrationAudio){ try{ narrationAudio.pause(); }catch(e){} narrationAudio = null; }
+  }
+  function speak(text, audioSrc){
+    if(window.VoiceBus) VoiceBus.begin();
+    stopSpeech();
+    stopAudio();
+    if(audioSrc){
+      var a = new Audio(audioSrc);
+      narrationAudio = a;
+      if(window.VoiceBus) VoiceBus.setCurrent(a);
+      a.addEventListener('ended', function(){
+        if(narrationAudio === a) narrationAudio = null;
+        if(window.VoiceBus) VoiceBus.clearCurrent(a);
+        if(speakGuard){ clearTimeout(speakGuard); speakGuard = null; }
+        backToStill();
+      });
+      a.addEventListener('error', function(){ if(narrationAudio === a) narrationAudio = null; if(window.VoiceBus) VoiceBus.clearCurrent(a); });
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){});
+      speakGuard = setTimeout(function(){ speakGuard = null; stopAudio(); backToStill(); }, 70000);
+    } else {
+      speakGuard = setTimeout(function(){ speakGuard = null; backToStill(); }, Math.min(16000, Math.max(4000, text.length * 300)));
+    }
+  }
+  function sayWithVideo(text, btn, audioSrc){
+    markOn(btn || null);
+    // Take the unified voice channel immediately (stops any tour / QA
+    // recording), and abort after the thinking pause if a newer
+    // utterance has taken the channel in the meantime.
+    var tok = window.VoiceBus ? VoiceBus.begin() : 0;
+    stopSpeech();
+    stopAudio();
+    thinkThen(text, function(){
+      if(window.VoiceBus && !VoiceBus.isCurrent(tok)) return;
+      // Speaking clip loops (muted) while the pre-recorded audio plays.
+      showSpeaking();
+      speak(text, audioSrc || null);
+    });
+  }
+  function sayCalm(text, btn){
+    markOn(btn || null);
+    var tok = window.VoiceBus ? VoiceBus.begin() : 0;
+    stopSpeech();
+    stopAudio();
+    thinkThen(text, function(){
+      if(window.VoiceBus && !VoiceBus.isCurrent(tok)) return;
+      backToStill();
+      speak(text, null);
+    });
+  }
+
+  video.addEventListener('ended', function(){
+    if(!video.loop) backToStill();
+  });
+  video.addEventListener('error', function(){ showStill(); }, true);
+
+  var INTRO_LINE = '大家好，我是香香，中智科技的数字讲解员。我可以做展厅导览讲解、信息化宣讲、系统功能讲解和互动问答，也能联动中控切换大屏画面，还可以出镜录制宣传视频，把专业内容讲得清楚又亲切。';
+  var INTRO_AUDIO = 'assets/asset-040.mp3';
+  function playIntro(btn){
+    sayWithVideo(INTRO_LINE, btn || null, INTRO_AUDIO);
+  }
+  tap.addEventListener('click', function(){ playIntro(null); });
+  document.getElementById('xxListen').addEventListener('click', function(){ playIntro(this); });
+
+  var exprBtns = document.querySelectorAll('[data-expr]');
+  Array.prototype.forEach.call(exprBtns, function(b){
+    b.addEventListener('click', function(){
+      var ex = EXPR[b.getAttribute('data-expr')];
+      if(!ex) return;
+      if(ex.mode === 'speak') sayWithVideo(ex.line, b);
+      else sayCalm(ex.line, b);
+    });
+  });
+  var lineBtns = document.querySelectorAll('[data-line]');
+  Array.prototype.forEach.call(lineBtns, function(b){
+    b.addEventListener('click', function(){
+      var key = b.getAttribute('data-line');
+      var t = LINES[key];
+      if(t) sayWithVideo(t, b, key === 'intro' ? INTRO_AUDIO : null);
+    });
+  });
+  var qaBtns = document.querySelectorAll('[data-qa]');
+  Array.prototype.forEach.call(qaBtns, function(b){
+    b.addEventListener('click', function(){
+      var key = b.getAttribute('data-qa');
+      var t = QA[key];
+      if(!t) return;
+      if(key === 'blink'){
+        sayCalm(t, b);
+      } else {
+        sayWithVideo(t, b);
+      }
+    });
+  });
+
+  bubbleText.textContent = DEFAULT_LINE;
+})();
+</script>
+<script>
+(function(){
+  var bubble = document.getElementById('xxBubbleText');
+  var toast = document.getElementById('tourToast');
+  var toastTimer = null;
+
+  /* ---------- Guide drawer (resident console) ---------- */
+  var guideDrawer = document.getElementById('guideDrawer');
+  function openGuide(){
+    if(!guideDrawer) return;
+    guideDrawer.hidden = false;
+    var v = document.getElementById('xxVideo');
+    if(v){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  }
+  function closeGuide(){ if(guideDrawer) guideDrawer.hidden = true; }
+  var gdCloseBtn = document.getElementById('gdClose');
+  if(gdCloseBtn) gdCloseBtn.addEventListener('click', closeGuide);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeGuide(); });
+  function showToast(msg, ms){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, ms || 3600);
+  }
+  var xxFrame = document.getElementById('xxFrame');
+  var xxImg = document.getElementById('xxImg');
+  var xxVideo = document.getElementById('xxVideo');
+  var heroVideo = document.getElementById('heroVideo');
+  function syncHeroVideo(src){
+    if(!heroVideo) return;
+    heroVideo.muted = true;
+    heroVideo.loop = true;
+    if(heroVideo.getAttribute('src') !== src){
+      heroVideo.src = src;
+    }
+    // Always (re)start playback after a source change: right after setting
+    // src, `paused` can still read false in some browsers while the element
+    // is in fact stalled on the new source, which left the hero frozen/empty.
+    var hp = heroVideo.play();
+    if(hp && hp.catch) hp.catch(function(){});
+  }
+  var xxTap = document.getElementById('xxTap');
+  var speakSeq = 0, speakStillTimer = null;
+  var TOUR_IDLE_SRC = 'assets/asset-005.mp4';
+  var TOUR_SPEAK_SRCS = ['assets/asset-037.mp4','assets/asset-038.mp4','assets/asset-039.mp4'];
+  var tourSpeakIdx = 0;
+  var tourPendingSrc = null;
+  if(xxVideo) xxVideo.addEventListener('canplay', function(){
+    if(tourPendingSrc && xxVideo.getAttribute('src') === tourPendingSrc) tourPendingSrc = null;
+    if(!tourPendingSrc) xxImg.hidden = true;
+  });
+  // Preload the speaking clips shortly after load, so starting to speak
+  // never waits on a cold fetch; the still underneath covers any gap left.
+  setTimeout(function(){
+    TOUR_SPEAK_SRCS.forEach(function(s){
+      var pv = document.createElement('video');
+      pv.muted = true;
+      pv.preload = 'auto';
+      pv.src = s;
+      pv.style.display = 'none';
+      document.body.appendChild(pv);
+      try{ pv.load(); }catch(e){}
+    });
+  }, 1500);
+  function showSpeaking(){
+    if(!xxVideo || !xxImg || !xxFrame) return;
+    if(speakStillTimer){ clearTimeout(speakStillTimer); speakStillTimer = null; }
+    if(xxTap) xxTap.hidden = true;
+    // Keep the still visible UNDER the video until the speaking clip can
+    // actually play: the figure never leaves the stage during a switch.
+    xxVideo.hidden = false;
+    xxVideo.muted = true;
+    xxVideo.loop = true;
+    // Rotate the three full-frame speaking clips, one per utterance.
+    var src = TOUR_SPEAK_SRCS[tourSpeakIdx % TOUR_SPEAK_SRCS.length];
+    tourSpeakIdx++;
+    if(xxVideo.getAttribute('src') !== src){
+      tourPendingSrc = src;
+      xxImg.hidden = false;
+      xxVideo.src = src;
+    } else {
+      tourPendingSrc = null;
+      xxImg.hidden = true;
+    }
+    syncHeroVideo(src);
+    var p = xxVideo.play();
+    if(p && p.catch) p.catch(function(){ xxImg.hidden = false; });
+  }
+  function stopSpeaking(seq){
+    if(seq !== speakSeq) return;
+    stopTourAudio(); clearSub();
+    if(speakStillTimer){ clearTimeout(speakStillTimer); speakStillTimer = null; }
+    if(!xxVideo || !xxImg) return;
+    // Speaking finished: return the stage to the idle loop (full hall frame),
+    // with the still underneath until the idle clip can play again.
+    xxVideo.hidden = false;
+    xxVideo.muted = true;
+    xxVideo.loop = true;
+    if(xxVideo.getAttribute('src') !== TOUR_IDLE_SRC){
+      tourPendingSrc = TOUR_IDLE_SRC;
+      xxImg.hidden = false;
+      xxVideo.src = TOUR_IDLE_SRC;
+    } else {
+      tourPendingSrc = null;
+      xxImg.hidden = true;
+    }
+    syncHeroVideo(TOUR_IDLE_SRC);
+    var p = xxVideo.play();
+    if(p && p.catch) p.catch(function(){ xxImg.hidden = false; });
+    if(xxTap) xxTap.hidden = false;
+  }
+  /* Narration engine (tour / QA / case talks): ONLY pre-recorded mp3.
+     speak(text, audioSrc) — when an audio file exists for the line it is
+     played; when it does not (or fails to load) the line is shown as
+     sentence-by-sentence subtitles over the speaking clip for a timed
+     interval. There is NO speechSynthesis path anywhere in this page. */
+  var tourAudio = null, subTimer = null;
+  function stopTourAudio(){ if(tourAudio){ try{ tourAudio.pause(); }catch(e){} tourAudio = null; } }
+  function clearSub(){ if(subTimer){ clearInterval(subTimer); subTimer = null; } }
+  /* Unified voice channel: when the stage console takes the channel
+     (intro / expression lines), the bus calls this silencer — the tour
+     recording, its subtitles and its pending finish timer all stop,
+     and speakSeq is bumped so no stale callback can restart anything.
+     Two voices never sound together anywhere on the page. */
+  if(window.VoiceBus) VoiceBus.onSilence(function(){
+    speakSeq++;
+    stopTourAudio(); clearSub();
+    if(speakStillTimer){ clearTimeout(speakStillTimer); speakStillTimer = null; }
+  });
+  function startSubtitles(text, totalMs){
+    clearSub();
+    if(!bubble) return;
+    var sents = (text.match(/[^。！？；]+[。！？；]?/g) || [text])
+      .map(function(s){ return s.trim(); }).filter(Boolean);
+    if(sents.length <= 1){ bubble.textContent = text; return; }
+    var idx = 0;
+    bubble.textContent = sents[0];
+    var step = Math.max(1800, totalMs / sents.length);
+    subTimer = setInterval(function(){
+      idx++;
+      if(idx >= sents.length){ clearSub(); bubble.textContent = text; return; }
+      bubble.textContent = sents[idx];
+    }, step);
+  }
+  function speak(text, audioSrc){
+    if(window.VoiceBus) VoiceBus.begin();
+    speakSeq++;
+    var seq = speakSeq;
+    showSpeaking();
+    stopTourAudio(); clearSub();
+    if(speakStillTimer){ clearTimeout(speakStillTimer); speakStillTimer = null; }
+    var totalMs = Math.min(60000, Math.max(6000, text.length * 300));
+    startSubtitles(text, totalMs);
+    function finish(){
+      if(seq !== speakSeq) return;
+      clearSub();
+      if(bubble) bubble.textContent = text;
+      stopSpeaking(seq);
+    }
+    if(audioSrc){
+      var a = new Audio(audioSrc);
+      tourAudio = a;
+      if(window.VoiceBus) VoiceBus.setCurrent(a);
+      a.addEventListener('loadedmetadata', function(){
+        if(seq === speakSeq && isFinite(a.duration) && a.duration > 0) startSubtitles(text, a.duration * 1000);
+      });
+      a.addEventListener('ended', function(){ if(tourAudio === a) tourAudio = null; if(window.VoiceBus) VoiceBus.clearCurrent(a); finish(); });
+      a.addEventListener('error', function(){ if(tourAudio === a) tourAudio = null; if(window.VoiceBus) VoiceBus.clearCurrent(a); });
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){});
+      speakStillTimer = setTimeout(finish, totalMs + 5000);
+    } else {
+      speakStillTimer = setTimeout(finish, totalMs);
+    }
+  }
+  function findCard(titlePart){
+    var cards = document.querySelectorAll('.fcase,.proj,.case,.space-card');
+    for(var i=0;i<cards.length;i++){
+      var h = cards[i].querySelector('h3');
+      if(h && h.textContent.indexOf(titlePart) !== -1) return cards[i];
+    }
+    return null;
+  }
+  var hlTimer = null, hlEl = null;
+  function highlight(el){
+    if(hlEl) hlEl.classList.remove('tour-highlight');
+    if(hlTimer) clearTimeout(hlTimer);
+    hlEl = el;
+    if(!el) return;
+    el.classList.add('tour-highlight');
+    hlTimer = setTimeout(function(){ el.classList.remove('tour-highlight'); }, 6000);
+  }
+  function goToEl(el){
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    highlight(el);
+  }
+  function goToTarget(target){
+    if(!target) return;
+    if(target === '#metaverse' && window.__expandMeta) window.__expandMeta();
+    if(target.charAt(0) === '#'){ goToEl(document.querySelector(target)); }
+    else {
+      // A case card may be hidden by the gallery filter/search; clear
+      // it first so the tour / QA jump always lands on a visible card.
+      if(window.__showAllCases) window.__showAllCases();
+      goToEl(findCard(target) || document.getElementById('cases'));
+    }
+  }
+
+  /* ---------- Smart QA: answer + route to content ---------- */
+  var KB = [
+    {keys:['调度大屏','调度','指挥中心','大屏','三分屏'], target:'全产业协同调度大屏',
+     answer:'有，代表作是某能源集团全产业协同调度大屏：24 米 × 5.4 米三分屏、22 个场景，五大产业同屏协同，还配了数字人讲解。点下面按钮，我带您去看。'},
+    {keys:['数字孪生','变电站','孪生'], target:'500kV 变电站数字孪生',
+     answer:'做过。500kV 变电站数字孪生把设备状态实时映射到线上，不到现场也能看清整站；这和普通展厅的固定内容完全不同。'},
+    {keys:['营业厅','网点','供电所','批量'], target:'营业厅大数据屏',
+     answer:'智慧营业厅含大数据屏、自助导览、数字人讲解与中控等系统，已批量交付 20 余个网点，能按标准快速复制。带您去看营业厅大数据屏案例。'},
+    {keys:['展厅','展示中心','体验空间','体验中心'], target:'产品技术展示中心',
+     answer:'代表作是某电力装备集团产品技术展示中心：18 个场景、两道弧幕，内容与设备一家交付，甲方不用分两家对接。'},
+    {keys:['铁路','沙盘','交通'], target:'铁路集团调度中心',
+     answer:'有，某铁路集团调度中心展示项目：约 182 平方米，数字沙盘结合 LED 光柱与数字孪生互动，手势交互讲述发展历程。'},
+    {keys:['一吨煤','绿电','宣传片','演示片','叙事'], target:'一吨煤',
+     answer:'「一吨煤 · 绿电足迹」把一吨煤变电、变铝的过程写成五章故事，配 5760×1296 超宽幅演示片和数字人讲解。'},
+    {keys:['环保'], target:'电力看环保',
+     answer:'「电力看环保」用一个物理旋钮联动大屏、沙盘与 AR：风险、区域、省份、行业四档，转到哪档就切到哪档。'},
+    {keys:['党建'], target:'党建驾驶舱',
+     answer:'做过某供电公司党建驾驶舱：1+N+N 体系，组织、党员、活动数据一屏掌握，也可随网点改造一并部署。'},
+    {keys:['元宇宙','三维空间','主题空间'], target:'#metaverse',
+     answer:'能源元宇宙不堆概念：把数字沙盘、手势交互、旋钮联动、数字孪生这些已交付的展项装进一个三维场景，一条线走完。带您去看。'},
+    {keys:['流程','周期','多久','多长时间','步骤'], target:'#delivery',
+     answer:'标准流程六步：需求调研、策划方案、深化设计、开发制作、集成联调、交付运维；周期立项时评估后写进合同。带您去看流程。'},
+    {keys:['资质','荣誉','专利','高新','cmmi'], target:'#delivery',
+     answer:'可查证的资质有：国家高新技术企业、CMMI3、软件著作权 70 余项、两项共同申请发明专利和展厅项目中标记录。带您去看，每项都注了出处。'},
+    {keys:['价格','报价','费用','多少钱','合作','联系','电话','邮箱'], target:'#contact',
+     answer:'先做一次需求沟通：您给场馆平面、展示主题与重点数据、现有系统情况、接待与动线要求四样，我们就能出方案和报价。带您去联系我们。'},
+    {keys:['公司','关于','中智是谁','介绍一下你们','你们是做什么的'], target:'#about',
+     answer:'中智科技专注能源电力数字化：智慧营业厅、数字化展厅、调度大屏与数字人讲解，交付遍布全国多个省区。带您去看关于我们。'},
+    {keys:['业务','服务','能做什么','产品'], target:'#services',
+     answer:'六个方向：数字化体验空间、调度指挥大屏、智慧营业厅、数字人讲解、互动多媒体与产业叙事、系统集成与展陈工程。带您去看业务领域。'},
+    {keys:['香香','数字人','讲解员','你是谁'], target:'#home',
+     answer:'我就是香香，中智科技的数字讲解员：在展厅里按动线讲解、答疑、联动中控；在这个网页上，我负责导览、问答和带路。'},
+    {keys:['案例','项目','做过什么','作品'], target:'#cases',
+     answer:'已交付 13 个代表项目，覆盖调度大屏、企业展厅、智慧营业厅、数字孪生与产业叙事五类。先带您看六个精选案例。'}
+  ];
+  function matchQA(q){
+    var best = null, bestScore = 0;
+    KB.forEach(function(e){
+      var s = 0;
+      e.keys.forEach(function(k){ if(q.indexOf(k) !== -1) s += k.length; });
+      if(s > bestScore){ bestScore = s; best = e; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+  var qaAnswer = document.getElementById('qaAnswer');
+  var qaText = document.getElementById('qaAnswerText');
+  var qaGoto = document.getElementById('qaGoto');
+  var qaAlt = document.getElementById('qaAlt');
+  var currentTarget = null;
+  function ask(q){
+    q = (q || '').trim();
+    if(!q){ showToast('先输入一个问题，再帮您找'); return; }
+    var hit = matchQA(q);
+    openGuide();
+    if(hit){
+      currentTarget = hit.target;
+      qaText.textContent = hit.answer;
+      qaGoto.textContent = hit.target.charAt(0) === '#' ? '带我去看这一节 →' : '带我去看这个案例 →';
+      qaAlt.textContent = '';
+      qaAnswer.classList.add('show');
+      speak(hit.answer);
+    } else {
+      askDeepSeek(q);
+    }
+  }
+  function localFallback(){
+    currentTarget = '#cases';
+    qaText.textContent = '这个问题站内暂时没有现成答案。我最擅长这几类：找案例（调度大屏、数字孪生、营业厅）、问业务与流程、看资质、联系合作。换个说法再问我，或者先去精选案例逛逛。';
+    qaGoto.textContent = '先去看精选案例 →';
+    qaAlt.textContent = '也可以点上方任意一个推荐问题试试。';
+    qaAnswer.classList.add('show');
+    speak(qaText.textContent);
+  }
+  /* ---------- DeepSeek fallback (browser-direct, key stays local) ---------- */
+  function dsConfig(){
+    try{
+      return { key: (localStorage.getItem('xxDeepSeekKey') || '').trim(),
+               model: (localStorage.getItem('xxDeepSeekModel') || '').trim() || 'deepseek-chat' };
+    }catch(e){ return { key:'', model:'deepseek-chat' }; }
+  }
+  function askDeepSeek(q){
+    var cfg = dsConfig();
+    if(!cfg.key || !window.fetch){ localFallback(); return; }
+    currentTarget = '#cases';
+    qaText.textContent = '站内没有现成答案，正在请 DeepSeek 回答…';
+    qaGoto.textContent = '先去看精选案例 →';
+    qaAlt.textContent = '';
+    qaAnswer.classList.add('show');
+    fetch('https://api.deepseek.com/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify({
+        model: cfg.model,
+        messages: [
+          { role: 'system', content: '你是中智科技（China Wisdom）官网的问答助手。中智科技专注能源电力数字化：智慧营业厅、数字化展厅、调度指挥大屏、数字人讲解，交付项目遍布全国多个省区。用简洁中文回答，两三句话说清；价格、工期、联系方式等不确定的信息不要编造，引导用户到官网「联系我们」或继续浏览案例。' },
+          { role: 'user', content: q }
+        ],
+        stream: false
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(data){
+      var ans = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if(!ans) throw new Error('empty');
+      qaText.textContent = ans.trim();
+      qaAlt.textContent = '以上回答由 DeepSeek 生成，仅供参考；站内事实以本页内容为准。';
+      qaAnswer.classList.add('show');
+      speak(ans.trim().slice(0, 140));
+    }).catch(function(){ localFallback(); });
+  }
+  /* ---------- DeepSeek config modal ---------- */
+  (function(){
+    var modal = document.getElementById('dsModal');
+    var openBtn = document.getElementById('dsOpen');
+    if(!modal || !openBtn) return;
+    var keyIn = document.getElementById('dsKey');
+    var modelIn = document.getElementById('dsModel');
+    var status = document.getElementById('dsStatus');
+    function fill(){
+      var cfg = dsConfig();
+      keyIn.value = cfg.key;
+      modelIn.value = cfg.model === 'deepseek-chat' && !cfg.key ? '' : cfg.model;
+      status.textContent = cfg.key ? '已配置：问答未命中时将由 DeepSeek 回答。' : '尚未配置：当前使用本地问答。';
+    }
+    function open(){ fill(); modal.hidden = false; setTimeout(function(){ keyIn.focus(); }, 60); }
+    function close(){ modal.hidden = true; }
+    openBtn.addEventListener('click', open);
+    document.getElementById('dsClose').addEventListener('click', close);
+    modal.addEventListener('click', function(e){ if(e.target === modal) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) close(); });
+    document.getElementById('dsSave').addEventListener('click', function(){
+      try{
+        var k = keyIn.value.trim(), m = modelIn.value.trim();
+        if(k) localStorage.setItem('xxDeepSeekKey', k); else localStorage.removeItem('xxDeepSeekKey');
+        if(m) localStorage.setItem('xxDeepSeekModel', m); else localStorage.removeItem('xxDeepSeekModel');
+        status.textContent = k ? '已保存到本机浏览器。现在问一个站内没有的问题，就会由 DeepSeek 回答。' : '已保存（未填 Key，将继续使用本地问答）。';
+      }catch(e){ status.textContent = '保存失败：当前浏览器不允许本地存储。'; }
+    });
+    document.getElementById('dsClear').addEventListener('click', function(){
+      try{ localStorage.removeItem('xxDeepSeekKey'); localStorage.removeItem('xxDeepSeekModel'); }catch(e){}
+      keyIn.value = ''; modelIn.value = '';
+      status.textContent = '已清除本机保存的配置。';
+    });
+  })();
+  var qaForm = document.getElementById('qaForm');
+  if(qaForm){
+    qaForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      ask(document.getElementById('qaInput').value);
+    });
+  }
+  if(qaGoto) qaGoto.addEventListener('click', function(){ if(currentTarget) goToTarget(currentTarget); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ask]'), function(b){
+    b.addEventListener('click', function(){
+      var inp = document.getElementById('qaInput');
+      if(inp) inp.value = b.getAttribute('data-ask');
+      ask(b.getAttribute('data-ask'));
+    });
+  });
+
+  /* ---------- Guided tour ---------- */
+  var STOPS = [
+    {target:'#home', name:'欢迎', audio:'assets/asset-041.mp3', text:'您好，我是香香，中智科技的数字讲解员。接下来我带您逛一圈：先看我们最拿手的调度大屏，再看智慧营业厅和数字孪生，全程三分钟。准备好了，我们出发。'},
+    {target:'全产业协同调度大屏', name:'调度大屏', audio:'assets/asset-042.mp3', text:'这是调度指挥大屏。24 米宽的整幅画面，二十多个业务场景同屏联动——调度员抬头一眼，全网运行尽在掌握。这是我们交付最多的硬功夫。'},
+    {target:'营业厅大数据屏', name:'智慧营业厅', audio:'assets/asset-043.mp3', text:'这是智慧营业厅。把排队、办电、缴费搬上大屏和互动屏，客户少跑腿，网点还能照着这套样板快速复制——已经落地二十多个网点。'},
+    {target:'500kV 变电站数字孪生', name:'数字孪生', audio:'assets/asset-044.mp3', text:'这是数字孪生。给真实的变电站在线上建一个一模一样的孪生体，设备状态实时映射，不到现场，也能把整站看得明明白白。'},
+    {target:'#contact', name:'合作邀约', audio:'assets/asset-045.mp3', text:'逛完了。从调度大屏、智慧展厅到数字人讲解，中智科技都能交付。您有项目想聊，点页面下方的联系方式，或者直接问我。'}
+  ];
+  var tourIdx = -1, tourOn = false;
+  var track = document.getElementById('tourTrack');
+  var btnStart = document.getElementById('tourStart'), btnPrev = document.getElementById('tourPrev'),
+      btnNext = document.getElementById('tourNext'), btnEnd = document.getElementById('tourEnd');
+  function renderTrack(){
+    if(!track) return;
+    track.innerHTML = '';
+    STOPS.forEach(function(s, i){
+      var d = document.createElement('div');
+      d.className = 'tour-dot' + (i === tourIdx ? ' on' : (tourOn && i < tourIdx ? ' done' : ''));
+      d.textContent = (i+1) + ' ' + s.name;
+      track.appendChild(d);
+    });
+  }
+  function syncTourBtns(){
+    if(!btnStart) return;
+    btnStart.textContent = tourOn ? '重新开始导览' : '开始导览';
+    btnPrev.disabled = !tourOn || tourIdx <= 0;
+    btnNext.disabled = !tourOn || tourIdx >= STOPS.length - 1;
+    btnNext.textContent = tourOn && tourIdx === STOPS.length - 2 ? '最后一站' : '下一站';
+    btnEnd.disabled = !tourOn;
+  }
+  function goStop(i){
+    tourIdx = i; tourOn = true;
+    var s = STOPS[i];
+    renderTrack(); syncTourBtns();
+    speak(s.text, s.audio);
+    showToast('导览第 ' + (i+1) + ' / ' + STOPS.length + ' 站 · ' + s.name, 4200);
+    setTimeout(function(){ goToTarget(s.target); }, 350);
+  }
+  function endTour(silent){
+    tourOn = false; tourIdx = -1;
+    renderTrack(); syncTourBtns();
+    if(hlEl){ hlEl.classList.remove('tour-highlight'); hlEl = null; }
+    if(!silent){ showToast('导览结束，您可以自己继续浏览，或随时打开导览问答'); if(window.VoiceBus) VoiceBus.begin(); stopSpeaking(speakSeq); }
+  }
+  if(btnStart){
+    btnStart.addEventListener('click', function(){ goStop(0); });
+    btnNext.addEventListener('click', function(){ if(tourIdx < STOPS.length - 1) goStop(tourIdx + 1); });
+    btnPrev.addEventListener('click', function(){ if(tourIdx > 0) goStop(tourIdx - 1); });
+    btnEnd.addEventListener('click', function(){ endTour(false); });
+    renderTrack(); syncTourBtns();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-start-tour]'), function(b){
+    b.addEventListener('click', function(){
+      openGuide();
+      setTimeout(function(){ goStop(0); }, 350);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto-ask]'), function(b){
+    b.addEventListener('click', function(){
+      openGuide();
+      setTimeout(function(){ var i = document.getElementById('qaInput'); if(i) i.focus({preventScroll:true}); }, 350);
+    });
+  });
+  var fg = document.getElementById('floatGuide');
+  if(fg) fg.addEventListener('click', function(){ openGuide(); });
+  /* The floating capsule stays visible and tappable in the bottom-right
+     corner at all times (it only steps aside while its own guide drawer
+     is open). An earlier version auto-hid it whenever the hero's
+     guidebar was on screen, but that left the page's main guide entry
+     invisible — and unreachable — in exactly the states a visitor first
+     lands in. The brandline sits at the top of the hero, far from the
+     bottom-right corner, so a permanently docked capsule covers
+     nothing up there. */
+
+  /* Metaverse section: the whole scene — panorama, twelve spaces, the
+     exhibit film and the capability lists — stays tucked away behind
+     one button so the page stays compact. The button toggles it; any
+     in-page jump to #metaverse (nav links, the QA "带我去看") opens it
+     first. Collapsing pauses the exhibit film. */
+  var metaMore = document.getElementById('metaMore');
+  var metaToggle = document.getElementById('metaToggle');
+  var metaVideoEl = document.querySelector('.meta-media video');
+  function setMeta(open){
+    if(!metaMore || !metaToggle) return;
+    metaMore.hidden = !open;
+    metaToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    metaToggle.firstChild.textContent = open ? '收起能源元宇宙' : '展开能源元宇宙 · 全景、十二空间与导览片';
+    if(!open && metaVideoEl){ try{ metaVideoEl.pause(); }catch(e){} }
+  }
+  window.__expandMeta = function(){ setMeta(true); };
+  if(metaToggle && metaMore) metaToggle.addEventListener('click', function(){ setMeta(metaMore.hidden); });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#metaverse"]'), function(a){
+    a.addEventListener('click', function(){ setMeta(true); });
+  });
+
+  /* The metaverse exhibit video joins the same single voice channel:
+     pressing play on it silences the digital presenter, and any
+     narration starting elsewhere pauses it — exhibit audio and the
+     presenter's voice never overlap either. */
+  var metaVideo = document.querySelector('.meta-media video');
+  if(metaVideo && window.VoiceBus){
+    metaVideo.addEventListener('play', function(){ VoiceBus.begin('metaVideo'); });
+    VoiceBus.onSilence(function(src){
+      if(src === 'metaVideo') return;
+      if(!metaVideo.paused){ try{ metaVideo.pause(); }catch(e){} }
+    });
+  }
+
+  /* ---------- Per-case narration buttons ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.fcase .body,.proj .body,.case .body'), function(body){
+    var card = body.parentElement;
+    var h = card.querySelector('h3');
+    if(!h) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'case-ask';
+    btn.textContent = '听讲解';
+    btn.addEventListener('click', function(){
+      var desc = '';
+      if(card.classList.contains('fcase')){
+        // 精选案例：讲解稿读「场景」描述那段，不读「交付形态」。
+        var rows = card.querySelectorAll('dl .row');
+        for(var r=0;r<rows.length;r++){
+          var dt = rows[r].querySelector('dt');
+          var dd = rows[r].querySelector('dd');
+          if(dt && dd && dt.textContent.replace(/\s+/g,'').indexOf('场景') !== -1){ desc = dd.textContent.replace(/\s+/g,' ').trim(); break; }
+        }
+        if(!desc){
+          var firstDd = card.querySelector('dl dd');
+          if(firstDd) desc = firstDd.textContent.replace(/\s+/g,' ').trim();
+        }
+      } else {
+        var p = card.querySelector('.body p');
+        desc = p ? p.textContent.replace(/\s+/g,' ').trim() : '';
+      }
+      if(desc.length > 220) desc = desc.slice(0, 220) + '。';
+      var text = '为您讲解「' + h.textContent.trim() + '」。' + desc;
+      // Take the voice channel at click time (stops any other voice
+      // immediately); if a newer utterance takes it during the short
+      // delay, this queued narration aborts instead of talking over it.
+      var vtok = window.VoiceBus ? VoiceBus.begin() : 0;
+      openGuide();
+      setTimeout(function(){
+        if(window.VoiceBus && !VoiceBus.isCurrent(vtok)) return;
+        speak(text); showToast('正在讲解：' + h.textContent.trim(), 4200);
+      }, 400);
+    });
+    body.appendChild(btn);
+  });
+})();
+</script>
+<script>
+/* ---------- Case gallery filter/search, lightbox, booking brief ----------
+   Added 2026-12-16: scene/type filtering + keyword search over the
+   existing 16 case cards (13 delivered projects + 2 proposals, card
+   copy untouched), click-to-enlarge lightbox, "加入参考" picks, and a
+   需求简报 builder in the contact section. Everything is in-memory
+   only: nothing is stored or sent anywhere by this page. */
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cases .fcase, #cases .proj'));
+  if(!cards.length) return;
+
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+  function cardDesc(card){
+    if(card.classList.contains('fcase')){
+      var rows = card.querySelectorAll('dl .row');
+      for(var i=0;i<rows.length;i++){
+        var dt = rows[i].querySelector('dt'), dd = rows[i].querySelector('dd');
+        if(dt && dd && txt(dt).indexOf('场景') !== -1) return txt(dd);
+      }
+      var first = card.querySelector('dl dd');
+      return txt(first);
+    }
+    return txt(card.querySelector('.body p'));
+  }
+  var featGrid = document.querySelector('#cases .feat-grid');
+  var groups = [];
+  if(featGrid) groups.push({ head: featGrid.previousElementSibling, box: featGrid, cards: [] });
+  Array.prototype.forEach.call(document.querySelectorAll('#cases .case-group'), function(g){
+    groups.push({ head: null, box: g, cards: [] });
+  });
+
+  var meta = {}; // title -> info
+  cards.forEach(function(card){
+    var title = txt(card.querySelector('h3'));
+    var cats = (card.getAttribute('data-cat') || '').split(/\s+/).filter(Boolean);
+    var type = card.getAttribute('data-type') || 'delivered';
+    var info = {
+      card: card, title: title, cats: cats, type: type,
+      typeLabel: type === 'proposal' ? '方案作品' : '已交付',
+      industry: txt(card.querySelector('.ind')),
+      desc: cardDesc(card),
+      group: null
+    };
+    groups.forEach(function(g){ if(g.box.contains(card)){ info.group = g; g.cards.push(card); } });
+    info.corpus = (title + ' ' + info.industry + ' ' + cats.join(' ') + ' ' + info.typeLabel + ' ' + info.desc).toLowerCase();
+    meta[title] = info;
+    card._info = info;
+  });
+
+  /* ----- toast (reuses the tour toast element) ----- */
+  var toastEl = document.getElementById('tourToast'), toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ----- reference picks (shared by cards + brief) ----- */
+  var refs = []; // titles, in pick order
+  function isRef(title){ return refs.indexOf(title) !== -1; }
+
+  /* ----- per-card decoration: chips, zoom badge, actions row ----- */
+  cards.forEach(function(card){
+    var info = card._info;
+    var body = card.querySelector('.body');
+    var h3 = card.querySelector('h3');
+
+    var metaEl = card.querySelector('.meta');
+    if(!metaEl && body && h3){
+      metaEl = document.createElement('div');
+      metaEl.className = 'meta';
+      body.insertBefore(metaEl, h3);
+    }
+    if(metaEl){
+      var yearEl = metaEl.querySelector('.yr, .year');
+      info.cats.forEach(function(c){
+        var chip = document.createElement('span');
+        chip.className = 'cat-chip';
+        chip.textContent = c;
+        if(yearEl) metaEl.insertBefore(chip, yearEl); else metaEl.appendChild(chip);
+      });
+      if(info.type === 'proposal'){
+        var tchip = document.createElement('span');
+        tchip.className = 'type-chip';
+        tchip.textContent = '方案作品';
+        if(yearEl) metaEl.insertBefore(tchip, yearEl); else metaEl.appendChild(tchip);
+      }
+    }
+
+    var visual = card.querySelector('.visual');
+    if(visual){
+      visual.removeAttribute('aria-hidden');
+      visual.setAttribute('role', 'button');
+      visual.setAttribute('tabindex', '0');
+      visual.setAttribute('aria-label', '查看大图：' + info.title);
+      var badge = document.createElement('span');
+      badge.className = 'zoom-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8M11 8v6M8 11h6"/></svg>大图';
+      visual.appendChild(badge);
+      visual.addEventListener('click', function(){ openLightbox(card); });
+      visual.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(card); }
+      });
+    }
+
+    if(body){
+      var actions = document.createElement('div');
+      actions.className = 'case-actions';
+      var askBtn = body.querySelector('.case-ask');
+      body.appendChild(actions);
+      if(askBtn) actions.appendChild(askBtn);
+      var refBtn = document.createElement('button');
+      refBtn.type = 'button';
+      refBtn.className = 'case-ref';
+      refBtn.setAttribute('data-ref-title', info.title);
+      refBtn.setAttribute('aria-pressed', 'false');
+      refBtn.textContent = '加入参考';
+      refBtn.addEventListener('click', function(){ toggleRef(info.title); });
+      actions.appendChild(refBtn);
+    }
+  });
+
+  /* ----- filter + search ----- */
+  var state = { cat: 'all', type: 'all', q: '' };
+  var countEl = document.getElementById('caseCount');
+  var emptyEl = document.getElementById('caseEmpty');
+  function applyFilter(){
+    var shown = 0;
+    cards.forEach(function(card){
+      var info = card._info;
+      var ok = (state.cat === 'all' || info.cats.indexOf(state.cat) !== -1)
+        && (state.type === 'all' || info.type === state.type)
+        && (!state.q || info.corpus.indexOf(state.q) !== -1);
+      card.hidden = !ok;
+      if(ok) shown++;
+    });
+    groups.forEach(function(g){
+      var any = g.cards.some(function(c){ return !c.hidden; });
+      if(g.head) g.head.hidden = !any;
+      g.box.hidden = !any;
+    });
+    if(countEl) countEl.innerHTML = '显示 <b>' + shown + '</b> / ' + cards.length + ' 个案例卡';
+    if(emptyEl) emptyEl.hidden = shown !== 0;
+  }
+  function wireChips(attr, key){
+    var chips = document.querySelectorAll('[' + attr + ']');
+    Array.prototype.forEach.call(chips, function(chip){
+      chip.addEventListener('click', function(){
+        state[key] = chip.getAttribute(attr);
+        Array.prototype.forEach.call(chips, function(c){
+          var on = c === chip;
+          c.classList.toggle('on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+    });
+  }
+  wireChips('data-filter-cat', 'cat');
+  wireChips('data-filter-type', 'type');
+  var searchInput = document.getElementById('caseSearch');
+  if(searchInput){
+    searchInput.addEventListener('input', function(){
+      state.q = searchInput.value.replace(/\s+/g,' ').trim().toLowerCase();
+      applyFilter();
+    });
+  }
+  function resetFilter(){
+    state.cat = 'all'; state.type = 'all'; state.q = '';
+    if(searchInput) searchInput.value = '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-filter-cat],[data-filter-type]'), function(c){
+      var on = c.getAttribute('data-filter-cat') === 'all' || c.getAttribute('data-filter-type') === 'all';
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    applyFilter();
+  }
+  var resetBtn = document.getElementById('caseReset');
+  if(resetBtn) resetBtn.addEventListener('click', resetFilter);
+  // Tour / QA jumps call this so a filtered-out card is visible again.
+  window.__showAllCases = resetFilter;
+  applyFilter();
+
+  /* ----- lightbox ----- */
+  var lb = document.getElementById('lightbox');
+  var lbMedia = document.getElementById('lbMedia');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbMeta = document.getElementById('lbMeta');
+  var lbDesc = document.getElementById('lbDesc');
+  var lbCount = document.getElementById('lbCount');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var lbClose = document.getElementById('lbClose');
+  var navList = [], navIdx = 0, lastFocus = null;
+
+  function renderLightbox(){
+    var card = navList[navIdx];
+    if(!card) return;
+    var info = card._info;
+    lbMedia.innerHTML = '';
+    var img = card.querySelector('.visual img');
+    var svg = card.querySelector('.visual svg');
+    if(img){
+      var big = document.createElement('img');
+      big.src = img.getAttribute('src');
+      big.alt = img.getAttribute('alt') || info.title;
+      lbMedia.appendChild(big);
+    } else if(svg){
+      var clone = svg.cloneNode(true);
+      clone.removeAttribute('aria-hidden');
+      clone.setAttribute('role', 'img');
+      clone.setAttribute('aria-label', info.title + '示意图');
+      lbMedia.appendChild(clone);
+    }
+    lbTitle.textContent = info.title;
+    lbMeta.textContent = [info.industry, info.cats.join(' · '), info.typeLabel].filter(Boolean).join(' · ');
+    lbDesc.textContent = info.desc;
+    lbCount.textContent = (navIdx + 1) + ' / ' + navList.length;
+    var single = navList.length < 2;
+    lbPrev.hidden = single;
+    lbNext.hidden = single;
+  }
+  function openLightbox(card){
+    if(!lb) return;
+    var info = card._info;
+    // Navigate within the same group, respecting the current filter.
+    var pool = info.group ? info.group.cards : cards;
+    navList = pool.filter(function(c){ return !c.hidden; });
+    if(navList.indexOf(card) === -1) navList = [card];
+    navIdx = navList.indexOf(card);
+    lastFocus = document.activeElement;
+    renderLightbox();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(lbClose) lbClose.focus();
+  }
+  function closeLightbox(){
+    if(!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function stepLightbox(d){
+    if(navList.length < 2) return;
+    navIdx = (navIdx + d + navList.length) % navList.length;
+    renderLightbox();
+  }
+  if(lb){
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', function(){ stepLightbox(-1); });
+    lbNext.addEventListener('click', function(){ stepLightbox(1); });
+    lb.addEventListener('click', function(e){ if(e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', function(e){
+      if(lb.hidden) return;
+      if(e.key === 'Escape'){ e.stopPropagation(); closeLightbox(); }
+      else if(e.key === 'ArrowLeft'){ stepLightbox(-1); }
+      else if(e.key === 'ArrowRight'){ stepLightbox(1); }
+    }, true);
+    var touchX = null;
+    lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      if(touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if(Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+    }, {passive:true});
+  }
+
+  /* ----- booking brief ----- */
+  var fDirection = document.getElementById('bfDirection');
+  var fOrg = document.getElementById('bfOrg');
+  var fArea = document.getElementById('bfArea');
+  var fName = document.getElementById('bfName');
+  var fPhone = document.getElementById('bfPhone');
+  var fNote = document.getElementById('bfNote');
+  var preview = document.getElementById('briefPreview');
+  var status = document.getElementById('briefStatus');
+  var chipsBox = document.getElementById('refChips');
+  var refEmpty = document.getElementById('refEmpty');
+  var refCount = document.getElementById('refCount');
+  var statusTimer = null;
+  function setStatus(msg){
+    if(!status) return;
+    status.textContent = msg;
+    if(statusTimer) clearTimeout(statusTimer);
+    if(msg) statusTimer = setTimeout(function(){ status.textContent = ''; }, 6000);
+  }
+  function val(el){ return el ? el.value.replace(/\s+/g,' ').trim() : ''; }
+  function briefText(){
+    var lines = ['【中智科技 · 沟通需求简报】'];
+    lines.push('项目方向：' + (val(fDirection) || '（未填写）'));
+    lines.push('单位/城市：' + (val(fOrg) || '（未填写）'));
+    lines.push('场地面积：' + (val(fArea) || '（未填写）'));
+    lines.push('联系人：' + (val(fName) || '（未填写）'));
+    lines.push('联系电话：' + (val(fPhone) || '（未填写）'));
+    if(refs.length){
+      lines.push('参考案例：');
+      refs.forEach(function(t){
+        lines.push('· ' + t + (meta[t] && meta[t].type === 'proposal' ? '（方案作品）' : ''));
+      });
+    } else {
+      lines.push('参考案例：（暂未选择）');
+    }
+    lines.push('需求补充：' + (fNote && fNote.value.trim() ? fNote.value.trim() : '（未填写）'));
+    return lines.join('\n');
+  }
+  function renderBrief(){
+    if(preview) preview.textContent = briefText();
+    if(refCount) refCount.textContent = refs.length ? '（已选 ' + refs.length + ' 个）' : '';
+    if(refEmpty) refEmpty.hidden = refs.length > 0;
+    if(chipsBox){
+      chipsBox.innerHTML = '';
+      refs.forEach(function(t){
+        var chip = document.createElement('span');
+        chip.className = 'ref-chip';
+        chip.appendChild(document.createTextNode(t + (meta[t] && meta[t].type === 'proposal' ? '（方案作品）' : '')));
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.textContent = '×';
+        x.setAttribute('aria-label', '移除参考案例：' + t);
+        x.addEventListener('click', function(){ toggleRef(t); });
+        chip.appendChild(x);
+        chipsBox.appendChild(chip);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ref-title]'), function(btn){
+      var on = isRef(btn.getAttribute('data-ref-title'));
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已加入参考 ✓' : '加入参考';
+    });
+  }
+  function toggleRef(title){
+    var i = refs.indexOf(title);
+    if(i === -1){
+      refs.push(title);
+      toast('已加入参考案例「' + title + '」，简报在「联系我们」章节');
+    } else {
+      refs.splice(i, 1);
+      toast('已移除参考案例「' + title + '」');
+    }
+    renderBrief();
+  }
+  [fDirection, fOrg, fArea, fName, fPhone, fNote].forEach(function(el){
+    if(el) el.addEventListener('input', renderBrief);
+    if(el) el.addEventListener('change', renderBrief);
+  });
+  var form = document.getElementById('briefForm');
+  if(form) form.addEventListener('submit', function(e){ e.preventDefault(); });
+
+  var copyBtn = document.getElementById('briefCopy');
+  if(copyBtn) copyBtn.addEventListener('click', function(){
+    var text = briefText();
+    function done(ok){
+      setStatus(ok ? '简报已复制，请粘贴发送给联系人李西文 13696918099。'
+                   : '自动复制没成功，请长按或选中上方简报文本手动复制，再发送给李西文 13696918099。');
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else fallback();
+  });
+
+  var exportBtn = document.getElementById('briefExport');
+  if(exportBtn) exportBtn.addEventListener('click', function(){
+    try{
+      var blob = new Blob(['\ufeff' + briefText()], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '中智科技-沟通需求简报.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      setStatus('简报已导出为 .txt 文件，请发送给联系人李西文 13696918099。');
+    }catch(e){
+      setStatus('导出没成功，可以改用「复制简报」发送给李西文 13696918099。');
+    }
+  });
+
+  renderBrief();
+})();
+</script>
+</body>
+</html>
