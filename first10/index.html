@@ -199,13 +199,14 @@ async function copyText(text){ try{ await navigator.clipboard.writeText(text); t
 /* ---------- read the product page ---------- */
 async function fetchPageMeta(url){
   const enc = encodeURIComponent(url);
-  /* Race the proxies in parallel: measured 2026-12-14, each one fails on
-     some sites (timeout / 401 / 500) but a different one usually succeeds.
+  /* Race the proxies in parallel: measured 2026-12-14, corsproxy.io started requiring an API key (401, verified 2026-12-16),
+     replaced with cors.eu.org (CORS *, verified same day); allorigins raw
+     usually wins, get is the slow fallback.
      Sequential tries stacked the timeouts; racing takes the fastest win. */
   const attempts = [
     {url: "https://api.allorigins.win/raw?url=" + enc, json: false},
     {url: "https://api.allorigins.win/get?url=" + enc, json: true},
-    {url: "https://corsproxy.io/?url=" + enc, json: false}
+    {url: "https://cors.eu.org/" + url, json: false}
   ];
   const parse = html => {
     if (!html || html.length < 80) throw new Error("empty");
