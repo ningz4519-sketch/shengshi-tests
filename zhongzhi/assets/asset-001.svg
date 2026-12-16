@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C214A" />
+      <stop offset="55%" stop-color="#07142E" />
+      <stop offset="100%" stop-color="#050D1F" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CF2FF" />
+      <stop offset="50%" stop-color="#00B8FF" />
+      <stop offset="100%" stop-color="#3B6BFF" />
+    </linearGradient>
+    <linearGradient id="cGrad" x1="12" y1="14" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7AF7FF" />
+      <stop offset="50%" stop-color="#00D4FF" />
+      <stop offset="100%" stop-color="#3B6BFF" />
+    </linearGradient>
+    <linearGradient id="wGrad" x1="20" y1="22" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#6CF2FF" />
+      <stop offset="100%" stop-color="#26E09C" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0" />
+    </radialGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 六边形能源科技徽章底板 -->
+  <path
+    d="M29.4 4.8 C31 3.9 33 3.9 34.6 4.8 L55.2 16.7 C56.8 17.6 57.8 19.3 57.8 21.2 L57.8 42.8 C57.8 44.7 56.8 46.4 55.2 47.3 L34.6 59.2 C33 60.1 31 60.1 29.4 59.2 L8.8 47.3 C7.2 46.4 6.2 44.7 6.2 42.8 L6.2 21.2 C6.2 19.3 7.2 17.6 8.8 16.7 Z"
+    fill="url(#bgGrad)"
+    stroke="url(#rimGrad)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+
+  <!-- 内部微弱能量光晕与科技内环 -->
+  <circle cx="32" cy="32" r="22" fill="url(#coreGlow)" />
+  <path
+    d="M32 8.8 L51.6 20.1 L51.6 43.9 L32 55.2 L12.4 43.9 L12.4 20.1 Z"
+    stroke="#00D4FF"
+    stroke-opacity="0.18"
+    stroke-width="1"
+    fill="none"
+  />
+
+  <!-- C 形智慧能源环（代表 China / 数字化连接） -->
+  <path
+    d="M42.8 19.4 C39.8 16.6 35.8 15.2 31.4 15.4 C22.1 15.9 15.2 23.4 15.4 32.4 C15.6 41.3 22.8 48.6 31.8 48.6 C36.2 48.6 40.2 46.9 43.2 44.1"
+    stroke="url(#cGrad)"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#softGlow)"
+  />
+
+  <!-- W 形电脉冲与智慧之翼（代表 Wisdom / 能源脉冲 + 体验跃迁） -->
+  <path
+    d="M23.2 26.8 L27.6 38.8 L32.2 28.4 L36.8 38.8 L44.4 25.2"
+    stroke="url(#wGrad)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    filter="url(#softGlow)"
+  />
+
+  <!-- 数字化体验+ 能量星点 -->
+  <circle cx="44.8" cy="24.6" r="2.7" fill="#26E09C" />
+  <circle cx="44.8" cy="24.6" r="5" fill="#26E09C" fill-opacity="0.22" />
+  <circle cx="42.8" cy="19.4" r="1.8" fill="#9AF9FF" />
+  <circle cx="43.2" cy="44.1" r="1.8" fill="#5CA0FF" />
+</svg>
