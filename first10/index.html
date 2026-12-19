@@ -156,6 +156,28 @@
     </details>
   </div>
 
+  <div id="confirm" class="card hidden">
+    <h3>Quick check — who is this for?</h3>
+    <p class="muted" id="confirmIntro" style="margin:4px 0 14px"></p>
+    <div class="row">
+      <div class="field">
+        <label for="catSelect">Product category</label>
+        <select id="catSelect"></select>
+      </div>
+      <div class="field">
+        <label for="audience">Target audience</label>
+        <input type="text" id="audience" placeholder="e.g. community and group admins">
+      </div>
+    </div>
+    <div class="field">
+      <label for="oneLinerEdit">One-liner used in your scripts</label>
+      <input type="text" id="oneLinerEdit">
+      <div class="hint">Auto-read from your page (og:description first). Fix anything that reads wrong — every script below uses this line.</div>
+    </div>
+    <button class="cta" id="generate">Looks right — generate my plan →</button>
+    <div class="status" id="confirmStatus"></div>
+  </div>
+
   <div id="results" class="hidden">
     <div class="card">
       <h3 id="planTitle">Your first-10 plan</h3>
@@ -182,7 +204,8 @@
     <p><b>First 10</b> is an agent you can hire: give it a product, it returns a week of
     user-acquisition moves you can actually execute. Built during
     <a href="https://merryshipmas.com" target="_blank" rel="noopener">Merry Shipmas</a>
-    for the Fetch.ai “Get your agent hired” challenge — ASI:One listing in progress.
+    for the Fetch.ai “Get your agent hired” challenge. Prefer chat?
+    <a href="https://agentverse.ai/agents/details/agent1qg06c5j3qz9g7dzuzynhmhhe3fm7wsc9qgneq4z3wvqzfzqdkv9gw2d22rq/playground/chat" target="_blank" rel="noopener">Talk to the First 10 agent on ASI:One</a>.
     Found it useful? Tell one builder who's staring at zero users.</p>
   </footer>
 </div>
@@ -195,6 +218,45 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("sho
   setTimeout(()=>t.classList.remove("show"),1600); }
 async function copyText(text){ try{ await navigator.clipboard.writeText(text); toast("Copied ✓"); }
   catch(e){ toast("Copy failed — select and copy manually"); } }
+
+/* ---------- text cleaning ---------- */
+const NAV_WORDS = ["home","pricing","features","login","log in","sign in","sign up","get started","docs","blog","about","contact","faq","support","download","menu","search","product","products","solutions","resources","company","careers","privacy","terms"];
+function cleanDesc(raw){
+  let t = String(raw || "").replace(/\s+/g," ").trim();
+  if (!t) return "";
+  // Drop glued-on navigation segments ("Home | Pricing | Login | ...")
+  const segs = t.split(/\s*[|•·»>]\s*/).filter(Boolean);
+  if (segs.length > 2){
+    const kept = segs.filter(seg => {
+      const w = seg.toLowerCase().replace(/[^a-z ]/g,"").trim();
+      return !(w.split(" ").length <= 3 && NAV_WORDS.some(n => w === n || w.startsWith(n + " ")));
+    });
+    if (kept.join(" ").length >= 40) t = kept.join(" — ");
+  }
+  // Strip a leading run of nav words glued without separators
+  let changed = true;
+  while (changed){
+    changed = false;
+    for (const n of NAV_WORDS){
+      if (t.toLowerCase().startsWith(n + " ") && t.length > n.length + 40){
+        t = t.slice(n.length + 1).trim(); changed = true;
+      }
+    }
+  }
+  return t;
+}
+function truncateWords(t, max){
+  t = String(t || "").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const at = cut.lastIndexOf(" ");
+  return (at > max * 0.5 ? cut.slice(0, at) : cut).replace(/[,;:—-]+$/,"") + "…";
+}
+function article(label){
+  const first = String(label || "").trim().split(/\s+/)[0];
+  if (/^(AI|MVP|API|SDK|LLM|SEO|HR)$/i.test(first)) return "an";
+  return /^[aeiou]/i.test(first) ? "an" : "a";
+}
 
 /* ---------- read the product page ---------- */
 async function fetchPageMeta(url){
@@ -211,7 +273,7 @@ async function fetchPageMeta(url){
     const doc = new DOMParser().parseFromString(html, "text/html");
     const pick = sel => (doc.querySelector(sel)?.getAttribute("content") || "").trim();
     const title = (doc.title || "").trim();
-    const desc = pick('meta[name="description"]') || pick('meta[property="og:description"]');
+    const desc = cleanDesc(pick('meta[property="og:description"]') || pick('meta[name="description"]') || pick('meta[name="twitter:description"]'));
     const ogTitle = pick('meta[property="og:title"]');
     const h1 = (doc.querySelector("h1")?.textContent || "").trim().replace(/\s+/g," ");
     if (!(title || desc || h1)) throw new Error("no meta");
@@ -222,9 +284,12 @@ async function fetchPageMeta(url){
     const title = (text.match(/^Title:\s*(.+)$/m)?.[1] || "").trim();
     const body = text.split(/^Markdown Content:\s*$/m)[1] || "";
     const h1 = (body.match(/^#\s+(.+)$/m)?.[1] || "").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").trim();
-    const desc = body.replace(/!\[[^\]]*\]\([^)]*\)/g," ")
+    const stripMd = x => x.replace(/!\[[^\]]*\]\([^)]*\)/g," ")
                      .replace(/\[([^\]]*)\]\([^)]*\)/g,"$1")
-                     .replace(/[#>*`_-]/g," ").replace(/\s+/g," ").trim().slice(0, 400);
+                     .replace(/[#>*`_]/g," ").replace(/\s+/g," ").trim();
+    const paras = body.split(/\n\s*\n/).map(stripMd).filter(x => x.length >= 50);
+    const navScore = x => NAV_WORDS.filter(n => new RegExp("\\b" + n + "\\b","i").test(x)).length;
+    const desc = cleanDesc(paras.find(x => navScore(x) <= 2) || paras[0] || truncateWords(stripMd(body), 400));
     if (!(title || desc)) throw new Error("no meta");
     return {title, desc, ogTitle: title, h1};
   };
@@ -241,7 +306,7 @@ async function fetchPageMeta(url){
       if (!res.ok) throw new Error("HTTP " + res.status);
       if (a.kind === "microlink"){
         const d = (await res.json())?.data || {};
-        const title = (d.title || "").trim(), desc = (d.description || "").trim();
+        const title = (d.title || "").trim(), desc = cleanDesc(d.description || "");
         if (!(title || desc)) throw new Error("no meta");
         return {title, desc, ogTitle: title, h1: ""};
       }
@@ -265,6 +330,10 @@ function productName(url, meta){
 
 /* ---------- classify ---------- */
 const CATEGORIES = [
+  {id:"community", label:"community / group tool", audience:"community and group admins",
+   keys:["group management","community management","group admin","community admin","moderation","telegram group","whatsapp group","discord server","group chat","members","community platform","online community"],
+   subs:["r/community","r/discordapp","r/SideProject"], communities:["community-manager Discords","Indie Hackers","Product Hunt"],
+   pain:"keeping a group active and spam-free"},
   {id:"devtool", label:"developer tool", audience:"developers",
    keys:["api","sdk","developer","code","github","cli","deploy","database","open source","programming","devops","backend","frontend","framework","library","debug"],
    subs:["r/programming","r/webdev","r/SideProject"], communities:["Indie Hackers","Hacker News (Show HN)","dev.to"],
@@ -299,20 +368,21 @@ function classify(text){
   let best = null, bestScore = 0;
   for (const c of CATEGORIES){
     let s = 0;
-    for (const k of c.keys) if (t.includes(k)) s++;
+    for (const k of c.keys) if (t.includes(k)) s += k.includes(" ") ? 2 : 1;
     if (s > bestScore){ bestScore = s; best = c; }
   }
-  return best || {id:"general", label:"new product", audience:"early adopters",
-    subs:["r/SideProject","r/Entrepreneur","r/startups"],
-    communities:["Indie Hackers","Product Hunt","X build-in-public"],
-    pain:"the problem you built this for"};
+  return best || GENERAL_CAT;
 }
+const GENERAL_CAT = {id:"general", label:"new product", audience:"early adopters",
+  subs:["r/SideProject","r/Entrepreneur","r/startups"],
+  communities:["Indie Hackers","Product Hunt","X build-in-public"],
+  pain:"the problem you built this for"};
 
 /* ---------- plan engine ---------- */
 function buildPlan(p){
   const {name, url, oneLiner, cat, stage, budget} = p;
   const aud = cat.audience, subs = cat.subs, comms = cat.communities;
-  const value = oneLiner || `${name} — a ${cat.label} for ${aud}`;
+  const value = oneLiner || `${name} — ${article(cat.label)} ${cat.label} for ${aud}`;
   const stageNote = stage === "waitlist"
     ? "You're pre-launch, so every action below sells the waitlist spot, not the product. A waitlist signup who replies to your email counts as a user."
     : stage === "few"
@@ -351,14 +421,16 @@ function buildPlan(p){
        `Line up 30 people (actions 1–3 contacts count) who'll try it on launch morning and leave a real comment.`,
        `Launch Tue–Thu, 00:01 PT. First comment = your story + one question for hunters. Reply to everything.`],
      script:`${name} is live on Product Hunt today 🚀\n\n${value}.\n\nBuilt it because ${cat.pain} was eating my week. First 10 users get my personal onboarding — link in bio. Roast it, please.`},
-    {title:`Show HN / Indie Hackers milestone post`,
+    {title: cat.id === "devtool" || cat.id === "aitool"
+        ? `Show HN / ${comms[0]} milestone post`
+        : `Milestone post where ${aud} gather (${comms[0]})`,
      why:`${comms[0]} readers are ${aud} who reward honesty about numbers. "0 users, here's my plan" is a genre that works.`,
      time:"40 min", users:"1–3",
      steps:[
        `Post on ${comms[0]}: what ${name} does, why you built it, current user count (say the real number, even if it's 0).`,
        `Share one concrete lesson or number from building it — that's the part people upvote.`,
        `End with: "Looking for 10 beta users this week — I'll personally onboard each one."`],
-     script:`Show HN: ${name} — ${value}\n\nI built this after one too many rounds of ${cat.pain}. It's free to try: ${url}\n\nLooking for my first 10 users this week. I'll onboard you personally and fix whatever breaks.`},
+     script:`${cat.id === "devtool" || cat.id === "aitool" ? "Show HN: " : ""}${name} — ${value}\n\nI built this after one too many rounds of ${cat.pain}. It's free to try: ${url}\n\nLooking for my first 10 users this week. I'll onboard you personally and fix whatever breaks.`},
     {title:"Turn every early user into a recruiter",
      why:"One happy user who brings a friend is worth 50 impressions. You have to ask, specifically and at the right moment.",
      time:"15 min", users:"1–3",
@@ -518,6 +590,7 @@ async function sharpen(p, plan){
 }
 
 /* ---------- main flow ---------- */
+let pending = null; // {name,url,meta,detected} awaiting category/audience confirm
 async function run(){
   let url = $("url").value.trim();
   const desc = $("desc").value.trim();
@@ -525,31 +598,60 @@ async function run(){
   if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
   const btn = $("go"), status = $("status");
   btn.disabled = true; btn.textContent = "Reading your page…";
-  status.textContent = url ? "Fetching your page title & description…" : "Building your plan…";
+  status.textContent = url ? "Fetching your page title & description…" : "Working out who it's for…";
   let meta = null;
   if (url){ try{ meta = await fetchPageMeta(url); }catch(e){} }
   const name = url ? productName(url, meta) : "Your product";
   const pageText = [meta?.title, meta?.ogTitle, meta?.desc, meta?.h1, desc, url].filter(Boolean).join(" ");
-  const cat = classify(pageText);
-  const oneLiner = desc || (meta?.desc ? meta.desc.replace(/\s+/g," ").slice(0,160) : "");
+  const detected = classify(pageText);
+  const oneLiner = truncateWords(desc || cleanDesc(meta?.desc || ""), 160);
+  pending = {name, url, meta, detected};
+  // Populate the confirm step so a misclassification is fixable before generating
+  const sel = $("catSelect");
+  sel.innerHTML = [...CATEGORIES, GENERAL_CAT]
+    .map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join("");
+  sel.value = detected.id;
+  $("audience").value = detected.audience;
+  $("oneLinerEdit").value = oneLiner;
+  $("confirmIntro").innerHTML = (meta
+    ? `We read your page and guessed <b>${esc(name)}</b> is ${article(detected.label)} <b>${esc(detected.label)}</b> for <b>${esc(detected.audience)}</b>.`
+    : `We couldn't read the page (some sites block that), so this is a guess from your description: ${article(detected.label)} <b>${esc(detected.label)}</b> for <b>${esc(detected.audience)}</b>.`)
+    + " Wrong audience = wrong communities in every action. Fix it here first:";
+  $("confirmStatus").textContent = "";
+  $("confirm").classList.remove("hidden");
+  status.textContent = "";
+  btn.disabled = false; btn.textContent = "Get my 10 actions →";
+  $("confirm").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("catSelect").addEventListener("change", ()=>{
+  const c = [...CATEGORIES, GENERAL_CAT].find(x => x.id === $("catSelect").value);
+  if (c) $("audience").value = c.audience;
+});
+async function generate(){
+  if (!pending){ run(); return; }
+  const {name, url, meta} = pending;
+  const base = [...CATEGORIES, GENERAL_CAT].find(x => x.id === $("catSelect").value) || pending.detected;
+  const audience = $("audience").value.trim() || base.audience;
+  const cat = {...base, audience};
+  const oneLiner = truncateWords($("oneLinerEdit").value.trim(), 200);
   const p = {name, url: url || "(no URL yet)", oneLiner, cat,
              stage: $("stage").value, budget: $("budget").value};
   let plan = buildPlan(p);
-  status.innerHTML = meta
-    ? `Read your page ✓ — treating <b>${esc(name)}</b> as a ${esc(cat.label)} for ${esc(cat.audience)}.`
-    : `Couldn't read the page (some sites block that) — built the plan from your description as a ${esc(cat.label)} for ${esc(cat.audience)}.`;
+  const status = $("confirmStatus");
+  status.innerHTML = `Generating for <b>${esc(name)}</b> — ${article(cat.label)} ${esc(cat.label)} for ${esc(audience)}.`;
   if ($("apikey").value.trim()){
-    btn.textContent = "Sharpening with your AI key…";
+    $("generate").disabled = true; $("generate").textContent = "Sharpening with your AI key…";
     try{
       const better = await sharpen(p, plan);
       if (better){ plan = better; status.innerHTML += " Plan sharpened with your key ✨"; }
     }catch(e){
       status.innerHTML += ` <span class="muted">(AI sharpening failed: ${esc(e.message)} — showing the built-in plan.)</span>`;
     }
+    $("generate").disabled = false; $("generate").textContent = "Looks right — generate my plan →";
   }
   render(p, plan);
-  btn.disabled = false; btn.textContent = "Get my 10 actions →";
 }
+$("generate").addEventListener("click", generate);
 $("go").addEventListener("click", run);
 $("url").addEventListener("keydown", e=>{ if (e.key === "Enter") run(); });
 $("download").addEventListener("click", ()=>{
